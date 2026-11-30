@@ -76,34 +76,6 @@ export default function SplitLandingPage({ onSelectDivision }) {
           )}
         </div>
 
-        {/* Concentric Architectural Ring Accent */}
-        <div
-          className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-500 ${
-            isSelected ? 'opacity-35' : 'opacity-45'
-          }`}
-        >
-          <div
-            className={`w-[360px] h-[360px] sm:w-[540px] sm:h-[540px] rounded-full border transition-transform duration-700 ease-out ${
-              isHovered ? 'scale-105' : 'scale-100'
-            }`}
-            style={{
-              borderColor: isTableware
-                ? 'rgba(25, 36, 28, 0.08)'
-                : 'rgba(255, 255, 255, 0.08)',
-            }}
-          />
-          <div
-            className={`absolute w-[500px] h-[500px] sm:w-[780px] sm:h-[780px] rounded-full border transition-transform duration-700 ease-out ${
-              isHovered ? 'scale-105' : 'scale-100'
-            }`}
-            style={{
-              borderColor: isTableware
-                ? 'rgba(25, 36, 28, 0.05)'
-                : 'rgba(255, 255, 255, 0.05)',
-            }}
-          />
-        </div>
-
         {/* Top Index Pill */}
         <div
           className={`absolute top-5 sm:top-8 left-6 sm:left-10 z-10 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.26em] font-['Outfit'] transition-opacity duration-300 ${

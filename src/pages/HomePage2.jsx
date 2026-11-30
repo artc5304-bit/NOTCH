@@ -28,6 +28,7 @@ export default function HomePage2({ navigate }) {
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [quoteProduct, setQuoteProduct] = useState('Bagasse Tableware');
   const [quoteSubmitted, setQuoteSubmitted] = useState(false);
+  const [activeCertModal, setActiveCertModal] = useState(null);
 
   // Dynamic FAQ Mode ('enquiry' vs 'distributor')
   const [faqMode, setFaqMode] = useState('enquiry'); // 'enquiry' | 'distributor'
@@ -79,76 +80,16 @@ export default function HomePage2({ navigate }) {
 
   // Hero Mosaic: 10 Individual Cards Rotating at Independent Random Times
   const heroCardPools = [
-    // Card 1
-    [
-      '/assets/homepage2/hero_mosaic_1.png',
-      '/assets/homepage2/bestseller_plates.png',
-      '/assets/Assets/Products/Product1.png',
-      '/assets/who_we_supply/restaurants.png'
-    ],
-    // Card 2
-    [
-      '/assets/homepage2/hero_mosaic_2.png',
-      '/assets/homepage2/bestseller_bowls.png',
-      '/assets/homepage2/works_card_1_food_safe.png',
-      '/assets/Assets/Products/Plates.png'
-    ],
-    // Card 3
-    [
-      '/assets/homepage2/hero_mosaic_3.png',
-      '/assets/homepage2/glance_plates_bowls.png',
-      '/assets/homepage2/works_card_2_plastic_free.png',
-      '/assets/who_we_supply/qsr_takeout.jpg'
-    ],
-    // Card 4
-    [
-      '/assets/homepage2/hero_mosaic_4.png',
-      '/assets/homepage2/bestseller_trays.png',
-      '/assets/Assets/Products/Product2.png',
-      '/assets/who_we_supply/hospitality.png'
-    ],
-    // Card 5
-    [
-      '/assets/homepage2/hero_mosaic_5.png',
-      '/assets/who_we_supply/airlines.jpg',
-      '/assets/Assets/Products/Clampshell.png',
-      '/assets/homepage2/works_card_4_microwave.png'
-    ],
-    // Card 6
-    [
-      '/assets/homepage2/hero_mosaic_6.png',
-      '/assets/homepage2/glance_compartment_plates.png',
-      '/assets/Assets/Products/Product3.png',
-      '/assets/homepage2/works_card_3_compostable.png'
-    ],
-    // Card 7
-    [
-      '/assets/homepage2/hero_mosaic_7.png',
-      '/assets/homepage2/bestseller_compartment.png',
-      '/assets/who_we_supply/catering.png',
-      '/assets/homepage2/works_card_5_reused.png'
-    ],
-    // Card 8
-    [
-      '/assets/homepage2/hero_mosaic_8.png',
-      '/assets/homepage2/glance_meal_trays.png',
-      '/assets/Assets/SlideShow/HeroSlide2.png',
-      '/assets/Assets/Products/Plates.png'
-    ],
-    // Card 9
-    [
-      '/assets/homepage2/hero_mosaic_9.png',
-      '/assets/homepage2/glance_compartment_plates.png',
-      '/assets/Assets/SlideShow/HeroSlide4.png',
-      '/assets/who_we_supply/distribution.png'
-    ],
-    // Card 10
-    [
-      '/assets/homepage2/hero_mosaic_10.png',
-      '/assets/who_we_supply/qsr_takeout.jpg',
-      '/assets/homepage2/bestseller_plates.png',
-      '/assets/homepage2/who_hands_team.png'
-    ]
+    ['/assets/products2/catalog/antilock_oval_2.png'],
+    ['/assets/products2/catalog/antilock_round_2.jpg'],
+    ['/assets/products2/catalog/meal_5cp_2.png'],
+    ['/assets/products2/catalog/clamshell_reg_2.png'],
+    ['/assets/products2/catalog/meal_3cp_new_1.jpg'],
+    ['/assets/products2/catalog/plate_round_2.png'],
+    ['/assets/products2/catalog/meal_8cp_2.png'],
+    ['/assets/products2/catalog/bowl_round_2.png'],
+    ['/assets/products2/catalog/clamshell_3cp_2.png'],
+    ['/assets/products2/catalog/meal_5cp_school_1.jpg'],
   ];
 
   const [heroCardIndices, setHeroCardIndices] = useState(
@@ -298,30 +239,6 @@ export default function HomePage2({ navigate }) {
   return (
     <div className="relative min-h-screen bg-[#F4EFE6] text-[#1B251D] font-['Plus_Jakarta_Sans'] overflow-x-hidden selection:bg-[#28543E] selection:text-white">
       
-      {/* ── CONCENTRIC RIPPLE BACKGROUND SVG (1-for-1 match to reference) ── */}
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden flex justify-center">
-        <svg 
-          className="w-[3200px] h-[16000px] shrink-0 opacity-45 -translate-y-24"
-          viewBox="0 0 3200 16000" 
-          fill="none" 
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          {Array.from({ length: 45 }).map((_, i) => {
-            const r = 220 + i * 160;
-            return (
-              <circle 
-                key={i} 
-                cx="1600" 
-                cy="600" 
-                r={r} 
-                stroke="#D6CEBF" 
-                strokeWidth="1.25" 
-              />
-            );
-          })}
-        </svg>
-      </div>
-
       {/* ── BROCHURE NOTIFICATION TOAST ── */}
       {brochureDownloaded && (
         <div className="fixed top-6 right-6 z-50 bg-[#28543E] text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 animate-bounce">
@@ -447,51 +364,92 @@ export default function HomePage2({ navigate }) {
         </nav>
       </div>
 
-      {/* Mobile Nav Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-4 top-20 z-40 bg-[#FAF7F2] p-6 rounded-3xl border border-[#D9D1C2] shadow-2xl flex flex-col gap-4 animate-in fade-in slide-in-from-top-4">
-          <button 
-            onClick={() => { setMobileMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-            className="text-left text-[#cd9922] font-bold text-lg py-2 border-b border-[#E8E2D6]"
-          >
-            Home
-          </button>
-          <a 
-            href="#who-are-we" 
-            onClick={() => setMobileMenuOpen(false)}
-            className="text-[#1B251D] font-semibold text-lg py-2 border-b border-[#E8E2D6]"
-          >
-            About Us
-          </a>
-          <a 
-            href="/hygiene" 
-            onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); navigate ? navigate('/hygiene') : (window.location.href = '/hygiene'); }}
-            className="text-[#1B251D] font-semibold text-lg py-2 border-b border-[#E8E2D6]"
-          >
-            Hygiene
-          </a>
-          <a 
-            href="/products-2" 
-            onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); navigate ? navigate('/products-2') : (window.location.href = '/products-2'); }}
-            className="text-[#1B251D] font-semibold text-lg py-2 border-b border-[#E8E2D6]"
-          >
-            Products
-          </a>
-          <a 
-            href="#faq-section" 
-            onClick={() => setMobileMenuOpen(false)}
-            className="text-[#1B251D] font-semibold text-lg py-2 border-b border-[#E8E2D6]"
-          >
-            Contact Us
-          </a>
+      {/* Full-Width Mobile Nav Drawer (Smooth Open & Close) */}
+      <div
+        className={`lg:hidden fixed inset-0 z-50 transition-all duration-300 ease-in-out ${
+          mobileMenuOpen ? 'pointer-events-auto visible' : 'pointer-events-none invisible'
+        }`}
+        aria-hidden={!mobileMenuOpen}
+      >
+        {/* Backdrop */}
+        <div
+          onClick={() => setMobileMenuOpen(false)}
+          className={`absolute inset-0 bg-black/40 backdrop-blur-xs transition-opacity duration-300 ease-in-out ${
+            mobileMenuOpen ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+
+        {/* Full-Width Slide-In Panel */}
+        <div
+          className={`relative w-full h-full bg-[#FAF7F2] px-6 pt-6 pb-8 flex flex-col justify-between shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
+          }`}
+        >
+          <div>
+            {/* Drawer Header */}
+            <div className="flex items-center justify-between pb-5 border-b border-[#E8E2D6]">
+              <img
+                src="/assets/homepage2/notch_logo.png"
+                alt="NOTCH"
+                className="h-10 w-auto object-contain"
+              />
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-2.5 rounded-full bg-[#E7E0D3] text-[#28543E] active:scale-95 transition-transform"
+                aria-label="Close menu"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            {/* Navigation Links */}
+            <nav className="mt-6 flex flex-col">
+              <button 
+                onClick={() => { setMobileMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                className="text-left text-[#cd9922] font-bold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']"
+              >
+                Home
+              </button>
+              <a 
+                href="#who-are-we" 
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-[#1B251D] font-semibold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']"
+              >
+                About Us
+              </a>
+              <a 
+                href="/hygiene" 
+                onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); navigate ? navigate('/hygiene') : (window.location.href = '/hygiene'); }}
+                className="text-[#1B251D] font-semibold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']"
+              >
+                Hygiene
+              </a>
+              <a 
+                href="/products-2" 
+                onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); navigate ? navigate('/products-2') : (window.location.href = '/products-2'); }}
+                className="text-[#1B251D] font-semibold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']"
+              >
+                Products
+              </a>
+              <a 
+                href="#faq-section" 
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-[#1B251D] font-semibold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']"
+              >
+                Contact Us
+              </a>
+            </nav>
+          </div>
+
           <button 
             onClick={() => { setMobileMenuOpen(false); handleBrochureDownload(); }}
-            className="bg-[#cd9922] hover:bg-[#b5851b] text-white py-3 rounded-full font-bold flex items-center justify-center gap-2 mt-2"
+            className="w-full bg-[#cd9922] hover:bg-[#b5851b] text-white py-3.5 rounded-full font-bold text-base flex items-center justify-center gap-2 shadow-md active:scale-[0.99] transition-all"
           >
             Download Brochure ▶
           </button>
         </div>
-      )}
+      </div>
 
       {/* ── 2. HERO SECTION (Headline, Social Proof, CTAs & 10-Image Wave Collage) ── */}
       <section className="relative z-10 pt-10 md:pt-14 pb-16 md:pb-24 px-6 lg:px-10 max-w-[1380px] mx-auto text-center">
@@ -1156,17 +1114,59 @@ export default function HomePage2({ navigate }) {
                   <span>Export Catalogue</span>
                 </button>
               </div>
+
+              {/* 4 Transparent Certificate Badges (Clickable -> Opens PDF Modal) */}
+              <div className="mt-7 flex flex-wrap items-center gap-5">
+                {[
+                  {
+                    id: 'sedex',
+                    title: 'Sedex Ethical Supply Chain Certified',
+                    image: '/assets/homepage2/cert_sedex_clean.png',
+                    pdfUrl: '/assets/NOTCH_Product_Brochure.pdf',
+                  },
+                  {
+                    id: 'sgs',
+                    title: 'SGS Food Safety Certified',
+                    image: '/assets/homepage2/cert_sgs_clean.png',
+                    pdfUrl: '/assets/NOTCH_Product_Brochure.pdf',
+                  },
+                  {
+                    id: 'iso14001',
+                    title: 'ISO 14001 Certified',
+                    image: '/assets/homepage2/cert_iso14001.svg',
+                    pdfUrl: '/assets/NOTCH_Product_Brochure.pdf',
+                  },
+                  {
+                    id: 'iso9001',
+                    title: 'ISO 9001 Certified',
+                    image: '/assets/homepage2/cert_iso9001.svg',
+                    pdfUrl: '/assets/NOTCH_Product_Brochure.pdf',
+                  },
+                ].map((cert) => (
+                  <button
+                    key={cert.id}
+                    type="button"
+                    onClick={() => setActiveCertModal(cert)}
+                    title={`View ${cert.title} PDF`}
+                    aria-label={`View ${cert.title} PDF`}
+                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-full hover:scale-105 transition-transform flex items-center justify-center p-1 cursor-pointer bg-transparent"
+                  >
+                    <img
+                      src={cert.image}
+                      alt={cert.title}
+                      className="w-full h-full object-contain"
+                    />
+                  </button>
+                ))}
+              </div>
             </div>
 
             {/* Right Globe Column */}
             <div className="lg:col-span-6 relative flex flex-col items-center justify-center">
-              {/* Outer decorative ring container matching beige/olive theme */}
+              {/* Globe container */}
               <div className="relative w-full max-w-[480px] lg:max-w-[520px] aspect-square rounded-full flex items-center justify-center p-3">
-                <div className="absolute inset-0 rounded-full border border-dashed border-[#28543E]/30 animate-spin" style={{ animationDuration: '60s' }}></div>
-                <div className="absolute inset-4 rounded-full border border-[#28543E]/15"></div>
-                
                 {/* Globe Canvas Container */}
-                <div className="relative w-full h-full flex items-center justify-center overflow-hidden rounded-full shadow-[0_20px_50px_rgba(40,84,62,0.12)]">
+                <div className="relative w-full h-full flex items-center justify-center">
                   <CobeGlobe 
                     baseColor={[0.96, 0.94, 0.90]}
                     markerColor={[0.157, 0.329, 0.243]}
@@ -1191,55 +1191,6 @@ export default function HomePage2({ navigate }) {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ── 9. OUR CERTIFICATIONS ── */}
-      <section className="relative z-10 py-16 px-6 lg:px-10 max-w-[1380px] mx-auto text-center">
-        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#19241C] font-['Outfit'] tracking-tight">
-          Our Certifications
-        </h2>
-
-        {/* 3 Certifications Centered Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-12 max-w-3xl mx-auto mt-12 items-center justify-items-center">
-          
-          {/* 1. BRCGS */}
-          <div className="flex flex-col items-center">
-            <div className="h-24 flex items-center justify-center p-2">
-              <img src="/assets/homepage2/cert_brcgs.png" alt="BRCGS Certified" className="h-20 w-auto object-contain" />
-            </div>
-            <span className="text-xs sm:text-sm font-bold text-[#19241C] mt-2">BRCGS Certified</span>
-          </div>
-
-          {/* 2. Sedex */}
-          <div className="flex flex-col items-center">
-            <div className="h-24 flex items-center justify-center p-2">
-              <img src="/assets/homepage2/cert_sedex.png" alt="Sedex Certified" className="h-16 w-auto object-contain" />
-            </div>
-            <span className="text-xs sm:text-sm font-bold text-[#19241C] mt-2">Sedex Certified</span>
-          </div>
-
-          {/* 3. SGS */}
-          <div className="flex flex-col items-center">
-            <div className="h-24 flex items-center justify-center p-2">
-              <img src="/assets/homepage2/cert_sgs.png" alt="SGS Food Safety" className="h-20 w-auto object-contain" />
-            </div>
-            <span className="text-xs sm:text-sm font-bold text-[#19241C] mt-2">SGS Food Safety</span>
-          </div>
-
-        </div>
-
-        {/* View Certifications Button */}
-        <div className="mt-12">
-          <button 
-            onClick={() => openQuote('Certifications Inspection')}
-            className="bg-[#cd9922] hover:bg-[#b5851b] text-white px-7 py-3 rounded-full font-medium text-sm inline-flex items-center gap-2.5 shadow-sm transition-all group active:scale-95"
-          >
-            <span>View Our Certifications</span>
-            <span className="w-5 h-5 rounded-full bg-white text-[#cd9922] flex items-center justify-center text-[10px] transition-transform group-hover:translate-x-0.5">
-              ▶
-            </span>
-          </button>
         </div>
       </section>
 
@@ -1985,6 +1936,57 @@ export default function HomePage2({ navigate }) {
               </div>
             )}
 
+          </div>
+        </div>
+      )}
+
+      {/* ── CERTIFICATE PDF POPUP MODAL ── */}
+      {activeCertModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm animate-in fade-in"
+          onClick={() => setActiveCertModal(null)}
+        >
+          <div
+            className="bg-[#FAF7F2] text-[#1B251D] w-full max-w-4xl h-[85vh] rounded-3xl border border-[#D9D1C2] shadow-2xl flex flex-col overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5DEC9]">
+              <div className="flex items-center gap-3">
+                <img
+                  src={activeCertModal.image}
+                  alt={activeCertModal.title}
+                  className="w-9 h-9 rounded-full object-contain bg-white border border-[#D9D1C2] p-1"
+                />
+                <h3 className="text-base sm:text-lg font-bold font-['Outfit'] text-[#19241C]">
+                  {activeCertModal.title}
+                </h3>
+              </div>
+              <div className="flex items-center gap-2">
+                <a
+                  href={activeCertModal.pdfUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-3.5 py-1.5 rounded-full bg-[#28543E] text-white text-xs font-semibold hover:bg-[#1e402f] transition-colors inline-flex items-center gap-1.5"
+                >
+                  <Download size={13} />
+                  <span>Open PDF</span>
+                </a>
+                <button
+                  onClick={() => setActiveCertModal(null)}
+                  className="p-1.5 rounded-full text-[#65736A] hover:text-[#19241C] hover:bg-black/5 transition-colors"
+                  aria-label="Close modal"
+                >
+                  <X size={20} />
+                </button>
+              </div>
+            </div>
+            <div className="flex-1 bg-[#EFEADE]">
+              <iframe
+                src={activeCertModal.pdfUrl}
+                title={activeCertModal.title}
+                className="w-full h-full border-0"
+              />
+            </div>
           </div>
         </div>
       )}

@@ -208,8 +208,8 @@ const PRODUCTS_LIST = [
     categoryId: 'meal-trays',
     category: 'Meal Trays',
     subCategory: 'Meal Trays (Sold Separately)',
-    image: '/assets/products2/catalog/meal_3cp_new_1.jpg',
-    images: ['/assets/products2/catalog/meal_3cp_new_1.jpg', '/assets/products2/catalog/meal_3cp_new_2.jpg'],
+    image: '/assets/products2/catalog/meal_3cp_new_2.jpg',
+    images: ['/assets/products2/catalog/meal_3cp_new_2.jpg', '/assets/products2/catalog/meal_3cp_new_1.jpg'],
     capacity: '3 Compartment',
     dimensions: '3CP Standard',
     description: '3-compartment bagasse meal tray (sold separately from lid). Engineered for balanced meal delivery and portion control.'
@@ -232,8 +232,8 @@ const PRODUCTS_LIST = [
     categoryId: 'meal-trays',
     category: 'Meal Trays',
     subCategory: 'Meal Trays (Sold Separately)',
-    image: '/assets/products2/catalog/meal_5cp_school_1.jpg',
-    images: ['/assets/products2/catalog/meal_5cp_school_1.jpg', '/assets/products2/catalog/meal_5cp_school_2.jpg'],
+    image: '/assets/products2/catalog/meal_5cp_school_2.jpg',
+    images: ['/assets/products2/catalog/meal_5cp_school_2.jpg', '/assets/products2/catalog/meal_5cp_school_1.jpg'],
     capacity: '5 Compartment School',
     dimensions: '5CP School Format',
     description: '5-compartment school meal tray (sold separately from lid) sized for campus cafeterias, kids meals, and educational institutions.'
@@ -354,8 +354,8 @@ const PRODUCTS_LIST = [
     categoryId: 'trays',
     category: 'Trays',
     subCategory: 'Without Lids',
-    image: '/assets/products2/catalog/tray_4d_1.png',
-    images: ['/assets/products2/catalog/tray_4d_1.png', '/assets/products2/catalog/tray_4d_2.png'],
+    image: '/assets/products2/catalog/tray_4d_2.png',
+    images: ['/assets/products2/catalog/tray_4d_2.png', '/assets/products2/catalog/tray_4d_1.png'],
     capacity: '4D Format',
     dimensions: '4D Tray',
     description: '4D bagasse serving tray (without lid) offering durable support for hot and cold dishes.'
@@ -535,6 +535,22 @@ export default function CatalogPage2({ navigate }) {
   const [activeSlideIdx, setActiveSlideIdx] = useState(0);
   const [inquiryProduct, setInquiryProduct] = useState(null);
   const [inquirySubmitted, setInquirySubmitted] = useState(false);
+  const [enquiryList, setEnquiryList] = useState([]);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  const isInEnquiry = (id) => enquiryList.some((item) => item.id === id);
+
+  const toggleEnquiryItem = (product) => {
+    setEnquiryList((prev) =>
+      prev.some((item) => item.id === product.id)
+        ? prev.filter((item) => item.id !== product.id)
+        : [...prev, { id: product.id, name: product.name, image: product.image }]
+    );
+  };
+
+  const removeEnquiryItem = (id) => {
+    setEnquiryList((prev) => prev.filter((item) => item.id !== id));
+  };
 
   const openProductView = (product) => {
     setSelectedViewProduct(product);
@@ -617,17 +633,6 @@ export default function CatalogPage2({ navigate }) {
   return (
     <div className="relative min-h-screen bg-[#F4EFE6] text-[#1B251D] font-['Plus_Jakarta_Sans'] overflow-x-hidden selection:bg-[#28543E] selection:text-white">
       
-      {/* ── BACKGROUND DECORATIVE CONCENTRIC CIRCLES (Matching Reference) ── */}
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden flex items-center justify-center">
-        {[500, 680, 860, 1040, 1220, 1400, 1600].map((size, idx) => (
-          <div
-            key={idx}
-            style={{ width: `${size}px`, height: `${size}px` }}
-            className="absolute rounded-full border border-[#DFD8CA]/65"
-          />
-        ))}
-      </div>
-
       {/* ── BROCHURE TOAST NOTIFICATION ── */}
       {brochureToast && (
         <div className="fixed top-6 right-6 z-50 bg-[#28543E] text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 animate-bounce">
@@ -859,8 +864,17 @@ export default function CatalogPage2({ navigate }) {
                           <img 
                             src={product.image} 
                             alt={product.name}
-                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            className={`w-full h-full object-cover transition-opacity duration-300 ${
+                              product.images?.[1] ? 'group-hover:opacity-0' : ''
+                            }`}
                           />
+                          {product.images?.[1] && (
+                            <img
+                              src={product.images[1]}
+                              alt={`${product.name} alternate view`}
+                              className="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                            />
+                          )}
                           {product.subCategory && (
                             <span className="absolute top-2.5 left-2.5 bg-black/55 backdrop-blur-md text-white text-[10px] font-semibold px-2.5 py-1 rounded-full border border-white/15">
                               {product.subCategory}
@@ -887,11 +901,15 @@ export default function CatalogPage2({ navigate }) {
                         </button>
 
                         <button
-                          onClick={() => openInquiry(product.name)}
-                          className="bg-[#28543E] hover:bg-[#1E4231] text-white pl-3.5 pr-2.5 py-2 rounded-full font-medium text-[11px] sm:text-xs inline-flex items-center justify-between gap-1.5 transition-all active:scale-95 group/inq shrink-0"
+                          onClick={() => toggleEnquiryItem(product)}
+                          className={`${
+                            isInEnquiry(product.id)
+                              ? 'bg-[#cd9922] hover:bg-[#b5851b]'
+                              : 'bg-[#28543E] hover:bg-[#1E4231]'
+                          } text-white pl-3.5 pr-2.5 py-2 rounded-full font-medium text-[11px] sm:text-xs inline-flex items-center justify-between gap-1.5 transition-all active:scale-95 group/inq shrink-0`}
                         >
-                          <span>Inquiry</span>
-                          <span className="w-4 h-4 rounded-full bg-white text-[#28543E] flex items-center justify-center text-[8px] shrink-0 transition-transform group-hover/inq:translate-x-0.5">
+                          <span>{isInEnquiry(product.id) ? 'Added ✓' : 'Inquiry'}</span>
+                          <span className={`w-4 h-4 rounded-full bg-white ${isInEnquiry(product.id) ? 'text-[#cd9922]' : 'text-[#28543E]'} flex items-center justify-center text-[8px] shrink-0 transition-transform group-hover/inq:translate-x-0.5`}>
                             ▶
                           </span>
                         </button>
@@ -1127,11 +1145,17 @@ export default function CatalogPage2({ navigate }) {
 
                 <div className="mt-8 pt-2 flex items-center gap-3">
                   <button
-                    onClick={() => openInquiry(selectedViewProduct.name)}
-                    className="w-full bg-[#28543E] hover:bg-[#1E4231] text-white py-4 px-7 rounded-full font-bold text-sm sm:text-base inline-flex items-center justify-center gap-3 shadow-lg transition-all active:scale-[0.99] cursor-pointer"
+                    onClick={() => toggleEnquiryItem(selectedViewProduct)}
+                    className={`w-full ${
+                      isInEnquiry(selectedViewProduct.id)
+                        ? 'bg-[#cd9922] hover:bg-[#b5851b]'
+                        : 'bg-[#28543E] hover:bg-[#1E4231]'
+                    } text-white py-4 px-7 rounded-full font-bold text-sm sm:text-base inline-flex items-center justify-center gap-3 shadow-lg transition-all active:scale-[0.99] cursor-pointer`}
                   >
-                    <span>Send Bulk Inquiry</span>
-                    <span className="w-5 h-5 rounded-full bg-white text-[#28543E] flex items-center justify-center text-[10px]">
+                    <span>
+                      {isInEnquiry(selectedViewProduct.id) ? 'Added to Inquiry List ✓' : 'Add to Inquiry List'}
+                    </span>
+                    <span className={`w-5 h-5 rounded-full bg-white ${isInEnquiry(selectedViewProduct.id) ? 'text-[#cd9922]' : 'text-[#28543E]'} flex items-center justify-center text-[10px]`}>
                       ▶
                     </span>
                   </button>
@@ -1140,6 +1164,97 @@ export default function CatalogPage2({ navigate }) {
             </div>
           </div>
         </div>
+      )}
+
+      {/* ── INQUIRY SIDEBAR TOGGLE BUTTON (DESKTOP & MOBILE) ── */}
+      <button
+        type="button"
+        onClick={() => setIsSidebarOpen((prev) => !prev)}
+        className="inline-flex fixed right-4 bottom-4 sm:right-6 sm:bottom-6 z-40 items-center gap-2.5 bg-[#28543E] hover:bg-[#1E4231] text-white px-4 py-2.5 sm:px-5 sm:py-3 rounded-full font-semibold text-xs sm:text-sm shadow-xl border border-white/15 transition-all active:scale-95 cursor-pointer"
+      >
+        <span>{isSidebarOpen ? 'Hide Inquiry List' : 'Inquiry List'}</span>
+        <span className="min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#cd9922] text-white text-xs font-bold flex items-center justify-center">
+          {enquiryList.length}
+        </span>
+      </button>
+
+      {/* ── SLIDE-OVER INQUIRY SIDEBAR (HIDDEN BY DEFAULT, DESKTOP & MOBILE) ── */}
+      {isSidebarOpen && (
+        <aside className="flex fixed top-0 right-0 h-screen w-full max-w-[340px] z-50 bg-[#FAF7F2] border-l border-[#E2D9C8] shadow-2xl flex-col">
+          {/* Sidebar Header */}
+          <div className="px-6 py-5 border-b border-[#E5DEC9] flex items-center justify-between">
+            <div className="flex items-center gap-2.5">
+              <h3 className="text-lg font-extrabold text-[#19241C] font-['Outfit']">
+                Inquiry List
+              </h3>
+              <span className="px-2 py-0.5 rounded-full bg-[#28543E]/10 text-[#28543E] text-xs font-bold">
+                {enquiryList.length}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsSidebarOpen(false)}
+              className="p-1.5 rounded-full text-[#65736A] hover:text-[#19241C] hover:bg-black/5 transition-colors"
+              aria-label="Close inquiry sidebar"
+            >
+              <X size={18} />
+            </button>
+          </div>
+
+          {/* Neat Product List (Small Thumbnail + Title Only) */}
+          <div className="flex-1 overflow-y-auto px-5 py-4 space-y-2.5">
+            {enquiryList.length === 0 ? (
+              <div className="h-full flex flex-col items-center justify-center text-center px-4 text-[#65736A]">
+                <p className="text-sm font-medium text-[#19241C]">Your inquiry list is empty</p>
+                <p className="text-xs mt-1 leading-relaxed">
+                  Click <strong>Inquiry</strong> on any product to add it here.
+                </p>
+              </div>
+            ) : (
+              enquiryList.map((item) => (
+                <div
+                  key={item.id}
+                  className="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-[#EAE3D5] shadow-2xs"
+                >
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="w-11 h-11 rounded-lg object-cover shrink-0 bg-[#EFEADE]"
+                  />
+                  <span className="flex-1 text-sm font-semibold text-[#19241C] font-['Outfit'] leading-snug line-clamp-2">
+                    {item.name}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => removeEnquiryItem(item.id)}
+                    className="p-1.5 rounded-full text-[#8C7B6E] hover:text-[#91593A] hover:bg-black/5 transition-colors shrink-0"
+                    aria-label={`Remove ${item.name}`}
+                  >
+                    <X size={15} />
+                  </button>
+                </div>
+              ))
+            )}
+          </div>
+
+          {/* Sidebar Footer: Send Enquiry Button */}
+          <div className="p-5 border-t border-[#E5DEC9] bg-[#F5F1E9]">
+            <button
+              type="button"
+              disabled={enquiryList.length === 0}
+              onClick={() => {
+                setIsSidebarOpen(false);
+                openInquiry(enquiryList.map((i) => i.name).join(', '));
+              }}
+              className="w-full bg-[#28543E] hover:bg-[#1E4231] disabled:opacity-45 disabled:pointer-events-none text-white py-3.5 px-6 rounded-full font-bold text-sm inline-flex items-center justify-center gap-2.5 shadow-md transition-all active:scale-[0.99] cursor-pointer"
+            >
+              <span>Send Enquiry ({enquiryList.length})</span>
+              <span className="w-4 h-4 rounded-full bg-white text-[#28543E] flex items-center justify-center text-[9px]">
+                ▶
+              </span>
+            </button>
+          </div>
+        </aside>
       )}
 
       {/* ── PRODUCT INQUIRY MODAL ── */}
@@ -1170,10 +1285,35 @@ export default function CatalogPage2({ navigate }) {
                 <div className="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#28543E]/10 text-[#28543E] mb-2">
                   Product Inquiry
                 </div>
-                <h3 className="text-2xl font-extrabold font-['Outfit'] text-[#19241C]">
-                  {inquiryProduct}
-                </h3>
-                <p className="text-xs text-[#65736A] mt-1">
+                {enquiryList.length > 0 ? (
+                  <>
+                    <h3 className="text-xl sm:text-2xl font-extrabold font-['Outfit'] text-[#19241C]">
+                      Selected Products ({enquiryList.length})
+                    </h3>
+                    <div className="mt-3 max-h-36 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2 pr-1">
+                      {enquiryList.map((item) => (
+                        <div
+                          key={item.id}
+                          className="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-[#E5DEC9] shadow-2xs"
+                        >
+                          <img
+                            src={item.image}
+                            alt={item.name}
+                            className="w-9 h-9 rounded-lg object-cover shrink-0 bg-[#EFEADE]"
+                          />
+                          <span className="text-xs font-semibold text-[#19241C] font-['Outfit'] leading-tight line-clamp-2">
+                            {item.name}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <h3 className="text-2xl font-extrabold font-['Outfit'] text-[#19241C]">
+                    {inquiryProduct}
+                  </h3>
+                )}
+                <p className="text-xs text-[#65736A] mt-2">
                   Enter your details below to receive FOB/CIF export rates, MOQ details, and sample availability.
                 </p>
 

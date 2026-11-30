@@ -237,24 +237,6 @@ export default function DivisionTransitionLayer({
         </div>
       )}
 
-      {/* Concentric Subtle Brand Ring Motif */}
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-35">
-        <div
-          className="w-[460px] h-[460px] sm:w-[680px] sm:h-[680px] rounded-full border transition-transform duration-700 ease-out"
-          style={{
-            borderColor: theme.isDark ? 'rgba(255,255,255,0.08)' : 'rgba(25,36,28,0.08)',
-            transform: isExpanded ? 'scale(1)' : 'scale(0.8)',
-          }}
-        />
-        <div
-          className="absolute w-[640px] h-[640px] sm:w-[960px] sm:h-[960px] rounded-full border transition-transform duration-700 ease-out"
-          style={{
-            borderColor: theme.isDark ? 'rgba(255,255,255,0.05)' : 'rgba(25,36,28,0.05)',
-            transform: isExpanded ? 'scale(1)' : 'scale(0.72)',
-          }}
-        />
-      </div>
-
       {/* Main Centered Division Brand & Loading Progress */}
       <div
         className="relative z-10 flex flex-col items-center px-6 text-center max-w-md w-full"
