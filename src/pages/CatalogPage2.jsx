@@ -12,8 +12,7 @@ import {
 } from 'lucide-react';
 
 const PLACEHOLDER_IMAGES = [
-  '/assets/products2/placeholder_1.jpg',
-  '/assets/products2/placeholder_2.jpg'
+  '/assets/products2/missing_image.svg'
 ];
 
 const CATEGORIES = [
@@ -28,15 +27,15 @@ const CATEGORIES = [
 ];
 
 const PRODUCTS_LIST = [
-  // ── 1. ANTILOCK CONTAINERS (6) ──
+  // ── 1. ANTILOCK CONTAINERS (7) ──
   {
     id: 'oval-container-500ml',
     name: 'Oval Container – 500ml',
     categoryId: 'antilock-containers',
     category: 'Antilock Containers',
     subCategory: 'Containers (Sold Separately)',
-    image: '/assets/products2/catalog/antilock_oval_1.png',
-    images: ['/assets/products2/catalog/antilock_oval_1.png', '/assets/products2/catalog/antilock_oval_2.png'],
+    image: '/assets/products2/catalog/antilock_oval_1.webp',
+    images: ['/assets/products2/catalog/antilock_oval_1.webp', '/assets/products2/catalog/antilock_oval_2.webp'],
     capacity: '500 ml',
     dimensions: 'Standard Oval',
     description: 'Molded sugarcane bagasse 500ml oval antilock container (sold separately from lid). Leak-resistant, microwave safe, and 100% compostable.'
@@ -47,8 +46,8 @@ const PRODUCTS_LIST = [
     categoryId: 'antilock-containers',
     category: 'Antilock Containers',
     subCategory: 'Containers (Sold Separately)',
-    image: '/assets/products2/catalog/antilock_rect_1.png',
-    images: ['/assets/products2/catalog/antilock_rect_1.png', '/assets/products2/catalog/antilock_rect_2.png'],
+    image: '/assets/products2/catalog/antilock_rect_1.webp',
+    images: ['/assets/products2/catalog/antilock_rect_1.webp', '/assets/products2/catalog/antilock_rect_2.webp'],
     capacity: '750 ml',
     dimensions: 'Standard Rectangle',
     description: 'Sturdy 750ml rectangular bagasse antilock container (sold separately from lid). Engineered for hot and cold food delivery.'
@@ -59,8 +58,8 @@ const PRODUCTS_LIST = [
     categoryId: 'antilock-containers',
     category: 'Antilock Containers',
     subCategory: 'Containers (Sold Separately)',
-    image: '/assets/products2/catalog/antilock_rect_1.png',
-    images: ['/assets/products2/catalog/antilock_rect_1.png', '/assets/products2/catalog/antilock_rect_2.png'],
+    image: '/assets/products2/catalog/antilock_rect_1.webp',
+    images: ['/assets/products2/catalog/antilock_rect_1.webp', '/assets/products2/catalog/antilock_rect_2.webp'],
     capacity: '1000 ml',
     dimensions: 'Large Rectangle',
     description: 'Generous 1000ml rectangular bagasse antilock container (sold separately from lid). Ideal for full meals, curries, and family-size portions.'
@@ -71,8 +70,8 @@ const PRODUCTS_LIST = [
     categoryId: 'antilock-containers',
     category: 'Antilock Containers',
     subCategory: 'Lids (Sold Separately)',
-    image: '/assets/products2/catalog/antilock_oval_lid.jpg',
-    images: ['/assets/products2/catalog/antilock_oval_lid.jpg'],
+    image: '/assets/products2/catalog/antilock_oval_lid.webp',
+    images: ['/assets/products2/catalog/antilock_oval_lid.webp'],
     capacity: 'Fits 500ml Oval Container',
     dimensions: 'Oval Antilock Fit',
     description: 'Precision-molded snap-fit oval lid designed for the 500ml Oval Antilock Container (sold separately).'
@@ -83,8 +82,8 @@ const PRODUCTS_LIST = [
     categoryId: 'antilock-containers',
     category: 'Antilock Containers',
     subCategory: 'Lids (Sold Separately)',
-    image: '/assets/products2/catalog/antilock_rect_lid.jpg',
-    images: ['/assets/products2/catalog/antilock_rect_lid.jpg'],
+    image: '/assets/products2/catalog/antilock_rect_lid.webp',
+    images: ['/assets/products2/catalog/antilock_rect_lid.webp'],
     capacity: 'Fits 750ml & 1000ml Rectangle Containers',
     dimensions: 'Rectangle Antilock Fit',
     description: 'Secure antilock rectangular lid engineered for leak-free food transport on 750ml and 1000ml rectangle containers (sold separately).'
@@ -95,8 +94,8 @@ const PRODUCTS_LIST = [
     categoryId: 'antilock-containers',
     category: 'Antilock Containers',
     subCategory: 'Containers (Sold Separately)',
-    image: '/assets/products2/catalog/antilock_round_1.jpg',
-    images: ['/assets/products2/catalog/antilock_round_1.jpg', '/assets/products2/catalog/antilock_round_2.jpg'],
+    image: '/assets/products2/catalog/antilock_round_1.webp',
+    images: ['/assets/products2/catalog/antilock_round_1.webp', '/assets/products2/catalog/antilock_round_2.webp'],
     capacity: '500 ml',
     dimensions: 'Standard Round',
     description: 'Molded sugarcane bagasse 500ml round antilock container (sold separately from lid). Leak-resistant, microwave safe, and 100% compostable.'
@@ -107,8 +106,8 @@ const PRODUCTS_LIST = [
     categoryId: 'antilock-containers',
     category: 'Antilock Containers',
     subCategory: 'Lids (Sold Separately)',
-    image: '/assets/products2/catalog/antilock_round_container_lid.jpg',
-    images: ['/assets/products2/catalog/antilock_round_container_lid.jpg'],
+    image: '/assets/products2/catalog/antilock_round_container_lid.webp',
+    images: ['/assets/products2/catalog/antilock_round_container_lid.webp'],
     capacity: 'Fits 500ml Round Container',
     dimensions: 'Round Antilock Fit',
     description: 'Precision-molded snap-fit round lid designed for the 500ml Round Antilock Container (sold separately).'
@@ -121,8 +120,8 @@ const PRODUCTS_LIST = [
     categoryId: 'dip-cups-with-lids',
     category: 'Dip Cups With Lids',
     subCategory: 'Dip Cups (Sold Separately)',
-    image: '/assets/products2/catalog/dipcup_1oz_1.png',
-    images: ['/assets/products2/catalog/dipcup_1oz_1.png', '/assets/products2/catalog/dipcup_1oz_2.png'],
+    image: '/assets/products2/catalog/dipcup_1oz_1.webp',
+    images: ['/assets/products2/catalog/dipcup_1oz_1.webp', '/assets/products2/catalog/dipcup_1oz_2.webp'],
     capacity: '1 oz',
     dimensions: '1oz Portion Cup',
     description: 'Compact 1oz biodegradable bagasse dip and condiment cup (sold separately from lid). Perfect for sauces, dressings, and chutneys.'
@@ -133,8 +132,8 @@ const PRODUCTS_LIST = [
     categoryId: 'dip-cups-with-lids',
     category: 'Dip Cups With Lids',
     subCategory: 'Dip Cups (Sold Separately)',
-    image: '/assets/products2/catalog/dipcup_2oz_1.png',
-    images: ['/assets/products2/catalog/dipcup_2oz_1.png', '/assets/products2/catalog/dipcup_2oz_2.png'],
+    image: '/assets/products2/catalog/dipcup_2oz_1.webp',
+    images: ['/assets/products2/catalog/dipcup_2oz_1.webp', '/assets/products2/catalog/dipcup_2oz_2.webp'],
     capacity: '2 oz',
     dimensions: '2oz Portion Cup',
     description: '2oz plant-fiber dip and sauce cup (sold separately from lid). Grease-resistant and sturdy for hot or cold condiments.'
@@ -145,8 +144,8 @@ const PRODUCTS_LIST = [
     categoryId: 'dip-cups-with-lids',
     category: 'Dip Cups With Lids',
     subCategory: 'Lid (Sold Separately)',
-    image: '/assets/products2/catalog/dipcup_lid.png',
-    images: ['/assets/products2/catalog/dipcup_lid.png'],
+    image: '/assets/products2/catalog/dipcup_lid.webp',
+    images: ['/assets/products2/catalog/dipcup_lid.webp'],
     capacity: 'Fits 1oz & 2oz',
     dimensions: 'Universal Dip Cup Fit',
     description: 'Universal snap-on lid engineered to fit both 1oz and 2oz Dip Cups securely for spill-free takeout (sold separately).'
@@ -159,8 +158,8 @@ const PRODUCTS_LIST = [
     categoryId: 'clamshell',
     category: 'Clamshell',
     subCategory: 'Regular',
-    image: '/assets/products2/catalog/clamshell_reg_1.png',
-    images: ['/assets/products2/catalog/clamshell_reg_1.png', '/assets/products2/catalog/clamshell_reg_2.png'],
+    image: '/assets/products2/catalog/clamshell_reg_1.webp',
+    images: ['/assets/products2/catalog/clamshell_reg_1.webp', '/assets/products2/catalog/clamshell_reg_2.webp'],
     capacity: 'Regular (Single Compartment)',
     dimensions: '6 × 6 inch',
     description: '6×6 inch regular single-compartment hinged bagasse clamshell box. Ideal for burgers, sandwiches, snacks, and pastries.'
@@ -171,8 +170,8 @@ const PRODUCTS_LIST = [
     categoryId: 'clamshell',
     category: 'Clamshell',
     subCategory: 'Regular',
-    image: '/assets/products2/catalog/clamshell_reg_1.png',
-    images: ['/assets/products2/catalog/clamshell_reg_1.png', '/assets/products2/catalog/clamshell_reg_2.png'],
+    image: '/assets/products2/catalog/clamshell_reg_1.webp',
+    images: ['/assets/products2/catalog/clamshell_reg_1.webp', '/assets/products2/catalog/clamshell_reg_2.webp'],
     capacity: 'Regular (Single Compartment)',
     dimensions: '8 × 8 inch',
     description: '8×8 inch regular hinged bagasse clamshell container. Heavy-duty construction for main courses and takeout meals.'
@@ -183,8 +182,8 @@ const PRODUCTS_LIST = [
     categoryId: 'clamshell',
     category: 'Clamshell',
     subCategory: 'Regular',
-    image: '/assets/products2/catalog/clamshell_reg_1.png',
-    images: ['/assets/products2/catalog/clamshell_reg_1.png', '/assets/products2/catalog/clamshell_reg_2.png'],
+    image: '/assets/products2/catalog/clamshell_reg_1.webp',
+    images: ['/assets/products2/catalog/clamshell_reg_1.webp', '/assets/products2/catalog/clamshell_reg_2.webp'],
     capacity: 'Regular (Single Compartment)',
     dimensions: '9 × 9 inch',
     description: '9×9 inch regular single-compartment bagasse clamshell box designed for generous meal portions and catering.'
@@ -195,22 +194,22 @@ const PRODUCTS_LIST = [
     categoryId: 'clamshell',
     category: 'Clamshell',
     subCategory: '3CP',
-    image: '/assets/products2/catalog/clamshell_3cp_1.png',
-    images: ['/assets/products2/catalog/clamshell_3cp_1.png', '/assets/products2/catalog/clamshell_3cp_2.png'],
+    image: '/assets/products2/catalog/clamshell_3cp_1.webp',
+    images: ['/assets/products2/catalog/clamshell_3cp_1.webp', '/assets/products2/catalog/clamshell_3cp_2.webp'],
     capacity: '3 Compartment (3CP)',
     dimensions: '9 × 9 inch',
     description: '9×9 inch 3-compartment (3CP) hinged bagasse clamshell box keeping main dishes and two sides neatly separated.'
   },
 
-  // ── 4. MEAL TRAYS (12) ──
+  // ── 4. MEAL TRAYS (9) ──
   {
     id: '3cp-meal-tray',
     name: '3CP Meal Tray',
     categoryId: 'meal-trays',
     category: 'Meal Trays',
     subCategory: 'Meal Trays (Sold Separately)',
-    image: '/assets/products2/catalog/meal_3cp_new_2.jpg',
-    images: ['/assets/products2/catalog/meal_3cp_new_2.jpg', '/assets/products2/catalog/meal_3cp_new_1.jpg'],
+    image: '/assets/products2/catalog/meal_3cp_1.webp',
+    images: ['/assets/products2/catalog/meal_3cp_1.webp', '/assets/products2/catalog/meal_3cp_2.webp'],
     capacity: '3 Compartment',
     dimensions: '3CP Standard',
     description: '3-compartment bagasse meal tray (sold separately from lid). Engineered for balanced meal delivery and portion control.'
@@ -221,8 +220,15 @@ const PRODUCTS_LIST = [
     categoryId: 'meal-trays',
     category: 'Meal Trays',
     subCategory: 'Meal Trays (Sold Separately)',
-    image: '/assets/products2/catalog/meal_5cp_1.png',
-    images: ['/assets/products2/catalog/meal_5cp_1.png', '/assets/products2/catalog/meal_5cp_2.png'],
+    image: '/assets/products2/catalog/meal_5cp_1.webp',
+    images: [
+      '/assets/products2/catalog/meal_5cp_1.webp',
+      '/assets/products2/catalog/meal_5cp_2.webp',
+      '/assets/products2/catalog/meal_5cp_alt_1.webp',
+      '/assets/products2/catalog/meal_5cp_alt_2.webp',
+      '/assets/products2/catalog/meal_4cp_1.webp',
+      '/assets/products2/catalog/meal_4cp_2.webp',
+    ],
     capacity: '5 Compartment Square',
     dimensions: '5CP Square',
     description: '5-compartment square bagasse thali/meal tray (sold separately from lid) built for full-course meals and institutional dining.'
@@ -233,8 +239,8 @@ const PRODUCTS_LIST = [
     categoryId: 'meal-trays',
     category: 'Meal Trays',
     subCategory: 'Meal Trays (Sold Separately)',
-    image: '/assets/products2/catalog/meal_5cp_school_2.jpg',
-    images: ['/assets/products2/catalog/meal_5cp_school_2.jpg', '/assets/products2/catalog/meal_5cp_school_1.jpg'],
+    image: '/assets/products2/catalog/meal_5cp_school_1.webp',
+    images: ['/assets/products2/catalog/meal_5cp_school_1.webp', '/assets/products2/catalog/meal_5cp_school_2.webp'],
     capacity: '5 Compartment School',
     dimensions: '5CP School Format',
     description: '5-compartment school meal tray (sold separately from lid) sized for campus cafeterias, kids meals, and educational institutions.'
@@ -245,8 +251,8 @@ const PRODUCTS_LIST = [
     categoryId: 'meal-trays',
     category: 'Meal Trays',
     subCategory: 'Meal Trays (Sold Separately)',
-    image: '/assets/products2/catalog/meal_8cp_1.png',
-    images: ['/assets/products2/catalog/meal_8cp_1.png', '/assets/products2/catalog/meal_8cp_2.png'],
+    image: '/assets/products2/catalog/meal_8cp_1.webp',
+    images: ['/assets/products2/catalog/meal_8cp_1.webp', '/assets/products2/catalog/meal_8cp_2.webp'],
     capacity: '8 Compartment',
     dimensions: '8CP Full Thali',
     description: '8-compartment multi-section bagasse meal tray (sold separately from lid) crafted for elaborate thalis and specialty platters.'
@@ -257,8 +263,8 @@ const PRODUCTS_LIST = [
     categoryId: 'meal-trays',
     category: 'Meal Trays',
     subCategory: 'Lids (Sold Separately)',
-    image: '/assets/products2/catalog/meal_3cp_lid.png',
-    images: ['/assets/products2/catalog/meal_3cp_lid.png'],
+    image: '/assets/products2/catalog/meal_3cp_lid.webp',
+    images: ['/assets/products2/catalog/meal_3cp_lid.webp'],
     capacity: 'Fits 3CP Meal Tray',
     dimensions: '3CP Lid Fit',
     description: 'Matching snap-fit lid for the 3CP Meal Tray (sold separately) ensuring spill-resistant transport and stackability.'
@@ -269,8 +275,8 @@ const PRODUCTS_LIST = [
     categoryId: 'meal-trays',
     category: 'Meal Trays',
     subCategory: 'Lids (Sold Separately)',
-    image: '/assets/products2/catalog/meal_4cp_lid.png',
-    images: ['/assets/products2/catalog/meal_4cp_lid.png'],
+    image: '/assets/products2/catalog/meal_4cp_lid.webp',
+    images: ['/assets/products2/catalog/meal_4cp_lid.webp'],
     capacity: 'Fits 4CP Square Meal Tray',
     dimensions: '4CP Square Lid Fit',
     description: 'Precision-fit lid for the 4CP Square Meal Tray (sold separately) designed for secure takeaway and catering transit.'
@@ -281,8 +287,8 @@ const PRODUCTS_LIST = [
     categoryId: 'meal-trays',
     category: 'Meal Trays',
     subCategory: 'Lids (Sold Separately)',
-    image: '/assets/products2/catalog/meal_5cp_lid.png',
-    images: ['/assets/products2/catalog/meal_5cp_lid.png'],
+    image: '/assets/products2/catalog/meal_5cp_lid.webp',
+    images: ['/assets/products2/catalog/meal_5cp_lid.webp'],
     capacity: 'Fits 5CP Square Meal Tray',
     dimensions: '5CP Square Lid Fit',
     description: 'Dedicated lid for the 5CP Square Meal Tray (sold separately) offering tight closure and heat retention.'
@@ -293,8 +299,8 @@ const PRODUCTS_LIST = [
     categoryId: 'meal-trays',
     category: 'Meal Trays',
     subCategory: 'Lids (Sold Separately)',
-    image: '/assets/products2/catalog/meal_5cp_lid.png',
-    images: ['/assets/products2/catalog/meal_5cp_lid.png'],
+    image: '/assets/products2/catalog/meal_5cp_lid.webp',
+    images: ['/assets/products2/catalog/meal_5cp_lid.webp'],
     capacity: 'Fits 5CP Meal Tray School',
     dimensions: '5CP School Lid Fit',
     description: 'Matching lid for the 5CP Meal Tray School format (sold separately) for hygienic meal distribution.'
@@ -305,8 +311,8 @@ const PRODUCTS_LIST = [
     categoryId: 'meal-trays',
     category: 'Meal Trays',
     subCategory: 'Lids (Sold Separately)',
-    image: '/assets/products2/catalog/meal_8cp_lid.jpg',
-    images: ['/assets/products2/catalog/meal_8cp_lid.jpg'],
+    image: '/assets/products2/catalog/meal_8cp_lid.webp',
+    images: ['/assets/products2/catalog/meal_8cp_lid.webp'],
     capacity: 'Fits 8CP Meal Tray',
     dimensions: '8CP Lid Fit',
     description: 'Full-coverage lid for the 8CP Meal Tray (sold separately) engineered to keep multi-dish thalis intact in transit.'
@@ -319,8 +325,8 @@ const PRODUCTS_LIST = [
     categoryId: 'trays',
     category: 'Trays',
     subCategory: 'Without Lids',
-    image: '/assets/products2/catalog/tray_1d_1.png',
-    images: ['/assets/products2/catalog/tray_1d_1.png', '/assets/products2/catalog/tray_1d_2.png'],
+    image: '/assets/products2/catalog/tray_1d_1.webp',
+    images: ['/assets/products2/catalog/tray_1d_1.webp', '/assets/products2/catalog/tray_1d_2.webp'],
     capacity: '1D Format',
     dimensions: '1D Tray',
     description: '1D molded sugarcane bagasse serving tray (without lid). Rigid, oil-resistant, and 100% compostable.'
@@ -331,8 +337,8 @@ const PRODUCTS_LIST = [
     categoryId: 'trays',
     category: 'Trays',
     subCategory: 'Without Lids',
-    image: '/assets/products2/catalog/tray_2d_1.png',
-    images: ['/assets/products2/catalog/tray_2d_1.png', '/assets/products2/catalog/tray_2d_2.png'],
+    image: '/assets/products2/catalog/tray_2d_1.webp',
+    images: ['/assets/products2/catalog/tray_2d_1.webp', '/assets/products2/catalog/tray_2d_2.webp'],
     capacity: '2D Format',
     dimensions: '2D Tray',
     description: '2D bagasse food service tray (without lid) suited for snacks, combos, and quick-service dining.'
@@ -343,8 +349,8 @@ const PRODUCTS_LIST = [
     categoryId: 'trays',
     category: 'Trays',
     subCategory: 'Without Lids',
-    image: '/assets/products2/catalog/tray_3d_1.png',
-    images: ['/assets/products2/catalog/tray_3d_1.png', '/assets/products2/catalog/tray_3d_2.png'],
+    image: '/assets/products2/catalog/tray_3d_1.webp',
+    images: ['/assets/products2/catalog/tray_3d_1.webp', '/assets/products2/catalog/tray_3d_2.webp'],
     capacity: '3D Format',
     dimensions: '3D Tray',
     description: '3D compartmentalized bagasse serving tray (without lid) built for dine-in and buffet service.'
@@ -355,8 +361,8 @@ const PRODUCTS_LIST = [
     categoryId: 'trays',
     category: 'Trays',
     subCategory: 'Without Lids',
-    image: '/assets/products2/catalog/tray_4d_2.png',
-    images: ['/assets/products2/catalog/tray_4d_2.png', '/assets/products2/catalog/tray_4d_1.png'],
+    image: '/assets/products2/catalog/tray_4d_1.webp',
+    images: ['/assets/products2/catalog/tray_4d_1.webp', '/assets/products2/catalog/tray_4d_2.webp'],
     capacity: '4D Format',
     dimensions: '4D Tray',
     description: '4D bagasse serving tray (without lid) offering durable support for hot and cold dishes.'
@@ -367,8 +373,8 @@ const PRODUCTS_LIST = [
     categoryId: 'trays',
     category: 'Trays',
     subCategory: 'Without Lids',
-    image: '/assets/products2/catalog/tray_oval_1.png',
-    images: ['/assets/products2/catalog/tray_oval_1.png', '/assets/products2/catalog/tray_oval_2.png'],
+    image: '/assets/products2/catalog/tray_oval_1.webp',
+    images: ['/assets/products2/catalog/tray_oval_1.webp', '/assets/products2/catalog/tray_oval_2.webp'],
     capacity: 'Oval Format',
     dimensions: 'Oval Tray',
     description: 'Classic oval sugarcane bagasse platter tray (without lid) ideal for appetizers, entrees, and event catering.'
@@ -381,8 +387,8 @@ const PRODUCTS_LIST = [
     categoryId: 'bowls',
     category: 'Bowls',
     subCategory: 'Without Lids',
-    image: '/assets/products2/catalog/bowl_square_1.png',
-    images: ['/assets/products2/catalog/bowl_square_1.png', '/assets/products2/catalog/bowl_square_2.png'],
+    image: '/assets/products2/catalog/bowl_square_1.webp',
+    images: ['/assets/products2/catalog/bowl_square_1.webp', '/assets/products2/catalog/bowl_square_2.webp'],
     capacity: '150 ml',
     dimensions: 'Square DONA',
     description: '150ml square bagasse DONA bowl (without lid) designed for desserts, snacks, chaat, and side servings.'
@@ -393,8 +399,8 @@ const PRODUCTS_LIST = [
     categoryId: 'bowls',
     category: 'Bowls',
     subCategory: 'Without Lids',
-    image: '/assets/products2/catalog/bowl_round_1.png',
-    images: ['/assets/products2/catalog/bowl_round_1.png', '/assets/products2/catalog/bowl_round_2.png'],
+    image: '/assets/products2/catalog/bowl_round_1.webp',
+    images: ['/assets/products2/catalog/bowl_round_1.webp', '/assets/products2/catalog/bowl_round_2.webp'],
     capacity: '6 oz',
     dimensions: '6oz Standard Bowl',
     description: '6oz bagasse bowl (without lid) crafted for sides, sweets, raita, and tasting portions.'
@@ -405,8 +411,8 @@ const PRODUCTS_LIST = [
     categoryId: 'bowls',
     category: 'Bowls',
     subCategory: 'Without Lids',
-    image: '/assets/products2/catalog/bowl_round_1.png',
-    images: ['/assets/products2/catalog/bowl_round_1.png', '/assets/products2/catalog/bowl_round_2.png'],
+    image: '/assets/products2/catalog/bowl_round_1.webp',
+    images: ['/assets/products2/catalog/bowl_round_1.webp', '/assets/products2/catalog/bowl_round_2.webp'],
     capacity: '8 oz',
     dimensions: '8oz Standard Bowl',
     description: '8oz versatile bagasse bowl (without lid) suitable for hot dals, salads, soups, and desserts.'
@@ -417,8 +423,8 @@ const PRODUCTS_LIST = [
     categoryId: 'bowls',
     category: 'Bowls',
     subCategory: 'Without Lids',
-    image: '/assets/products2/catalog/bowl_round_1.png',
-    images: ['/assets/products2/catalog/bowl_round_1.png', '/assets/products2/catalog/bowl_round_2.png'],
+    image: '/assets/products2/catalog/bowl_round_1.webp',
+    images: ['/assets/products2/catalog/bowl_round_1.webp', '/assets/products2/catalog/bowl_round_2.webp'],
     capacity: '12 oz',
     dimensions: '12oz Deep Bowl',
     description: '12oz deep sugarcane bagasse bowl (without lid) engineered for soups, noodle bowls, curries, and grain bowls.'
@@ -429,8 +435,8 @@ const PRODUCTS_LIST = [
     categoryId: 'bowls',
     category: 'Bowls',
     subCategory: 'Without Lids',
-    image: '/assets/products2/catalog/bowl_round_1.png',
-    images: ['/assets/products2/catalog/bowl_round_1.png', '/assets/products2/catalog/bowl_round_2.png'],
+    image: '/assets/products2/catalog/bowl_round_1.webp',
+    images: ['/assets/products2/catalog/bowl_round_1.webp', '/assets/products2/catalog/bowl_round_2.webp'],
     capacity: '120 ml',
     dimensions: '120ml Round Bowl',
     description: '120ml round bagasse bowl (without lid) ideal for condiments, chutneys, desserts, and small side portions.'
@@ -443,8 +449,8 @@ const PRODUCTS_LIST = [
     categoryId: 'plates',
     category: 'Plates',
     subCategory: 'Without Lids',
-    image: '/assets/products2/catalog/plate_round_1.png',
-    images: ['/assets/products2/catalog/plate_round_1.png', '/assets/products2/catalog/plate_round_2.png'],
+    image: '/assets/products2/catalog/plate_round_1.webp',
+    images: ['/assets/products2/catalog/plate_round_1.webp', '/assets/products2/catalog/plate_round_2.webp'],
     capacity: '6 Inch Plain',
     dimensions: '6 inch Round',
     description: '6-inch round plain sugarcane bagasse quarter plate (without lid) for appetizers, pastries, and snacks.'
@@ -455,8 +461,8 @@ const PRODUCTS_LIST = [
     categoryId: 'plates',
     category: 'Plates',
     subCategory: 'Without Lids',
-    image: '/assets/products2/catalog/plate_round_1.png',
-    images: ['/assets/products2/catalog/plate_round_1.png', '/assets/products2/catalog/plate_round_2.png'],
+    image: '/assets/products2/catalog/plate_round_1.webp',
+    images: ['/assets/products2/catalog/plate_round_1.webp', '/assets/products2/catalog/plate_round_2.webp'],
     capacity: '7 Inch Plain',
     dimensions: '7 inch Round',
     description: '7-inch round plain bagasse plate (without lid) suited for starters, salads, and dessert service.'
@@ -467,8 +473,8 @@ const PRODUCTS_LIST = [
     categoryId: 'plates',
     category: 'Plates',
     subCategory: 'Without Lids',
-    image: '/assets/products2/catalog/plate_square_1.png',
-    images: ['/assets/products2/catalog/plate_square_1.png', '/assets/products2/catalog/plate_square_2.png'],
+    image: '/assets/products2/catalog/plate_square_1.webp',
+    images: ['/assets/products2/catalog/plate_square_1.webp', '/assets/products2/catalog/plate_square_2.webp'],
     capacity: '7 Inch Square Plain',
     dimensions: '7 inch Square',
     description: '7-inch square plain bagasse plate (without lid) offering modern presentation for catering and events.'
@@ -479,8 +485,8 @@ const PRODUCTS_LIST = [
     categoryId: 'plates',
     category: 'Plates',
     subCategory: 'Without Lids',
-    image: '/assets/products2/catalog/plate_round_1.png',
-    images: ['/assets/products2/catalog/plate_round_1.png', '/assets/products2/catalog/plate_round_2.png'],
+    image: '/assets/products2/catalog/plate_round_1.webp',
+    images: ['/assets/products2/catalog/plate_round_1.webp', '/assets/products2/catalog/plate_round_2.webp'],
     capacity: '8 Inch Plain',
     dimensions: '8 inch Round',
     description: '8-inch round plain bagasse luncheon plate (without lid). Rigid, cut-resistant, and PFAS-free.'
@@ -491,8 +497,12 @@ const PRODUCTS_LIST = [
     categoryId: 'plates',
     category: 'Plates',
     subCategory: 'Without Lids',
-    image: '/assets/products2/catalog/plate_round_1.png',
-    images: ['/assets/products2/catalog/plate_round_1.png', '/assets/products2/catalog/plate_round_2.png'],
+    image: '/assets/products2/catalog/plate_big_1.webp',
+    images: [
+      '/assets/products2/catalog/plate_big_1.webp',
+      '/assets/products2/catalog/plate_round_2.webp',
+      '/assets/products2/catalog/plate_round_1.webp',
+    ],
     capacity: '11 Inch Plain',
     dimensions: '11 inch Round',
     description: '11-inch round plain full-size dinner plate (without lid) crafted from 100% natural sugarcane bagasse.'
@@ -503,8 +513,8 @@ const PRODUCTS_LIST = [
     categoryId: 'plates',
     category: 'Plates',
     subCategory: 'Without Lids',
-    image: '/assets/products2/catalog/plate_round_4cp.jpg',
-    images: ['/assets/products2/catalog/plate_round_4cp.jpg'],
+    image: '/assets/products2/missing_image.svg',
+    images: ['/assets/products2/missing_image.svg'],
     capacity: '11 Inch (4 CP)',
     dimensions: '11 inch Round 4CP',
     description: '11-inch round 4-compartment (4CP) bagasse plate (without lid) keeping curries, breads, and sides neatly separated.'
@@ -515,8 +525,8 @@ const PRODUCTS_LIST = [
     categoryId: 'plates',
     category: 'Plates',
     subCategory: 'Without Lids',
-    image: '/assets/products2/catalog/plate_round_4cp.jpg',
-    images: ['/assets/products2/catalog/plate_round_4cp.jpg'],
+    image: '/assets/products2/missing_image.svg',
+    images: ['/assets/products2/missing_image.svg'],
     capacity: '12 Inch (4 CP)',
     dimensions: '12 inch Round 4CP',
     description: '12-inch large round 4-compartment (4CP) bagasse banquet plate (without lid) for generous full-course meals.'

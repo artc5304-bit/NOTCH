@@ -88,16 +88,16 @@ export default function HomePage2({ navigate }) {
 
   // Hero Mosaic: 10 Individual Cards Rotating at Independent Random Times
   const heroCardPools = [
-    ['/assets/products2/catalog/antilock_oval_2.png'],
-    ['/assets/products2/catalog/antilock_round_2.jpg'],
-    ['/assets/products2/catalog/meal_5cp_2.png'],
-    ['/assets/products2/catalog/clamshell_reg_2.png'],
-    ['/assets/products2/catalog/meal_3cp_new_1.jpg'],
-    ['/assets/products2/catalog/plate_round_2.png'],
-    ['/assets/products2/catalog/meal_8cp_2.png'],
-    ['/assets/products2/catalog/bowl_round_2.png'],
-    ['/assets/products2/catalog/clamshell_3cp_2.png'],
-    ['/assets/products2/catalog/meal_5cp_school_1.jpg'],
+    ['/assets/products2/catalog/antilock_oval_2.webp'],
+    ['/assets/products2/catalog/antilock_round_2.webp'],
+    ['/assets/products2/catalog/meal_5cp_2.webp'],
+    ['/assets/products2/catalog/clamshell_reg_2.webp'],
+    ['/assets/products2/catalog/meal_3cp_2.webp'],
+    ['/assets/products2/catalog/plate_round_2.webp'],
+    ['/assets/products2/catalog/meal_8cp_2.webp'],
+    ['/assets/products2/catalog/bowl_round_2.webp'],
+    ['/assets/products2/catalog/clamshell_3cp_2.webp'],
+    ['/assets/products2/catalog/meal_5cp_alt_2.webp'],
   ];
 
   const [heroCardIndices, setHeroCardIndices] = useState(
@@ -829,7 +829,7 @@ export default function HomePage2({ navigate }) {
           <div className="flex flex-col group shrink-0 w-[78%] sm:w-[60%] md:w-auto snap-start">
             <div className="relative overflow-hidden rounded-[28px] shadow-sm bg-white/40">
               <img 
-                src="/assets/products/antileak-containers/rectangular/Antileak_Container_Rectangle_Product.png" 
+                src="/assets/products2/catalog/antilock_rect_2.webp" 
                 alt="Antileak Containers" 
                 className="w-full h-[340px] sm:h-[360px] md:h-[300px] object-cover transition-transform duration-500 group-hover:scale-105" 
               />
@@ -843,7 +843,7 @@ export default function HomePage2({ navigate }) {
           <div className="flex flex-col group shrink-0 w-[78%] sm:w-[60%] md:w-auto snap-start">
             <div className="relative overflow-hidden rounded-[28px] shadow-sm bg-white/40">
               <img 
-                src="/assets/products/clampshell/clampshell.png" 
+                src="/assets/products2/catalog/clamshell_3cp_2.webp" 
                 alt="Hinged Clamshells" 
                 className="w-full h-[340px] sm:h-[360px] md:h-[300px] object-cover transition-transform duration-500 group-hover:scale-105" 
               />
