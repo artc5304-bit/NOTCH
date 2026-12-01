@@ -639,14 +639,14 @@ export default function CatalogPage2({ navigate }) {
 
   const goHome2 = (hash = '') => {
     if (navigate) {
-      navigate('/homepage-2');
+      navigate('/');
       if (hash) {
         setTimeout(() => {
           document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' });
         }, 120);
       }
     } else {
-      window.location.href = `/homepage-2${hash ? '#' + hash : ''}`;
+      window.location.href = `/${hash ? '#' + hash : ''}`;
     }
   };
 

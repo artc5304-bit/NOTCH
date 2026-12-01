@@ -292,8 +292,8 @@ export default function HomePage2({ navigate }) {
             Hygiene
           </a>
           <a 
-            href="/products-2" 
-            onClick={(e) => { e.preventDefault(); navigate ? navigate('/products-2') : (window.location.href = '/products-2'); }}
+            href="/products" 
+            onClick={(e) => { e.preventDefault(); navigate ? navigate('/products') : (window.location.href = '/products'); }}
             className="text-[#3B473E] hover:text-[#28543E] px-4 py-2 rounded-full text-sm font-medium transition-colors"
           >
             Products
@@ -359,8 +359,8 @@ export default function HomePage2({ navigate }) {
             Hygiene
           </a>
           <a 
-            href="/products-2" 
-            onClick={(e) => { e.preventDefault(); navigate ? navigate('/products-2') : (window.location.href = '/products-2'); }}
+            href="/products" 
+            onClick={(e) => { e.preventDefault(); navigate ? navigate('/products') : (window.location.href = '/products'); }}
             className="text-[#3B473E] hover:text-[#28543E] px-4 py-2 rounded-full text-sm font-medium transition-colors"
           >
             Products
@@ -436,8 +436,8 @@ export default function HomePage2({ navigate }) {
                 Hygiene
               </a>
               <a 
-                href="/products-2" 
-                onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); navigate ? navigate('/products-2') : (window.location.href = '/products-2'); }}
+                href="/products" 
+                onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); navigate ? navigate('/products') : (window.location.href = '/products'); }}
                 className="text-[#1B251D] font-semibold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']"
               >
                 Products
@@ -872,7 +872,7 @@ export default function HomePage2({ navigate }) {
         {/* View All Products Button */}
         <div className="mt-12 text-center">
           <button
-            onClick={() => navigate ? navigate('/products-2') : window.location.href = '/products-2'}
+            onClick={() => navigate ? navigate('/products') : window.location.href = '/products'}
             className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#cd9922] hover:bg-[#b5851b] text-white font-semibold text-sm transition-all duration-300 shadow-sm hover:shadow-md active:scale-95 group"
           >
             <span>View All Products</span>

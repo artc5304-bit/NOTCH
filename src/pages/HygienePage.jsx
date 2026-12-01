@@ -136,14 +136,14 @@ export default function HygienePage({ navigate }) {
 
   const goHome2 = (hash = '') => {
     if (navigate) {
-      navigate('/homepage-2');
+      navigate('/');
       if (hash) {
         setTimeout(() => {
           document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' });
         }, 120);
       }
     } else {
-      window.location.href = `/homepage-2${hash ? '#' + hash : ''}`;
+      window.location.href = `/${hash ? '#' + hash : ''}`;
     }
   };
 
@@ -198,7 +198,7 @@ export default function HygienePage({ navigate }) {
               Hygiene
             </button>
             <button 
-              onClick={() => navigate ? navigate('/products-2') : (window.location.href = '/products-2')}
+              onClick={() => navigate ? navigate('/products') : (window.location.href = '/products')}
               className="text-white/90 hover:text-white px-4 py-2 rounded-full text-sm font-medium transition-colors"
             >
               Products
@@ -263,7 +263,7 @@ export default function HygienePage({ navigate }) {
             Hygiene
           </button>
           <button 
-            onClick={() => navigate ? navigate('/products-2') : (window.location.href = '/products-2')}
+            onClick={() => navigate ? navigate('/products') : (window.location.href = '/products')}
             className="text-[#1D2820] hover:text-[#28543E] px-4 py-2 rounded-full text-sm font-semibold transition-colors drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]"
           >
             Products
@@ -1373,17 +1373,17 @@ export default function HygienePage({ navigate }) {
             </h4>
             <ul className="space-y-3 text-xs sm:text-sm text-white/70 mt-5">
               <li>
-                <a href="/homepage-2#who-are-we" onClick={(e) => { e.preventDefault(); goHome2('who-are-we'); }} className="hover:text-white transition-colors">
+                <a href="/about" onClick={(e) => { e.preventDefault(); goHome2('who-are-we'); }} className="hover:text-white transition-colors">
                   About Us
                 </a>
               </li>
               <li>
-                <a href="/products-2" onClick={(e) => { e.preventDefault(); navigate ? navigate('/products-2') : (window.location.href = '/products-2'); }} className="hover:text-white transition-colors">
+                <a href="/products" onClick={(e) => { e.preventDefault(); navigate ? navigate('/products') : (window.location.href = '/products'); }} className="hover:text-white transition-colors">
                   Products
                 </a>
               </li>
               <li>
-                <a href="/homepage-2#facility-section" onClick={(e) => { e.preventDefault(); goHome2('facility-section'); }} className="hover:text-white transition-colors">
+                <a href="/#facility-section" onClick={(e) => { e.preventDefault(); goHome2('facility-section'); }} className="hover:text-white transition-colors">
                   Industries Served
                 </a>
               </li>

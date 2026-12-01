@@ -86,7 +86,7 @@ export default function AboutUsPage({ navigate }) {
 
       {/* ── HEADER (MATCHING HOMEPAGE 2) ── */}
       <header className="relative z-20 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-3 flex items-center justify-between">
-        <div className="cursor-pointer transition-transform hover:scale-105" onClick={() => goTo('/homepage-2')}>
+        <div className="cursor-pointer transition-transform hover:scale-105" onClick={() => goTo('/')}>
           <img
             src="/assets/homepage2/notch_logo.png"
             alt="NOTCH"
@@ -96,7 +96,7 @@ export default function AboutUsPage({ navigate }) {
 
         <nav className="hidden lg:flex items-center gap-1 bg-white/25 backdrop-blur-2xl px-2 py-1.5 rounded-full border border-white/45 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)]">
           <button
-            onClick={() => goTo('/homepage-2')}
+            onClick={() => goTo('/')}
             className="text-[#3B473E] hover:text-[#28543E] px-4 py-2 rounded-full text-sm font-medium transition-colors"
           >
             Home
@@ -114,14 +114,14 @@ export default function AboutUsPage({ navigate }) {
             Hygiene
           </button>
           <button
-            onClick={() => goTo('/products-2')}
+            onClick={() => goTo('/products')}
             className="text-[#3B473E] hover:text-[#28543E] px-4 py-2 rounded-full text-sm font-medium transition-colors"
           >
             Products
           </button>
           <button
             onClick={() => {
-              goTo('/homepage-2');
+              goTo('/');
               setTimeout(() => document.getElementById('faq-section')?.scrollIntoView({ behavior: 'smooth' }), 150);
             }}
             className="text-[#3B473E] hover:text-[#28543E] px-4 py-2 rounded-full text-sm font-medium transition-colors"
@@ -180,14 +180,14 @@ export default function AboutUsPage({ navigate }) {
               </button>
             </div>
             <nav className="mt-6 flex flex-col">
-              <button onClick={() => { setMobileMenuOpen(false); goTo('/homepage-2'); }} className="text-left text-[#1B251D] font-semibold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']">Home</button>
+              <button onClick={() => { setMobileMenuOpen(false); goTo('/'); }} className="text-left text-[#1B251D] font-semibold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']">Home</button>
               <button onClick={() => setMobileMenuOpen(false)} className="text-left text-[#cd9922] font-bold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']">About Us</button>
               <button onClick={() => { setMobileMenuOpen(false); goTo('/hygiene'); }} className="text-left text-[#1B251D] font-semibold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']">Hygiene</button>
-              <button onClick={() => { setMobileMenuOpen(false); goTo('/products-2'); }} className="text-left text-[#1B251D] font-semibold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']">Products</button>
+              <button onClick={() => { setMobileMenuOpen(false); goTo('/products'); }} className="text-left text-[#1B251D] font-semibold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']">Products</button>
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
-                  goTo('/homepage-2');
+                  goTo('/');
                   setTimeout(() => document.getElementById('faq-section')?.scrollIntoView({ behavior: 'smooth' }), 150);
                 }}
                 className="text-left text-[#1B251D] font-semibold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']"
@@ -220,7 +220,7 @@ export default function AboutUsPage({ navigate }) {
             </h2>
             <button
               type="button"
-              onClick={() => goTo('/products-2')}
+              onClick={() => goTo('/products')}
               aria-label="View focus areas"
               className="w-11 h-11 rounded-full border border-white/50 text-white hover:bg-white hover:text-[#19241C] flex items-center justify-center transition-colors"
             >
@@ -257,7 +257,7 @@ export default function AboutUsPage({ navigate }) {
             <div>
               <button
                 type="button"
-                onClick={() => goTo('/products-2')}
+                onClick={() => goTo('/products')}
                 className="w-24 h-24 rounded-full border border-[#19241C]/50 hover:border-[#28543E] hover:bg-[#28543E] hover:text-white text-[#19241C] flex items-center justify-center text-[10px] uppercase tracking-[0.14em] font-semibold transition-all cursor-pointer"
               >
                 Learn How

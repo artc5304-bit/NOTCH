@@ -82,7 +82,7 @@ export default function App() {
 
       window.history.pushState({}, '', path);
       setCurrentPath(path);
-      if (path === '/') {
+      if (path === '/divisions') {
         setTransition(null);
       }
     },
@@ -116,15 +116,18 @@ export default function App() {
   }, []);
 
   // Route matching
-  const isRootLanding = currentPath === '/' || currentPath === '';
+  const isRootLanding = currentPath === '/divisions';
   const isLegacyHome = currentPath === '/legacy-home' || currentPath === '/homepage-1';
   const isAdmin = currentPath.startsWith('/admin');
   const isHomePage2 =
+    currentPath === '/' ||
+    currentPath === '' ||
     currentPath === '/homepage-2' ||
     currentPath === '/homepage2' ||
     currentPath === '/home2' ||
     currentPath === '/home-2';
   const isProducts2 =
+    currentPath === '/products' ||
     currentPath === '/products-2' ||
     currentPath === '/products2' ||
     currentPath === '/catalog-2' ||
@@ -133,7 +136,7 @@ export default function App() {
   const isAboutUs = currentPath === '/about' || currentPath === '/about-us';
   const isExport = currentPath === '/export';
   const isProducts =
-    !isProducts2 && (currentPath.startsWith('/products') || currentPath === '/catalog');
+    !isProducts2 && (currentPath.startsWith('/legacy-products') || currentPath === '/catalog');
 
   const showLegacyChrome =
     !isRootLanding && !isAdmin && !isHomePage2 && !isProducts2 && !isHygiene && !isAboutUs;
@@ -226,7 +229,7 @@ export default function App() {
             </div>
             <button
               onClick={() => {
-                navigate('/homepage-2');
+                navigate('/');
                 setTimeout(() => document.getElementById('enquiry-section')?.scrollIntoView({ behavior: 'smooth' }), 100);
               }}
               className="shrink-0 bg-[#86ea9a] text-[#012d1d] px-4 md:px-6 py-2.5 rounded-lg font-bold text-sm md:text-base flex items-center gap-1.5 md:gap-2 hover:bg-[#5cdc77] transition-colors shadow-md"
