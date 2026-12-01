@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import CobeGlobe from '../components/CobeGlobe';
 import BrochureEmailModal from '../components/BrochureEmailModal';
 import { getPreloadedVideoSrc } from '../utils/assetPreloader';
+import { submitWeb3Form } from '../utils/web3forms';
 import { 
   ChevronRight, 
   ChevronDown, 
@@ -29,6 +30,8 @@ export default function HomePage2({ navigate }) {
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [quoteProduct, setQuoteProduct] = useState('Bagasse Tableware');
   const [quoteSubmitted, setQuoteSubmitted] = useState(false);
+  const [quoteSubmitting, setQuoteSubmitting] = useState(false);
+  const [quoteError, setQuoteError] = useState('');
   const [activeCertModal, setActiveCertModal] = useState(null);
 
   // Dynamic FAQ Mode ('enquiry' vs 'distributor')
@@ -38,9 +41,13 @@ export default function HomePage2({ navigate }) {
   // Separate Popups for the two forms
   const [isEnquiryModalOpen, setIsEnquiryModalOpen] = useState(false);
   const [enquirySubmitted, setEnquirySubmitted] = useState(false);
+  const [enquirySubmitting, setEnquirySubmitting] = useState(false);
+  const [enquiryError, setEnquiryError] = useState('');
 
   const [isDistributorModalOpen, setIsDistributorModalOpen] = useState(false);
   const [distributorSubmitted, setDistributorSubmitted] = useState(false);
+  const [distributorSubmitting, setDistributorSubmitting] = useState(false);
+  const [distributorError, setDistributorError] = useState('');
 
   // Who We Supply Fast 1-Second Image Slideshow State
   const supplySlides = [
@@ -169,7 +176,7 @@ export default function HomePage2({ navigate }) {
   const buyerFaqs = [
     {
       question: "What products does NOTCH manufacture?",
-      answer: "We engineer molded sugarcane bagasse and bamboo fiber tableware including round plates, clamshell meal boxes, deep soup & salad bowls, multi-compartment bento trays, and custom bespoke packaging formats."
+      answer: "We engineer molded sugarcane bagasse fiber tableware including round plates, clamshell meal boxes, deep soup & salad bowls, multi-compartment bento trays, and custom bespoke packaging formats."
     },
     {
       question: "What are your minimum order quantities (MOQ)?",
@@ -1560,9 +1567,23 @@ export default function HomePage2({ navigate }) {
                 </div>
 
                 <form 
-                  onSubmit={(e) => {
+                  onSubmit={async (e) => {
                     e.preventDefault();
-                    setEnquirySubmitted(true);
+                    setEnquirySubmitting(true);
+                    setEnquiryError('');
+                    try {
+                      await submitWeb3Form({
+                        form: e.currentTarget,
+                        subject: 'New Buyer Enquiry — NOTCH Tableware [priyanka@notchware.in]',
+                        recipient: 'priyanka@notchware.in',
+                        extraFields: { division: 'Tableware - Buyer Enquiry' },
+                      });
+                      setEnquirySubmitted(true);
+                    } catch (err) {
+                      setEnquiryError(err.message || 'Unable to send enquiry. Please try again.');
+                    } finally {
+                      setEnquirySubmitting(false);
+                    }
                   }}
                   className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left"
                 >
@@ -1571,6 +1592,7 @@ export default function HomePage2({ navigate }) {
                       Full Name *
                     </label>
                     <input 
+                      name="name"
                       required 
                       type="text" 
                       placeholder="e.g. Sarah Jenkins"
@@ -1583,6 +1605,7 @@ export default function HomePage2({ navigate }) {
                       Company Name *
                     </label>
                     <input 
+                      name="company"
                       required 
                       type="text" 
                       placeholder="e.g. Global Foods Logistics Inc"
@@ -1595,6 +1618,7 @@ export default function HomePage2({ navigate }) {
                       Work Email *
                     </label>
                     <input 
+                      name="email"
                       required 
                       type="email" 
                       placeholder="sarah@globalfoods.com"
@@ -1607,6 +1631,7 @@ export default function HomePage2({ navigate }) {
                       Phone / WhatsApp *
                     </label>
                     <input 
+                      name="phone"
                       required 
                       type="tel" 
                       placeholder="+1 (555) 019-2834"
@@ -1619,6 +1644,7 @@ export default function HomePage2({ navigate }) {
                       Delivery Hub / Country *
                     </label>
                     <input 
+                      name="delivery_hub"
                       required 
                       type="text" 
                       placeholder="e.g. US (Los Angeles / Rotterdam)"
@@ -1630,7 +1656,7 @@ export default function HomePage2({ navigate }) {
                     <label className="block text-xs font-bold text-[#3B473E] uppercase mb-1">
                       Target Volume Tier *
                     </label>
-                    <select required className="w-full px-4 py-2.5 rounded-xl border border-[#D0C7B8] bg-white text-sm focus:outline-none focus:border-[#28543E]">
+                    <select name="volume_tier" required className="w-full px-4 py-2.5 rounded-xl border border-[#D0C7B8] bg-white text-sm focus:outline-none focus:border-[#28543E]">
                       <option value="">Select Target Tier</option>
                       <option value="samples">Free Evaluation Samples First</option>
                       <option value="pallets">Domestic Pallets (1 - 5 Pallets)</option>
@@ -1645,18 +1671,26 @@ export default function HomePage2({ navigate }) {
                       Custom Specifications or Products of Interest
                     </label>
                     <textarea 
+                      name="message"
                       rows="3" 
                       placeholder="Mention specific items (e.g. 9-inch plates, 3-compartment containers, unbleached brown vs white) or barrier performance..."
                       className="w-full px-4 py-2.5 rounded-xl border border-[#D0C7B8] bg-white text-sm focus:outline-none focus:border-[#28543E]"
                     ></textarea>
                   </div>
 
+                  {enquiryError && (
+                    <div className="sm:col-span-2 text-xs text-red-600 font-medium">
+                      {enquiryError}
+                    </div>
+                  )}
+
                   <div className="sm:col-span-2 pt-2">
                     <button 
                       type="submit"
-                      className="w-full bg-[#cd9922] hover:bg-[#b5851b] text-white py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition-all active:scale-[0.99]"
+                      disabled={enquirySubmitting}
+                      className="w-full bg-[#cd9922] hover:bg-[#b5851b] disabled:opacity-60 text-white py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition-all active:scale-[0.99]"
                     >
-                      <span>Submit Buyer Enquiry</span>
+                      <span>{enquirySubmitting ? 'Sending Enquiry...' : 'Submit Buyer Enquiry'}</span>
                       <Send size={16} />
                     </button>
                     <p className="text-[11px] text-[#78857C] text-center mt-2.5">
@@ -1710,9 +1744,23 @@ export default function HomePage2({ navigate }) {
                 </div>
 
                 <form 
-                  onSubmit={(e) => {
+                  onSubmit={async (e) => {
                     e.preventDefault();
-                    setDistributorSubmitted(true);
+                    setDistributorSubmitting(true);
+                    setDistributorError('');
+                    try {
+                      await submitWeb3Form({
+                        form: e.currentTarget,
+                        subject: 'New Distributor / Partner Application — NOTCH Tableware [priyanka@notchware.in]',
+                        recipient: 'priyanka@notchware.in',
+                        extraFields: { division: 'Tableware - Distributor / Partner' },
+                      });
+                      setDistributorSubmitted(true);
+                    } catch (err) {
+                      setDistributorError(err.message || 'Unable to submit application. Please try again.');
+                    } finally {
+                      setDistributorSubmitting(false);
+                    }
                   }}
                   className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left"
                 >
@@ -1721,6 +1769,7 @@ export default function HomePage2({ navigate }) {
                       Company Name *
                     </label>
                     <input 
+                      name="company"
                       required 
                       type="text" 
                       placeholder="e.g. EcoDistributors Europe Ltd"
@@ -1733,6 +1782,7 @@ export default function HomePage2({ navigate }) {
                       Contact Name *
                     </label>
                     <input 
+                      name="name"
                       required 
                       type="text" 
                       placeholder="e.g. David Chen"
@@ -1745,6 +1795,7 @@ export default function HomePage2({ navigate }) {
                       Business Email *
                     </label>
                     <input 
+                      name="email"
                       required 
                       type="email" 
                       placeholder="david@ecodistributors.com"
@@ -1757,6 +1808,7 @@ export default function HomePage2({ navigate }) {
                       Phone / WhatsApp *
                     </label>
                     <input 
+                      name="phone"
                       required 
                       type="tel" 
                       placeholder="+44 20 7946 0912"
@@ -1769,6 +1821,7 @@ export default function HomePage2({ navigate }) {
                       Territory / Target Region *
                     </label>
                     <input 
+                      name="territory"
                       required 
                       type="text" 
                       placeholder="e.g. United Kingdom & Ireland / Benelux"
@@ -1780,7 +1833,7 @@ export default function HomePage2({ navigate }) {
                     <label className="block text-xs font-bold text-[#3B473E] uppercase mb-1">
                       Warehouse &amp; Logistics Capacity *
                     </label>
-                    <select required className="w-full px-4 py-2.5 rounded-xl border border-[#D0C7B8] bg-white text-sm focus:outline-none focus:border-[#28543E]">
+                    <select name="warehouse_capacity" required className="w-full px-4 py-2.5 rounded-xl border border-[#D0C7B8] bg-white text-sm focus:outline-none focus:border-[#28543E]">
                       <option value="">Select Capacity</option>
                       <option value="regional-wh">Regional Warehouse (100 - 500 pallets)</option>
                       <option value="national-hub">National Logistics Hub (500+ pallets)</option>
@@ -1794,6 +1847,7 @@ export default function HomePage2({ navigate }) {
                       Company Website or Portfolio Link
                     </label>
                     <input 
+                      name="website"
                       type="url" 
                       placeholder="https://www.yourdistributorbrand.com"
                       className="w-full px-4 py-2.5 rounded-xl border border-[#D0C7B8] bg-white text-sm focus:outline-none focus:border-[#28543E]" 
@@ -1805,18 +1859,26 @@ export default function HomePage2({ navigate }) {
                       Current Client Channels &amp; Business Overview
                     </label>
                     <textarea 
+                      name="message"
                       rows="3" 
                       placeholder="Describe your current distribution network (e.g. food delivery aggregators, hotel chains, supermarket private label)..."
                       className="w-full px-4 py-2.5 rounded-xl border border-[#D0C7B8] bg-white text-sm focus:outline-none focus:border-[#28543E]"
                     ></textarea>
                   </div>
 
+                  {distributorError && (
+                    <div className="sm:col-span-2 text-xs text-red-600 font-medium">
+                      {distributorError}
+                    </div>
+                  )}
+
                   <div className="sm:col-span-2 pt-2">
                     <button 
                       type="submit"
-                      className="w-full bg-[#cd9922] hover:bg-[#b5851b] text-white py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition-all active:scale-[0.99]"
+                      disabled={distributorSubmitting}
+                      className="w-full bg-[#cd9922] hover:bg-[#b5851b] disabled:opacity-60 text-white py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition-all active:scale-[0.99]"
                     >
-                      <span>Submit Distributor Application</span>
+                      <span>{distributorSubmitting ? 'Submitting...' : 'Submit Distributor Application'}</span>
                       <Handshake size={18} />
                     </button>
                     <p className="text-[11px] text-[#78857C] text-center mt-2.5">
@@ -1869,9 +1931,23 @@ export default function HomePage2({ navigate }) {
                 </div>
 
                 <form 
-                  onSubmit={(e) => {
+                  onSubmit={async (e) => {
                     e.preventDefault();
-                    setQuoteSubmitted(true);
+                    setQuoteSubmitting(true);
+                    setQuoteError('');
+                    try {
+                      await submitWeb3Form({
+                        form: e.currentTarget,
+                        subject: `Quote Request (${quoteProduct}) — NOTCH Tableware [priyanka@notchware.in]`,
+                        recipient: 'priyanka@notchware.in',
+                        extraFields: { division: 'Tableware - Quote Request', product: quoteProduct },
+                      });
+                      setQuoteSubmitted(true);
+                    } catch (err) {
+                      setQuoteError(err.message || 'Unable to submit quote request. Please try again.');
+                    } finally {
+                      setQuoteSubmitting(false);
+                    }
                   }}
                   className="space-y-4"
                 >
@@ -1880,6 +1956,7 @@ export default function HomePage2({ navigate }) {
                       Full Name *
                     </label>
                     <input 
+                      name="name"
                       required 
                       type="text" 
                       placeholder="e.g. John Doe"
@@ -1893,6 +1970,7 @@ export default function HomePage2({ navigate }) {
                         Business Email *
                       </label>
                       <input 
+                        name="email"
                         required 
                         type="email" 
                         placeholder="john@company.com"
@@ -1904,6 +1982,7 @@ export default function HomePage2({ navigate }) {
                         Phone / WhatsApp
                       </label>
                       <input 
+                        name="phone"
                         type="tel" 
                         placeholder="+1 555-019-2834"
                         className="w-full px-4 py-2.5 rounded-xl border border-[#D0C7B8] bg-white text-sm focus:outline-none focus:border-[#28543E]" 
@@ -1915,7 +1994,7 @@ export default function HomePage2({ navigate }) {
                     <label className="block text-xs font-bold text-[#3B473E] uppercase mb-1">
                       Estimated Volume / MoQ
                     </label>
-                    <select className="w-full px-4 py-2.5 rounded-xl border border-[#D0C7B8] bg-white text-sm focus:outline-none focus:border-[#28543E]">
+                    <select name="volume" className="w-full px-4 py-2.5 rounded-xl border border-[#D0C7B8] bg-white text-sm focus:outline-none focus:border-[#28543E]">
                       <option>Sample Pack (Evaluation)</option>
                       <option>10,000 - 50,000 units</option>
                       <option>50,000 - 200,000 units</option>
@@ -1928,17 +2007,25 @@ export default function HomePage2({ navigate }) {
                       Custom Specs or Notes
                     </label>
                     <textarea 
+                      name="message"
                       rows="3" 
                       placeholder="Specify sizes, unbleached / bleached preferences, or destination port..."
                       className="w-full px-4 py-2.5 rounded-xl border border-[#D0C7B8] bg-white text-sm focus:outline-none focus:border-[#28543E]"
                     ></textarea>
                   </div>
 
+                  {quoteError && (
+                    <div className="text-xs text-red-600 font-medium">
+                      {quoteError}
+                    </div>
+                  )}
+
                   <button 
                     type="submit"
-                    className="w-full bg-[#cd9922] hover:bg-[#b5851b] text-white py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition-all"
+                    disabled={quoteSubmitting}
+                    className="w-full bg-[#cd9922] hover:bg-[#b5851b] disabled:opacity-60 text-white py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition-all"
                   >
-                    <span>Submit Quote Request</span>
+                    <span>{quoteSubmitting ? 'Submitting...' : 'Submit Quote Request'}</span>
                     <Send size={16} />
                   </button>
                 </form>

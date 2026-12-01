@@ -7,7 +7,7 @@ export const DIVISIONS = {
     id: 'tableware',
     name: 'Notch Tableware',
     shortLabel: 'TABLEWARE',
-    tagline: '100% Sugarcane Bagasse & Bamboo Molded Tableware',
+    tagline: '100% Sugarcane Bagasse Molded Tableware',
     description: 'Plastic-free plates, clamshells, meal trays, bowls & export packaging.',
     route: '/homepage-2',
     logo: '/assets/homepage2/notch_logo.png',

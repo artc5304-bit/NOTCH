@@ -51,7 +51,7 @@ export default function AboutUsPage({ navigate }) {
     {
       num: '01',
       title: 'Raw Fiber Sourcing',
-      desc: 'Direct procurement of upcycled sugarcane bagasse and bamboo pulp from audited agricultural cooperatives across India.',
+      desc: 'Direct procurement of upcycled sugarcane bagasse pulp from audited agricultural cooperatives across India.',
     },
     {
       num: '02',

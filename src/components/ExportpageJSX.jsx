@@ -658,7 +658,7 @@
 <span className="">Your Company</span>
 </a>
 <p className="text-body-sm font-body-sm text-on-surface-variant max-w-sm">
-            High-spec sustainable molded sugarcane bagasse and bamboo fiber packaging engineering. Direct factory dispatch from Gujarat, India to global enterprise supply chains.
+            High-spec sustainable molded sugarcane bagasse fiber packaging engineering. Direct factory dispatch from Gujarat, India to global enterprise supply chains.
           </p>
 <div className="pt-2 flex items-center gap-4 text-primary">
 <a className="w-9 h-9 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors" href="https://wa.me/919979587949" rel="noopener noreferrer" target="_blank" title="WhatsApp Direct">

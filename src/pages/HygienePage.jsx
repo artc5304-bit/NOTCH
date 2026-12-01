@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import BrochureEmailModal from '../components/BrochureEmailModal';
 import { getPreloadedVideoSrc } from '../utils/assetPreloader';
+import { submitWeb3Form } from '../utils/web3forms';
 import { 
   Home,
   X, 
@@ -29,7 +30,11 @@ export default function HygienePage({ navigate }) {
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [quoteProduct, setQuoteProduct] = useState('Disposable Hygiene Towels');
   const [quoteSubmitted, setQuoteSubmitted] = useState(false);
+  const [quoteSubmitting, setQuoteSubmitting] = useState(false);
+  const [quoteError, setQuoteError] = useState('');
   const [inlineFormSubmitted, setInlineFormSubmitted] = useState(false);
+  const [inlineFormSubmitting, setInlineFormSubmitting] = useState(false);
+  const [inlineFormError, setInlineFormError] = useState('');
 
   const faceTowelSlides = [
     '/assets/hygiene/disposable_hand_towel.jpg?v=3',
@@ -86,19 +91,47 @@ export default function HygienePage({ navigate }) {
     setIsQuoteModalOpen(true);
   };
 
-  const handleQuoteSubmit = (e) => {
+  const handleQuoteSubmit = async (e) => {
     e.preventDefault();
-    setQuoteSubmitted(true);
-    setTimeout(() => {
-      setIsQuoteModalOpen(false);
-      setQuoteSubmitted(false);
-    }, 2500);
+    setQuoteSubmitting(true);
+    setQuoteError('');
+    try {
+      await submitWeb3Form({
+        form: e.currentTarget,
+        subject: `Hygiene Inquiry (${quoteProduct}) — NOTCH Hygiene [hygiene@notchware.in]`,
+        recipient: 'hygiene@notchware.in',
+        extraFields: { division: 'Notch Hygiene (Quote Modal)', product: quoteProduct },
+      });
+      setQuoteSubmitted(true);
+      setTimeout(() => {
+        setIsQuoteModalOpen(false);
+        setQuoteSubmitted(false);
+      }, 2500);
+    } catch (err) {
+      setQuoteError(err.message || 'Unable to submit hygiene inquiry. Please try again.');
+    } finally {
+      setQuoteSubmitting(false);
+    }
   };
 
-  const handleInlineSubmit = (e) => {
+  const handleInlineSubmit = async (e) => {
     e.preventDefault();
-    setInlineFormSubmitted(true);
-    setTimeout(() => setInlineFormSubmitted(false), 4000);
+    setInlineFormSubmitting(true);
+    setInlineFormError('');
+    try {
+      await submitWeb3Form({
+        form: e.currentTarget,
+        subject: 'New Wholesale Inquiry — NOTCH Hygiene [hygiene@notchware.in]',
+        recipient: 'hygiene@notchware.in',
+        extraFields: { division: 'Notch Hygiene (Wholesale Form)' },
+      });
+      setInlineFormSubmitted(true);
+      setTimeout(() => setInlineFormSubmitted(false), 4000);
+    } catch (err) {
+      setInlineFormError(err.message || 'Unable to submit inquiry. Please try again.');
+    } finally {
+      setInlineFormSubmitting(false);
+    }
   };
 
   const goHome2 = (hash = '') => {
@@ -432,7 +465,7 @@ export default function HygienePage({ navigate }) {
                 <strong className="font-semibold text-[#1E2420]">Generous 30 × 60 cm Dimensions:</strong> Perfectly sized at 30 × 60 cm for thorough hand, facial, and hair-wrap drying across luxury washrooms, salons, spas, and daily routines.
               </p>
               <p>
-                <strong className="font-semibold text-[#1E2420]">100% Plant-Derived Cellulose:</strong> Sustainably crafted from renewable bamboo and eucalyptus viscose fibers for an ultra-pure, lint-free finish.
+                <strong className="font-semibold text-[#1E2420]">100% Plant-Derived Cellulose:</strong> Sustainably crafted from renewable sugarcane and eucalyptus viscose fibers for an ultra-pure, lint-free finish.
               </p>
               <p>
                 <strong className="font-semibold text-[#1E2420]">Dual-Texture Performance:</strong> Features a pearl-embossed side for gentle cleansing and a smooth side for sensitive pat-drying.
@@ -567,7 +600,7 @@ export default function HygienePage({ navigate }) {
                   label: 'PLANT-BASED FIBERS',
                   title: 'Plant-Based Materials',
                   bullets: [
-                    'Sustainably harvested bamboo & eucalyptus',
+                    'Sustainably harvested sugarcane & eucalyptus',
                     'Zero polyester, nylon, or microplastics',
                     'Unbleached & chlorine-free processing',
                   ],
@@ -707,7 +740,7 @@ export default function HygienePage({ navigate }) {
                 </h3>
 
                 <ul className="mt-4 space-y-2 text-[11px] text-white/90 leading-relaxed">
-                  <li>✓ Sustainably harvested bamboo &amp; eucalyptus</li>
+                  <li>✓ Sustainably harvested sugarcane &amp; eucalyptus</li>
                   <li>✓ Zero polyester, nylon, or microplastics</li>
                   <li>✓ Unbleached &amp; chlorine-free processing</li>
                 </ul>
@@ -870,7 +903,7 @@ export default function HygienePage({ navigate }) {
               </div>
 
               {[
-                ['Material Source', '100% Plant-Based Viscose (Bamboo & Eucalyptus)'],
+                ['Material Source', '100% Plant-Based Viscose (Sugarcane & Eucalyptus)'],
                 ['Fabric Weight (GSM)', '60 GSM'],
                 ['Weave Patterns', 'Pearl Embossed, Waffle Weave & Smooth Plain'],
                 ['Hand Towel Dimensions', '30 × 60 cm (60 GSM)'],
@@ -1186,6 +1219,7 @@ export default function HygienePage({ navigate }) {
                         Full Name *
                       </label>
                       <input 
+                        name="name"
                         type="text" 
                         required 
                         placeholder="Jane Doe"
@@ -1197,6 +1231,7 @@ export default function HygienePage({ navigate }) {
                         Corporate Email *
                       </label>
                       <input 
+                        name="email"
                         type="email" 
                         required 
                         placeholder="jane@brand.com"
@@ -1210,6 +1245,7 @@ export default function HygienePage({ navigate }) {
                       Phone Number *
                     </label>
                     <input
+                      name="phone"
                       type="tel"
                       required
                       placeholder="+91 98765 43210"
@@ -1222,7 +1258,7 @@ export default function HygienePage({ navigate }) {
                       <label className="block text-[11px] font-medium text-white/90 mb-1">
                         Product Line
                       </label>
-                      <select className="w-full px-4 py-2.5 rounded-lg bg-white text-[#19241C] text-xs sm:text-sm border border-black/10 focus:outline-none focus:ring-2 focus:ring-white">
+                      <select name="product_line" className="w-full px-4 py-2.5 rounded-lg bg-white text-[#19241C] text-xs sm:text-sm border border-black/10 focus:outline-none focus:ring-2 focus:ring-white">
                         <option>Disposable Hand Towel (30 × 60 cm)</option>
                         <option>Disposable Bath Towels</option>
                         <option>Both Hand &amp; Bath Towels</option>
@@ -1233,7 +1269,7 @@ export default function HygienePage({ navigate }) {
                       <label className="block text-[11px] font-medium text-white/90 mb-1">
                         Estimated Volume
                       </label>
-                      <select className="w-full px-4 py-2.5 rounded-lg bg-white text-[#19241C] text-xs sm:text-sm border border-black/10 focus:outline-none focus:ring-2 focus:ring-white">
+                      <select name="estimated_volume" className="w-full px-4 py-2.5 rounded-lg bg-white text-[#19241C] text-xs sm:text-sm border border-black/10 focus:outline-none focus:ring-2 focus:ring-white">
                         <option>Sample Kit / Pilot Order</option>
                         <option>5,000 – 25,000 Units</option>
                         <option>25,000 – 100,000 Units</option>
@@ -1247,18 +1283,26 @@ export default function HygienePage({ navigate }) {
                       Message / Custom Specifications
                     </label>
                     <textarea 
+                      name="message"
                       rows={3}
                       placeholder="Tell us about your preferred GSM, towel dimensions, or custom box packaging requirements..."
                       className="w-full px-4 py-2.5 rounded-lg bg-white text-[#19241C] text-xs sm:text-sm border border-black/10 focus:outline-none focus:ring-2 focus:ring-white"
                     />
                   </div>
 
+                  {inlineFormError && (
+                    <div className="text-xs text-red-200 font-medium">
+                      {inlineFormError}
+                    </div>
+                  )}
+
                   <div className="pt-2">
                     <button 
                       type="submit"
-                      className="w-full bg-white/85 hover:bg-white text-[#3A4A3B] py-3 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.99]"
+                      disabled={inlineFormSubmitting}
+                      className="w-full bg-white/85 hover:bg-white disabled:opacity-60 text-[#3A4A3B] py-3 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.99]"
                     >
-                      <span>Request Quote &amp; Sample Kit</span>
+                      <span>{inlineFormSubmitting ? 'Submitting Inquiry...' : 'Request Quote & Sample Kit'}</span>
                       <ArrowRight size={14} />
                     </button>
                   </div>
@@ -1450,6 +1494,7 @@ export default function HygienePage({ navigate }) {
                       Full Name *
                     </label>
                     <input 
+                      name="name"
                       type="text" 
                       required 
                       placeholder="John Carter"
@@ -1462,6 +1507,7 @@ export default function HygienePage({ navigate }) {
                         Work Email *
                       </label>
                       <input 
+                        name="email"
                         type="email" 
                         required 
                         placeholder="john@company.com"
@@ -1473,6 +1519,7 @@ export default function HygienePage({ navigate }) {
                         Phone / WhatsApp *
                       </label>
                       <input 
+                        name="phone"
                         type="tel" 
                         required 
                         placeholder="+91 98765 43210"
@@ -1485,17 +1532,24 @@ export default function HygienePage({ navigate }) {
                       Estimated Order Quantity / Notes
                     </label>
                     <textarea 
+                      name="message"
                       rows={3}
                       placeholder="e.g. 10,000 pop-up boxes or custom embossed bath towels..."
                       className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#D5CCC0] text-sm focus:outline-none focus:border-[#91593A]"
                     />
                   </div>
+                  {quoteError && (
+                    <div className="text-xs text-red-600 font-medium">
+                      {quoteError}
+                    </div>
+                  )}
                   <button 
                     type="submit"
-                    className="w-full bg-[#cd9922] hover:bg-[#b5851b] text-white py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition-all"
+                    disabled={quoteSubmitting}
+                    className="w-full bg-[#cd9922] hover:bg-[#b5851b] disabled:opacity-60 text-white py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition-all"
                   >
                     <Send size={15} />
-                    <span>Submit Hygiene Inquiry</span>
+                    <span>{quoteSubmitting ? 'Submitting...' : 'Submit Hygiene Inquiry'}</span>
                   </button>
                 </form>
               </>

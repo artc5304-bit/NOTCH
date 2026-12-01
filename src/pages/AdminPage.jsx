@@ -103,7 +103,7 @@ export default function AdminPage() {
 </button>
 
 <div className="relative shrink-0 ml-1">
-<img alt="Enterprise procurement manager portrait" className="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="Close-up professional photographic portrait of an enterprise procurement manager wearing a dark forest-green tailored blazer in a bright, modern architectural office with soft daylight and warm bamboo wall accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmk6sGUS3kvvCbn6z6t2G7lfQQ4wQ16VDG6KfIjvyhnhkI03N21XHmNPFQKpkEU15k_KJaftKb5uBdotjkE_gmb2Vw3NuUb8PpTSg88joqZ4N0cKzlPCjzuRQqjZfnFIRQGucGenkG__6uuibdPmv5i4ToUduWEMsCX5hbpTL_cf21905gdczmEqCSmG96Y0w8Ub---7IUCLBmWqWBb1S6pEjzHQRyzzaV-fL1y_I"/>
+<img alt="Enterprise procurement manager portrait" className="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="Close-up professional photographic portrait of an enterprise procurement manager wearing a dark forest-green tailored blazer in a bright, modern architectural office with soft daylight and warm sugarcane wall accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmk6sGUS3kvvCbn6z6t2G7lfQQ4wQ16VDG6KfIjvyhnhkI03N21XHmNPFQKpkEU15k_KJaftKb5uBdotjkE_gmb2Vw3NuUb8PpTSg88joqZ4N0cKzlPCjzuRQqjZfnFIRQGucGenkG__6uuibdPmv5i4ToUduWEMsCX5hbpTL_cf21905gdczmEqCSmG96Y0w8Ub---7IUCLBmWqWBb1S6pEjzHQRyzzaV-fL1y_I"/>
 <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-secondary rounded-full ring-2 ring-surface-container-lowest"></span>
 </div>
 </div>

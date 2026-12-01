@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import BrochureEmailModal from '../components/BrochureEmailModal';
+import { submitWeb3Form } from '../utils/web3forms';
 import { 
   Menu, 
   X, 
@@ -535,6 +536,8 @@ export default function CatalogPage2({ navigate }) {
   const [activeSlideIdx, setActiveSlideIdx] = useState(0);
   const [inquiryProduct, setInquiryProduct] = useState(null);
   const [inquirySubmitted, setInquirySubmitted] = useState(false);
+  const [inquirySubmitting, setInquirySubmitting] = useState(false);
+  const [inquiryError, setInquiryError] = useState('');
   const [enquiryList, setEnquiryList] = useState([]);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
@@ -608,13 +611,30 @@ export default function CatalogPage2({ navigate }) {
     setSelectedViewProduct(null);
   };
 
-  const handleInquirySubmit = (e) => {
+  const handleInquirySubmit = async (e) => {
     e.preventDefault();
-    setInquirySubmitted(true);
-    setTimeout(() => {
-      setInquiryProduct(null);
-      setInquirySubmitted(false);
-    }, 2500);
+    setInquirySubmitting(true);
+    setInquiryError('');
+    try {
+      await submitWeb3Form({
+        form: e.currentTarget,
+        subject: `Product Inquiry (${inquiryProduct}) — NOTCH Tableware [priyanka@notchware.in]`,
+        recipient: 'priyanka@notchware.in',
+        extraFields: {
+          division: 'Tableware - Product Catalog Inquiry',
+          selected_products: enquiryList.length > 0 ? enquiryList.map((i) => i.name).join(', ') : inquiryProduct,
+        },
+      });
+      setInquirySubmitted(true);
+      setTimeout(() => {
+        setInquiryProduct(null);
+        setInquirySubmitted(false);
+      }, 2500);
+    } catch (err) {
+      setInquiryError(err.message || 'Unable to submit inquiry. Please try again.');
+    } finally {
+      setInquirySubmitting(false);
+    }
   };
 
   const goHome2 = (hash = '') => {
@@ -1380,6 +1400,7 @@ export default function CatalogPage2({ navigate }) {
                       Full Name *
                     </label>
                     <input 
+                      name="name"
                       type="text" 
                       required 
                       placeholder="John Carter"
@@ -1392,6 +1413,7 @@ export default function CatalogPage2({ navigate }) {
                         Work Email *
                       </label>
                       <input 
+                        name="email"
                         type="email" 
                         required 
                         placeholder="john@company.com"
@@ -1403,6 +1425,7 @@ export default function CatalogPage2({ navigate }) {
                         Phone / WhatsApp *
                       </label>
                       <input 
+                        name="phone"
                         type="tel" 
                         required 
                         placeholder="+1 555 234 5678"
@@ -1415,17 +1438,24 @@ export default function CatalogPage2({ navigate }) {
                       Estimated Order Quantity / Notes
                     </label>
                     <textarea 
+                      name="message"
                       rows={3}
                       placeholder="e.g. 1x 20ft FCL or 50,000 pcs per month..."
                       className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#D5CCC0] text-sm focus:outline-none focus:border-[#28543E]"
                     />
                   </div>
+                  {inquiryError && (
+                    <div className="text-xs text-red-600 font-medium">
+                      {inquiryError}
+                    </div>
+                  )}
                   <button 
                     type="submit"
-                    className="w-full bg-[#28543E] hover:bg-[#1E4231] text-white py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition-all"
+                    disabled={inquirySubmitting}
+                    className="w-full bg-[#28543E] hover:bg-[#1E4231] disabled:opacity-60 text-white py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition-all"
                   >
                     <Send size={15} />
-                    <span>Submit Product Inquiry</span>
+                    <span>{inquirySubmitting ? 'Submitting...' : 'Submit Product Inquiry'}</span>
                   </button>
                 </form>
               </>
