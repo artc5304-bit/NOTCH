@@ -9,7 +9,7 @@ export const DIVISIONS = {
     shortLabel: 'TABLEWARE',
     tagline: '100% Sugarcane Bagasse Molded Tableware',
     description: 'Plastic-free plates, clamshells, meal trays, bowls & export packaging.',
-    route: '/',
+    route: '/homepage-2',
     logo: '/assets/homepage2/notch_logo.png',
     previewImage: '/assets/homepage2/bestseller_plates.png',
     theme: {
@@ -208,8 +208,6 @@ export const DIVISIONS = {
 
 export function getDivisionForPath(path) {
   if (
-    path === '/' ||
-    path === '' ||
     path === '/homepage-2' ||
     path === '/homepage2' ||
     path === '/home2' ||

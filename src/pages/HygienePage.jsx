@@ -136,14 +136,14 @@ export default function HygienePage({ navigate }) {
 
   const goHome2 = (hash = '') => {
     if (navigate) {
-      navigate('/');
+      navigate('/homepage-2');
       if (hash) {
         setTimeout(() => {
           document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' });
         }, 120);
       }
     } else {
-      window.location.href = `/${hash ? '#' + hash : ''}`;
+      window.location.href = `/homepage-2${hash ? '#' + hash : ''}`;
     }
   };
 
@@ -1383,7 +1383,7 @@ export default function HygienePage({ navigate }) {
                 </a>
               </li>
               <li>
-                <a href="/#facility-section" onClick={(e) => { e.preventDefault(); goHome2('facility-section'); }} className="hover:text-white transition-colors">
+                <a href="/homepage-2#facility-section" onClick={(e) => { e.preventDefault(); goHome2('facility-section'); }} className="hover:text-white transition-colors">
                   Industries Served
                 </a>
               </li>

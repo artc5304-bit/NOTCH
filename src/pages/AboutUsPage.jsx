@@ -86,7 +86,7 @@ export default function AboutUsPage({ navigate }) {
 
       {/* ── HEADER (MATCHING HOMEPAGE 2) ── */}
       <header className="relative z-20 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-3 flex items-center justify-between">
-        <div className="cursor-pointer transition-transform hover:scale-105" onClick={() => goTo('/')}>
+        <div className="cursor-pointer transition-transform hover:scale-105" onClick={() => goTo('/homepage-2')}>
           <img
             src="/assets/homepage2/notch_logo.png"
             alt="NOTCH"
@@ -96,7 +96,7 @@ export default function AboutUsPage({ navigate }) {
 
         <nav className="hidden lg:flex items-center gap-1 bg-white/25 backdrop-blur-2xl px-2 py-1.5 rounded-full border border-white/45 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)]">
           <button
-            onClick={() => goTo('/')}
+            onClick={() => goTo('/homepage-2')}
             className="text-[#3B473E] hover:text-[#28543E] px-4 py-2 rounded-full text-sm font-medium transition-colors"
           >
             Home
@@ -121,7 +121,7 @@ export default function AboutUsPage({ navigate }) {
           </button>
           <button
             onClick={() => {
-              goTo('/');
+              goTo('/homepage-2');
               setTimeout(() => document.getElementById('faq-section')?.scrollIntoView({ behavior: 'smooth' }), 150);
             }}
             className="text-[#3B473E] hover:text-[#28543E] px-4 py-2 rounded-full text-sm font-medium transition-colors"
@@ -180,14 +180,14 @@ export default function AboutUsPage({ navigate }) {
               </button>
             </div>
             <nav className="mt-6 flex flex-col">
-              <button onClick={() => { setMobileMenuOpen(false); goTo('/'); }} className="text-left text-[#1B251D] font-semibold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']">Home</button>
+              <button onClick={() => { setMobileMenuOpen(false); goTo('/homepage-2'); }} className="text-left text-[#1B251D] font-semibold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']">Home</button>
               <button onClick={() => setMobileMenuOpen(false)} className="text-left text-[#cd9922] font-bold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']">About Us</button>
               <button onClick={() => { setMobileMenuOpen(false); goTo('/hygiene'); }} className="text-left text-[#1B251D] font-semibold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']">Hygiene</button>
               <button onClick={() => { setMobileMenuOpen(false); goTo('/products'); }} className="text-left text-[#1B251D] font-semibold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']">Products</button>
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
-                  goTo('/');
+                  goTo('/homepage-2');
                   setTimeout(() => document.getElementById('faq-section')?.scrollIntoView({ behavior: 'smooth' }), 150);
                 }}
                 className="text-left text-[#1B251D] font-semibold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']"
