@@ -32,7 +32,6 @@ export default function SplitLandingPage({ onSelectDivision }) {
         onClick={() => handleSelect(divisionId)}
         onMouseEnter={() => setHoveredDivision(divisionId)}
         onMouseLeave={() => setHoveredDivision(null)}
-        aria-label={`Enter ${division.name}`}
         className={`relative flex-1 w-full h-1/2 md:h-full overflow-hidden flex flex-col items-center justify-center text-center px-6 sm:px-10 cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#cd9922] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           !activeSelection && hoveredDivision === divisionId ? 'md:flex-[1.08]' : ''
         } ${
@@ -55,6 +54,8 @@ export default function SplitLandingPage({ onSelectDivision }) {
           <img
             src={division.previewImage}
             alt=""
+            fetchPriority="high"
+            decoding="sync"
             className="w-full h-full object-cover"
           />
           {isTableware ? (
@@ -91,6 +92,8 @@ export default function SplitLandingPage({ onSelectDivision }) {
           <img
             src={division.logo}
             alt={division.name}
+            width={isTableware ? 467 : 863}
+            height={isTableware ? 86 : 151}
             className={`h-14 sm:h-16 md:h-[72px] w-auto object-contain transition-transform duration-500 ease-out ${
               isHovered ? 'scale-[1.04]' : 'scale-100'
             }`}

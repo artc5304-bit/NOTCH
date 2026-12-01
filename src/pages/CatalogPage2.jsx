@@ -683,6 +683,8 @@ export default function CatalogPage2({ navigate }) {
           <img 
             src="/assets/homepage2/notch_logo.png" 
             alt="NOTCH" 
+            width={467}
+            height={86}
             className="h-10 sm:h-12 lg:h-14 w-auto object-contain"
           />
         </div>
@@ -813,6 +815,8 @@ export default function CatalogPage2({ navigate }) {
               <img
                 src="/assets/homepage2/notch_logo.png"
                 alt="NOTCH"
+                width={467}
+                height={86}
                 className="h-10 w-auto object-contain"
               />
               <button
@@ -848,7 +852,7 @@ export default function CatalogPage2({ navigate }) {
               </a>
               <button 
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-left text-[#cd9922] font-bold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']"
+                className="text-left text-[#855F0C] font-bold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']"
               >
                 Products
               </button>
@@ -863,7 +867,7 @@ export default function CatalogPage2({ navigate }) {
 
           <button 
             onClick={() => { setMobileMenuOpen(false); handleBrochureDownload(); }}
-            className="w-full bg-[#cd9922] hover:bg-[#b5851b] text-white py-3.5 rounded-full font-bold text-base flex items-center justify-center gap-2 shadow-md active:scale-[0.99] transition-all"
+            className="w-full bg-[#cd9922] hover:bg-[#b5851b] text-[#19241C] py-3.5 rounded-full font-bold text-base flex items-center justify-center gap-2 shadow-md active:scale-[0.99] transition-all"
           >
             Download Brochure ▶
           </button>
@@ -914,7 +918,7 @@ export default function CatalogPage2({ navigate }) {
 
         {/* Categorized Product Sections */}
         <div className="space-y-14">
-          {visibleCategories.map((cat) => {
+          {visibleCategories.map((cat, catIdx) => {
             const categoryProducts = PRODUCTS_LIST.filter((p) => p.categoryId === cat.id);
             return (
               <section key={cat.id} className="space-y-6">
@@ -925,7 +929,7 @@ export default function CatalogPage2({ navigate }) {
                       {cat.name}
                     </h2>
                     {cat.subtitle && (
-                      <span className="text-xs font-semibold uppercase tracking-wider text-[#6A786D]">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-[#4B584F]">
                         ({cat.subtitle})
                       </span>
                     )}
@@ -937,7 +941,7 @@ export default function CatalogPage2({ navigate }) {
 
                 {/* 4-Column Product Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 lg:gap-6">
-                  {categoryProducts.map((product) => (
+                  {categoryProducts.map((product, productIdx) => (
                     <div 
                       key={product.id}
                       className="bg-[#FAF7F2] rounded-[22px] p-3.5 sm:p-4 shadow-[0_2px_14px_rgba(0,0,0,0.03)] border border-[#EAE3D5] flex flex-col justify-between transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 group"
@@ -951,6 +955,9 @@ export default function CatalogPage2({ navigate }) {
                           <img 
                             src={product.image} 
                             alt={product.name}
+                            fetchPriority={catIdx === 0 && productIdx === 0 ? 'high' : undefined}
+                            loading={catIdx === 0 && productIdx < 4 ? 'eager' : 'lazy'}
+                            decoding="async"
                             className={`w-full h-full object-cover transition-opacity duration-300 ${
                               product.images?.[1] ? 'group-hover:opacity-0' : ''
                             }`}
@@ -959,6 +966,8 @@ export default function CatalogPage2({ navigate }) {
                             <img
                               src={product.images[1]}
                               alt={`${product.name} alternate view`}
+                              loading="lazy"
+                              decoding="async"
                               className="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                             />
                           )}
@@ -982,7 +991,7 @@ export default function CatalogPage2({ navigate }) {
                           className="flex-1 bg-[#28543E] hover:bg-[#1E4231] text-white pl-3.5 pr-2.5 py-2 rounded-full font-medium text-[11px] sm:text-xs inline-flex items-center justify-between gap-1.5 transition-all active:scale-95 group/btn"
                         >
                           <span className="truncate">View Product</span>
-                          <span className="w-4 h-4 rounded-full bg-white text-[#28543E] flex items-center justify-center text-[8px] shrink-0 transition-transform group-hover/btn:translate-x-0.5">
+                          <span className="w-4 h-4 rounded-full bg-white text-[#28543E] flex items-center justify-center text-[8px] shrink-0 transition-transform group-hover/btn:translate-x-0.5" aria-hidden="true">
                             ▶
                           </span>
                         </button>
@@ -991,12 +1000,12 @@ export default function CatalogPage2({ navigate }) {
                           onClick={() => toggleEnquiryItem(product)}
                           className={`${
                             isInEnquiry(product.id)
-                              ? 'bg-[#cd9922] hover:bg-[#b5851b]'
-                              : 'bg-[#28543E] hover:bg-[#1E4231]'
-                          } text-white pl-3.5 pr-2.5 py-2 rounded-full font-medium text-[11px] sm:text-xs inline-flex items-center justify-between gap-1.5 transition-all active:scale-95 group/inq shrink-0`}
+                              ? 'bg-[#cd9922] hover:bg-[#b5851b] text-[#19241C] font-semibold'
+                              : 'bg-[#28543E] hover:bg-[#1E4231] text-white font-medium'
+                          } pl-3.5 pr-2.5 py-2 rounded-full text-[11px] sm:text-xs inline-flex items-center justify-between gap-1.5 transition-all active:scale-95 group/inq shrink-0`}
                         >
                           <span>{isInEnquiry(product.id) ? 'Added ✓' : 'Inquiry'}</span>
-                          <span className={`w-4 h-4 rounded-full bg-white ${isInEnquiry(product.id) ? 'text-[#cd9922]' : 'text-[#28543E]'} flex items-center justify-center text-[8px] shrink-0 transition-transform group-hover/inq:translate-x-0.5`}>
+                          <span className={`w-4 h-4 rounded-full ${isInEnquiry(product.id) ? 'bg-[#19241C] text-white' : 'bg-white text-[#28543E]'} flex items-center justify-center text-[8px] shrink-0 transition-transform group-hover/inq:translate-x-0.5`} aria-hidden="true">
                             ▶
                           </span>
                         </button>
@@ -1029,6 +1038,8 @@ export default function CatalogPage2({ navigate }) {
                 <img 
                   src="/assets/homepage2/logo_footer.png" 
                   alt="NOTCH" 
+                  width={467}
+                  height={86}
                   className="h-9 sm:h-10 w-auto object-contain cursor-pointer"
                   onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                 />
@@ -1053,9 +1064,9 @@ export default function CatalogPage2({ navigate }) {
                   target="_blank" 
                   rel="noreferrer"
                   className="w-7 h-7 rounded-md bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-xs font-bold transition-colors"
-                  aria-label="LinkedIn"
                 >
-                  in
+                  <span className="sr-only">LinkedIn</span>
+                  <span aria-hidden="true">in</span>
                 </a>
                 <a 
                   href="https://instagram.com" 
@@ -1166,7 +1177,7 @@ export default function CatalogPage2({ navigate }) {
             <button 
               onClick={() => setSelectedViewProduct(null)}
               aria-label="Close product popup"
-              className="absolute top-5 right-5 sm:top-7 sm:right-7 text-[#65736A] hover:text-[#19241C] p-2.5 rounded-full bg-[#EFE9DC] hover:bg-[#E2DACB] transition-colors z-10 cursor-pointer"
+              className="absolute top-5 right-5 sm:top-7 sm:right-7 text-[#4B584F] hover:text-[#19241C] p-2.5 rounded-full bg-[#EFE9DC] hover:bg-[#E2DACB] transition-colors z-10 cursor-pointer"
             >
               <X size={24} />
             </button>
@@ -1212,19 +1223,19 @@ export default function CatalogPage2({ navigate }) {
 
                   <div className="mt-7 pt-6 border-t border-[#DFD7C8] space-y-3.5 text-sm sm:text-[15px]">
                     <div className="flex justify-between items-center py-1 border-b border-[#ECE5D8]">
-                      <span className="text-[#65736A]">Format / Size:</span>
+                      <span className="text-[#4B584F]">Format / Size:</span>
                       <span className="font-bold text-[#19241C]">{selectedViewProduct.capacity}</span>
                     </div>
                     <div className="flex justify-between items-center py-1 border-b border-[#ECE5D8]">
-                      <span className="text-[#65736A]">Dimensions:</span>
+                      <span className="text-[#4B584F]">Dimensions:</span>
                       <span className="font-bold text-[#19241C]">{selectedViewProduct.dimensions}</span>
                     </div>
                     <div className="flex justify-between items-center py-1 border-b border-[#ECE5D8]">
-                      <span className="text-[#65736A]">Material:</span>
+                      <span className="text-[#4B584F]">Material:</span>
                       <span className="font-bold text-[#28543E]">100% Sugarcane Bagasse</span>
                     </div>
                     <div className="flex justify-between items-center py-1">
-                      <span className="text-[#65736A]">Compliance:</span>
+                      <span className="text-[#4B584F]">Compliance:</span>
                       <span className="font-semibold text-[#19241C]">Food-Grade • PFAS-Free • Compostable</span>
                     </div>
                   </div>
@@ -1235,14 +1246,14 @@ export default function CatalogPage2({ navigate }) {
                     onClick={() => toggleEnquiryItem(selectedViewProduct)}
                     className={`w-full ${
                       isInEnquiry(selectedViewProduct.id)
-                        ? 'bg-[#cd9922] hover:bg-[#b5851b]'
-                        : 'bg-[#28543E] hover:bg-[#1E4231]'
-                    } text-white py-4 px-7 rounded-full font-bold text-sm sm:text-base inline-flex items-center justify-center gap-3 shadow-lg transition-all active:scale-[0.99] cursor-pointer`}
+                        ? 'bg-[#cd9922] hover:bg-[#b5851b] text-[#19241C]'
+                        : 'bg-[#28543E] hover:bg-[#1E4231] text-white'
+                    } py-4 px-7 rounded-full font-bold text-sm sm:text-base inline-flex items-center justify-center gap-3 shadow-lg transition-all active:scale-[0.99] cursor-pointer`}
                   >
                     <span>
                       {isInEnquiry(selectedViewProduct.id) ? 'Added to Inquiry List ✓' : 'Add to Inquiry List'}
                     </span>
-                    <span className={`w-5 h-5 rounded-full bg-white ${isInEnquiry(selectedViewProduct.id) ? 'text-[#cd9922]' : 'text-[#28543E]'} flex items-center justify-center text-[10px]`}>
+                    <span className={`w-5 h-5 rounded-full ${isInEnquiry(selectedViewProduct.id) ? 'bg-[#19241C] text-white' : 'bg-white text-[#28543E]'} flex items-center justify-center text-[10px]`} aria-hidden="true">
                       ▶
                     </span>
                   </button>
@@ -1260,7 +1271,7 @@ export default function CatalogPage2({ navigate }) {
         className="inline-flex fixed right-4 bottom-4 sm:right-6 sm:bottom-6 z-40 items-center gap-2.5 bg-[#28543E] hover:bg-[#1E4231] text-white px-4 py-2.5 sm:px-5 sm:py-3 rounded-full font-semibold text-xs sm:text-sm shadow-xl border border-white/15 transition-all active:scale-95 cursor-pointer"
       >
         <span>{isSidebarOpen ? 'Hide Inquiry List' : 'Inquiry List'}</span>
-        <span className="min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#cd9922] text-white text-xs font-bold flex items-center justify-center">
+        <span className="min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#cd9922] text-[#19241C] text-xs font-bold flex items-center justify-center">
           {enquiryList.length}
         </span>
       </button>
@@ -1281,7 +1292,7 @@ export default function CatalogPage2({ navigate }) {
             <button
               type="button"
               onClick={() => setIsSidebarOpen(false)}
-              className="p-1.5 rounded-full text-[#65736A] hover:text-[#19241C] hover:bg-black/5 transition-colors"
+              className="p-1.5 rounded-full text-[#4B584F] hover:text-[#19241C] hover:bg-black/5 transition-colors"
               aria-label="Close inquiry sidebar"
             >
               <X size={18} />
@@ -1291,7 +1302,7 @@ export default function CatalogPage2({ navigate }) {
           {/* Neat Product List (Small Thumbnail + Title Only) */}
           <div className="flex-1 overflow-y-auto px-5 py-4 space-y-2.5">
             {enquiryList.length === 0 ? (
-              <div className="h-full flex flex-col items-center justify-center text-center px-4 text-[#65736A]">
+              <div className="h-full flex flex-col items-center justify-center text-center px-4 text-[#4B584F]">
                 <p className="text-sm font-medium text-[#19241C]">Your inquiry list is empty</p>
                 <p className="text-xs mt-1 leading-relaxed">
                   Click <strong>Inquiry</strong> on any product to add it here.
@@ -1350,7 +1361,7 @@ export default function CatalogPage2({ navigate }) {
           <div className="bg-[#FAF7F2] text-[#1B251D] w-full max-w-lg rounded-3xl p-6 sm:p-8 border border-[#D9D1C2] shadow-2xl relative">
             <button 
               onClick={() => setInquiryProduct(null)}
-              className="absolute top-5 right-5 text-[#65736A] hover:text-[#19241C]"
+              className="absolute top-5 right-5 text-[#4B584F] hover:text-[#19241C]"
             >
               <X size={20} />
             </button>
@@ -1400,7 +1411,7 @@ export default function CatalogPage2({ navigate }) {
                     {inquiryProduct}
                   </h3>
                 )}
-                <p className="text-xs text-[#65736A] mt-2">
+                <p className="text-xs text-[#4B584F] mt-2">
                   Enter your details below to receive FOB/CIF export rates, MOQ details, and sample availability.
                 </p>
 

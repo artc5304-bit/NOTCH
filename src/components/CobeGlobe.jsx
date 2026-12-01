@@ -13,6 +13,24 @@ export default function CobeGlobe({
   const pointerInteracting = useRef(null);
   const dragOffset = useRef(0);
   const [size, setSize] = useState(500);
+  const [isNearViewport, setIsNearViewport] = useState(false);
+
+  // Lazy-activate WebGL globe only when approaching viewport so initial page load stays unblocked
+  useEffect(() => {
+    const el = wrapperRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setIsNearViewport(true);
+      return undefined;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]) setIsNearViewport(entries[0].isIntersecting);
+      },
+      { rootMargin: '250px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   // Responsive wrapper sizing
   useEffect(() => {
@@ -27,7 +45,7 @@ export default function CobeGlobe({
   }, []);
 
   useEffect(() => {
-    if (!canvasRef.current || size === 0) return;
+    if (!isNearViewport || !canvasRef.current || size === 0) return;
 
     let phi = 0;
     
@@ -94,7 +112,7 @@ export default function CobeGlobe({
       cancelAnimationFrame(raf);
       globe.destroy();
     };
-  }, [size, dark, JSON.stringify(baseColor), JSON.stringify(markerColor), JSON.stringify(glowColor), JSON.stringify(arcColor)]);
+  }, [isNearViewport, size, dark, JSON.stringify(baseColor), JSON.stringify(markerColor), JSON.stringify(glowColor), JSON.stringify(arcColor)]);
 
   return (
     <div ref={wrapperRef} style={{ width: '100%', aspectRatio: '1/1', position: 'relative' }}>

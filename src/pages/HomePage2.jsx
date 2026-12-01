@@ -52,27 +52,27 @@ export default function HomePage2({ navigate }) {
   // Who We Supply Fast 1-Second Image Slideshow State
   const supplySlides = [
     {
-      src: '/assets/who_we_supply/airlines.jpg',
+      src: '/assets/who_we_supply/airlines.webp',
       alt: 'Airlines & In-Flight Compartment Catering'
     },
     {
-      src: '/assets/who_we_supply/qsr_takeout.jpg',
+      src: '/assets/who_we_supply/qsr_takeout.webp',
       alt: 'Quick Service Restaurants (QSRs) & Fast Casual Takeout'
     },
     {
-      src: '/assets/who_we_supply/restaurants.png',
+      src: '/assets/who_we_supply/restaurants.webp',
       alt: 'Fine Dining & Cafe Presentation'
     },
     {
-      src: '/assets/who_we_supply/catering.png',
+      src: '/assets/who_we_supply/catering.webp',
       alt: 'Commercial Events & Large Scale Catering'
     },
     {
-      src: '/assets/who_we_supply/hospitality.png',
+      src: '/assets/who_we_supply/hospitality.webp',
       alt: 'Hotels & Resort In-Room Hospitality'
     },
     {
-      src: '/assets/who_we_supply/distribution.png',
+      src: '/assets/who_we_supply/distribution.webp',
       alt: 'Wholesale Mill & Global Container Distribution'
     }
   ];
@@ -265,6 +265,8 @@ export default function HomePage2({ navigate }) {
           <img 
             src="/assets/homepage2/notch_logo.png" 
             alt="NOTCH" 
+            width={467}
+            height={86}
             className="h-10 sm:h-12 lg:h-14 w-auto object-contain"
           />
         </div>
@@ -272,7 +274,7 @@ export default function HomePage2({ navigate }) {
         {/* Center Pill Nav (Desktop) */}
         <nav className="hidden lg:flex items-center gap-1 bg-white/20 backdrop-blur-2xl px-2 py-1.5 rounded-full border border-white/40 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] ring-1 ring-black/[0.03]">
           <button 
-            className="bg-[#cd9922] text-white px-5 py-2 rounded-full font-medium text-sm transition-all shadow-sm"
+            className="bg-[#cd9922] text-[#19241C] px-5 py-2 rounded-full font-semibold text-sm transition-all shadow-sm"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           >
             Home
@@ -310,10 +312,10 @@ export default function HomePage2({ navigate }) {
         <div className="flex items-center gap-3">
           <button 
             onClick={handleBrochureDownload}
-            className="hidden sm:inline-flex items-center gap-2.5 bg-[#cd9922] hover:bg-[#b5851b] text-white px-5 py-2.5 rounded-full font-medium text-sm shadow-sm transition-all group active:scale-95"
+            className="hidden sm:inline-flex items-center gap-2.5 bg-[#cd9922] hover:bg-[#b5851b] text-[#19241C] px-5 py-2.5 rounded-full font-semibold text-sm shadow-sm transition-all group active:scale-95"
           >
             <span>Download Brochure</span>
-            <span className="w-5 h-5 rounded-full bg-white text-[#cd9922] flex items-center justify-center text-[10px] transition-transform group-hover:translate-x-0.5">
+            <span className="w-5 h-5 rounded-full bg-[#19241C] text-white flex items-center justify-center text-[10px] transition-transform group-hover:translate-x-0.5" aria-hidden="true">
               ▶
             </span>
           </button>
@@ -339,7 +341,7 @@ export default function HomePage2({ navigate }) {
       >
         <nav className="pointer-events-auto flex items-center gap-1 bg-white/20 backdrop-blur-2xl px-3 py-1.5 rounded-full border border-white/45 shadow-[0_8px_32px_0_rgba(0,0,0,0.08),inset_0_1px_1px_0_rgba(255,255,255,0.6)] ring-1 ring-black/[0.04]">
           <button 
-            className="bg-[#cd9922] text-white px-5 py-2 rounded-full font-medium text-sm transition-all shadow-sm active:scale-95"
+            className="bg-[#cd9922] text-[#19241C] px-5 py-2 rounded-full font-semibold text-sm transition-all shadow-sm active:scale-95"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           >
             Home
@@ -401,6 +403,8 @@ export default function HomePage2({ navigate }) {
               <img
                 src="/assets/homepage2/notch_logo.png"
                 alt="NOTCH"
+                width={467}
+                height={86}
                 className="h-10 w-auto object-contain"
               />
               <button
@@ -417,7 +421,7 @@ export default function HomePage2({ navigate }) {
             <nav className="mt-6 flex flex-col">
               <button 
                 onClick={() => { setMobileMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                className="text-left text-[#cd9922] font-bold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']"
+                className="text-left text-[#855F0C] font-bold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']"
               >
                 Home
               </button>
@@ -454,7 +458,7 @@ export default function HomePage2({ navigate }) {
 
           <button 
             onClick={() => { setMobileMenuOpen(false); handleBrochureDownload(); }}
-            className="w-full bg-[#cd9922] hover:bg-[#b5851b] text-white py-3.5 rounded-full font-bold text-base flex items-center justify-center gap-2 shadow-md active:scale-[0.99] transition-all"
+            className="w-full bg-[#cd9922] hover:bg-[#b5851b] text-[#19241C] py-3.5 rounded-full font-bold text-base flex items-center justify-center gap-2 shadow-md active:scale-[0.99] transition-all"
           >
             Download Brochure ▶
           </button>
@@ -496,9 +500,9 @@ export default function HomePage2({ navigate }) {
             <div className="flex -space-x-2">
               {[
                 { initials: 'AK', bg: '#28543E', text: '#FFFFFF' },
-                { initials: 'RM', bg: '#cd9922', text: '#FFFFFF' },
+                { initials: 'RM', bg: '#cd9922', text: '#19241C' },
                 { initials: 'SP', bg: '#19241C', text: '#FFFFFF' },
-                { initials: 'NK', bg: '#5C7466', text: '#FFFFFF' },
+                { initials: 'NK', bg: '#4B584F', text: '#FFFFFF' },
               ].map((avatar, idx) => (
                 <span
                   key={idx}
@@ -523,10 +527,10 @@ export default function HomePage2({ navigate }) {
             </a>
             <button 
               onClick={() => openQuote('General Inquiry')}
-              className="bg-[#cd9922] hover:bg-[#b5851b] text-white px-6 py-2.5 rounded-full font-medium text-sm flex items-center gap-2 shadow-md transition-all group active:scale-95"
+              className="bg-[#cd9922] hover:bg-[#b5851b] text-[#19241C] px-6 py-2.5 rounded-full font-semibold text-sm flex items-center gap-2 shadow-md transition-all group active:scale-95"
             >
               <span>Request A Quote</span>
-              <span className="w-5 h-5 rounded-full bg-white text-[#cd9922] flex items-center justify-center text-[10px] transition-transform group-hover:translate-x-0.5">
+              <span className="w-5 h-5 rounded-full bg-[#19241C] text-white flex items-center justify-center text-[10px] transition-transform group-hover:translate-x-0.5" aria-hidden="true">
                 ▶
               </span>
             </button>
@@ -552,9 +556,9 @@ export default function HomePage2({ navigate }) {
           <div className="flex -space-x-2">
             {[
               { initials: 'AK', bg: '#28543E', text: '#FFFFFF' },
-              { initials: 'RM', bg: '#cd9922', text: '#FFFFFF' },
+              { initials: 'RM', bg: '#cd9922', text: '#19241C' },
               { initials: 'SP', bg: '#19241C', text: '#FFFFFF' },
-              { initials: 'NK', bg: '#5C7466', text: '#FFFFFF' },
+              { initials: 'NK', bg: '#4B584F', text: '#FFFFFF' },
             ].map((avatar, idx) => (
               <span
                 key={idx}
@@ -580,10 +584,10 @@ export default function HomePage2({ navigate }) {
           </a>
           <button 
             onClick={() => openQuote('General Inquiry')}
-            className="bg-[#cd9922] hover:bg-[#b5851b] text-white px-6 py-2.5 rounded-full font-medium text-sm flex items-center gap-2 shadow-md transition-all group active:scale-95"
+            className="bg-[#cd9922] hover:bg-[#b5851b] text-[#19241C] px-6 py-2.5 rounded-full font-semibold text-sm flex items-center gap-2 shadow-md transition-all group active:scale-95"
           >
             <span>Request A Quote</span>
-            <span className="w-5 h-5 rounded-full bg-white text-[#cd9922] flex items-center justify-center text-[10px] transition-transform group-hover:translate-x-0.5">
+            <span className="w-5 h-5 rounded-full bg-[#19241C] text-white flex items-center justify-center text-[10px] transition-transform group-hover:translate-x-0.5" aria-hidden="true">
               ▶
             </span>
           </button>
@@ -775,7 +779,7 @@ export default function HomePage2({ navigate }) {
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#19241C] font-['Outfit'] tracking-tight">
             Most Exported Products
           </h2>
-          <p className="text-[#65736A] text-sm md:text-base mt-1">
+          <p className="text-[#4B584F] text-sm md:text-base mt-1">
             Durable, stylish, and planet-friendly
           </p>
         </div>
@@ -787,7 +791,7 @@ export default function HomePage2({ navigate }) {
           <div className="flex flex-col group shrink-0 w-[78%] sm:w-[60%] md:w-auto snap-start">
             <div className="relative overflow-hidden rounded-[28px] shadow-sm bg-white/40">
               <img 
-                src="/assets/homepage2/glance_plates_bowls.png" 
+                src="/assets/homepage2/glance_plates_bowls.webp" 
                 alt="Plates & bowls" 
                 className="w-full h-[340px] sm:h-[360px] md:h-[300px] object-cover transition-transform duration-500 group-hover:scale-105" 
               />
@@ -801,7 +805,7 @@ export default function HomePage2({ navigate }) {
           <div className="flex flex-col group shrink-0 w-[78%] sm:w-[60%] md:w-auto snap-start">
             <div className="relative overflow-hidden rounded-[28px] shadow-sm bg-white/40">
               <img 
-                src="/assets/homepage2/glance_meal_trays.png" 
+                src="/assets/homepage2/glance_meal_trays.webp" 
                 alt="Meal Trays" 
                 className="w-full h-[340px] sm:h-[360px] md:h-[300px] object-cover transition-transform duration-500 group-hover:scale-105" 
               />
@@ -815,7 +819,7 @@ export default function HomePage2({ navigate }) {
           <div className="flex flex-col group shrink-0 w-[78%] sm:w-[60%] md:w-auto snap-start">
             <div className="relative overflow-hidden rounded-[28px] shadow-sm bg-white/40">
               <img 
-                src="/assets/homepage2/glance_compartment_plates.png" 
+                src="/assets/homepage2/glance_compartment_plates.webp" 
                 alt="Compartment Plates" 
                 className="w-full h-[340px] sm:h-[360px] md:h-[300px] object-cover transition-transform duration-500 group-hover:scale-105" 
               />
@@ -857,7 +861,7 @@ export default function HomePage2({ navigate }) {
           <div className="flex flex-col group shrink-0 w-[78%] sm:w-[60%] md:w-auto snap-start">
             <div className="relative overflow-hidden rounded-[28px] shadow-sm bg-white/40">
               <img 
-                src="/assets/homepage2/bestseller_bowls.png" 
+                src="/assets/homepage2/bestseller_bowls.webp" 
                 alt="Round Bowls & Lids" 
                 className="w-full h-[340px] sm:h-[360px] md:h-[300px] object-cover transition-transform duration-500 group-hover:scale-105" 
               />
@@ -873,10 +877,10 @@ export default function HomePage2({ navigate }) {
         <div className="mt-12 text-center">
           <button
             onClick={() => navigate ? navigate('/products') : window.location.href = '/products'}
-            className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#cd9922] hover:bg-[#b5851b] text-white font-semibold text-sm transition-all duration-300 shadow-sm hover:shadow-md active:scale-95 group"
+            className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#cd9922] hover:bg-[#b5851b] text-[#19241C] font-semibold text-sm transition-all duration-300 shadow-sm hover:shadow-md active:scale-95 group"
           >
             <span>View All Products</span>
-            <span className="w-5 h-5 rounded-full bg-white text-[#cd9922] flex items-center justify-center text-[10px] transition-transform group-hover:translate-x-0.5">
+            <span className="w-5 h-5 rounded-full bg-[#19241C] text-white flex items-center justify-center text-[10px] transition-transform group-hover:translate-x-0.5" aria-hidden="true">
               ▶
             </span>
           </button>
@@ -913,7 +917,7 @@ export default function HomePage2({ navigate }) {
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#19241C] font-['Outfit'] tracking-tight">
             Our Bestsellers
           </h2>
-          <p className="text-[#65736A] text-sm md:text-base mt-1">
+          <p className="text-[#4B584F] text-sm md:text-base mt-1">
             The plates, bowls and trays customers reorder most
           </p>
         </div>
@@ -924,7 +928,7 @@ export default function HomePage2({ navigate }) {
           <div className="flex flex-col group">
             <div className="overflow-hidden rounded-[28px] shadow-sm bg-white/40">
               <img 
-                src="/assets/homepage2/bestseller_plates.png" 
+                src="/assets/homepage2/bestseller_plates.webp" 
                 alt="Bagasse Plates" 
                 className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" 
               />
@@ -935,10 +939,10 @@ export default function HomePage2({ navigate }) {
             <div>
               <button 
                 onClick={() => openQuote('Bagasse Plates')}
-                className="mt-3 bg-[#cd9922] hover:bg-[#b5851b] text-white px-5 py-2 rounded-full font-medium text-xs inline-flex items-center gap-2 shadow-sm transition-all group active:scale-95"
+                className="mt-3 bg-[#cd9922] hover:bg-[#b5851b] text-[#19241C] px-5 py-2 rounded-full font-semibold text-xs inline-flex items-center gap-2 shadow-sm transition-all group active:scale-95"
               >
                 <span>Get Quote</span>
-                <span className="w-4 h-4 rounded-full bg-white text-[#cd9922] flex items-center justify-center text-[8px] transition-transform group-hover:translate-x-0.5">
+                <span className="w-4 h-4 rounded-full bg-[#19241C] text-white flex items-center justify-center text-[8px] transition-transform group-hover:translate-x-0.5" aria-hidden="true">
                   ▶
                 </span>
               </button>
@@ -949,7 +953,7 @@ export default function HomePage2({ navigate }) {
           <div className="flex flex-col group">
             <div className="overflow-hidden rounded-[28px] shadow-sm bg-white/40">
               <img 
-                src="/assets/homepage2/bestseller_bowls.png" 
+                src="/assets/homepage2/bestseller_bowls.webp" 
                 alt="Bagasse Bowls" 
                 className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" 
               />
@@ -960,10 +964,10 @@ export default function HomePage2({ navigate }) {
             <div>
               <button 
                 onClick={() => openQuote('Bagasse Bowls')}
-                className="mt-3 bg-[#cd9922] hover:bg-[#b5851b] text-white px-5 py-2 rounded-full font-medium text-xs inline-flex items-center gap-2 shadow-sm transition-all group active:scale-95"
+                className="mt-3 bg-[#cd9922] hover:bg-[#b5851b] text-[#19241C] px-5 py-2 rounded-full font-semibold text-xs inline-flex items-center gap-2 shadow-sm transition-all group active:scale-95"
               >
                 <span>Get Quote</span>
-                <span className="w-4 h-4 rounded-full bg-white text-[#cd9922] flex items-center justify-center text-[8px] transition-transform group-hover:translate-x-0.5">
+                <span className="w-4 h-4 rounded-full bg-[#19241C] text-white flex items-center justify-center text-[8px] transition-transform group-hover:translate-x-0.5" aria-hidden="true">
                   ▶
                 </span>
               </button>
@@ -974,7 +978,7 @@ export default function HomePage2({ navigate }) {
           <div className="flex flex-col group">
             <div className="overflow-hidden rounded-[28px] shadow-sm bg-white/40">
               <img 
-                src="/assets/homepage2/bestseller_trays.png" 
+                src="/assets/homepage2/bestseller_trays.webp" 
                 alt="Serving Trays" 
                 className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" 
               />
@@ -985,10 +989,10 @@ export default function HomePage2({ navigate }) {
             <div>
               <button 
                 onClick={() => openQuote('Serving Trays')}
-                className="mt-3 bg-[#cd9922] hover:bg-[#b5851b] text-white px-5 py-2 rounded-full font-medium text-xs inline-flex items-center gap-2 shadow-sm transition-all group active:scale-95"
+                className="mt-3 bg-[#cd9922] hover:bg-[#b5851b] text-[#19241C] px-5 py-2 rounded-full font-semibold text-xs inline-flex items-center gap-2 shadow-sm transition-all group active:scale-95"
               >
                 <span>Get Quote</span>
-                <span className="w-4 h-4 rounded-full bg-white text-[#cd9922] flex items-center justify-center text-[8px] transition-transform group-hover:translate-x-0.5">
+                <span className="w-4 h-4 rounded-full bg-[#19241C] text-white flex items-center justify-center text-[8px] transition-transform group-hover:translate-x-0.5" aria-hidden="true">
                   ▶
                 </span>
               </button>
@@ -999,7 +1003,7 @@ export default function HomePage2({ navigate }) {
           <div className="flex flex-col group">
             <div className="overflow-hidden rounded-[28px] shadow-sm bg-white/40">
               <img 
-                src="/assets/homepage2/bestseller_compartment.png" 
+                src="/assets/homepage2/bestseller_compartment.webp" 
                 alt="Compartment Plates" 
                 className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" 
               />
@@ -1010,10 +1014,10 @@ export default function HomePage2({ navigate }) {
             <div>
               <button 
                 onClick={() => openQuote('Compartment Plates')}
-                className="mt-3 bg-[#cd9922] hover:bg-[#b5851b] text-white px-5 py-2 rounded-full font-medium text-xs inline-flex items-center gap-2 shadow-sm transition-all group active:scale-95"
+                className="mt-3 bg-[#cd9922] hover:bg-[#b5851b] text-[#19241C] px-5 py-2 rounded-full font-semibold text-xs inline-flex items-center gap-2 shadow-sm transition-all group active:scale-95"
               >
                 <span>Get Quote</span>
-                <span className="w-4 h-4 rounded-full bg-white text-[#cd9922] flex items-center justify-center text-[8px] transition-transform group-hover:translate-x-0.5">
+                <span className="w-4 h-4 rounded-full bg-[#19241C] text-white flex items-center justify-center text-[8px] transition-transform group-hover:translate-x-0.5" aria-hidden="true">
                   ▶
                 </span>
               </button>
@@ -1095,7 +1099,7 @@ export default function HomePage2({ navigate }) {
 
               {/* Key destination tags */}
               <div className="mt-7 flex flex-wrap items-center gap-2">
-                <span className="text-xs font-bold text-[#6D7B72] uppercase tracking-wider mr-1">Active Corridors:</span>
+                <span className="text-xs font-bold text-[#4B584F] uppercase tracking-wider mr-1">Active Corridors:</span>
                 {['USA & Canada', 'United Kingdom', 'European Union', 'UAE & GCC', 'Australia'].map((dest, i) => (
                   <span 
                     key={i}
@@ -1110,17 +1114,17 @@ export default function HomePage2({ navigate }) {
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <button 
                   onClick={() => openQuote('Global Export Order Inquiry')}
-                  className="bg-[#cd9922] hover:bg-[#b5851b] text-white px-7 py-3 rounded-full font-medium text-sm inline-flex items-center gap-2.5 shadow-sm transition-all group active:scale-95"
+                  className="bg-[#cd9922] hover:bg-[#b5851b] text-[#19241C] px-7 py-3 rounded-full font-semibold text-sm inline-flex items-center gap-2.5 shadow-sm transition-all group active:scale-95"
                 >
                   <span>Request Export Rates & Tariffs</span>
-                  <span className="w-5 h-5 rounded-full bg-white text-[#cd9922] flex items-center justify-center text-[10px] transition-transform group-hover:translate-x-0.5">
+                  <span className="w-5 h-5 rounded-full bg-[#19241C] text-white flex items-center justify-center text-[10px] transition-transform group-hover:translate-x-0.5" aria-hidden="true">
                     ▶
                   </span>
                 </button>
 
                 <button 
                   onClick={handleBrochureDownload}
-                  className="px-6 py-3 rounded-full border border-[#cd9922]/50 text-[#cd9922] hover:bg-[#cd9922]/10 font-semibold text-sm inline-flex items-center gap-2 transition-colors"
+                  className="px-6 py-3 rounded-full border border-[#8F6810]/60 text-[#7A580B] hover:bg-[#cd9922]/15 font-semibold text-sm inline-flex items-center gap-2 transition-colors"
                 >
                   <Download size={16} />
                   <span>Export Catalogue</span>
@@ -1192,7 +1196,7 @@ export default function HomePage2({ navigate }) {
                   <span className="w-2.5 h-2.5 rounded-full bg-[#28543E] animate-ping"></span>
                   <div>
                     <div className="text-[11px] font-bold text-[#19241C]">Origin Port: Mumbai (JNPT)</div>
-                    <div className="text-[10px] text-[#65736A]">Weekly container departures</div>
+                    <div className="text-[10px] text-[#4B584F]">Weekly container departures</div>
                   </div>
                 </div>
 
@@ -1211,7 +1215,7 @@ export default function HomePage2({ navigate }) {
         <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#19241C] font-['Outfit'] tracking-tight">
           Our Partners
         </h2>
-        <p className="text-[#65736A] text-sm md:text-base mt-2">
+        <p className="text-[#4B584F] text-sm md:text-base mt-2">
           Trusted by premier food brands, hospitality groups and packaging networks
         </p>
 
@@ -1231,6 +1235,8 @@ export default function HomePage2({ navigate }) {
                 <img 
                   src="/assets/partners/haldirams_transparent.png" 
                   alt={`Partner ${idx + 1} Haldirams`} 
+                  width={330}
+                  height={220}
                   className="h-16 sm:h-20 w-auto object-contain drop-shadow-sm filter contrast-105"
                 />
               </div>
@@ -1242,10 +1248,10 @@ export default function HomePage2({ navigate }) {
         <div className="mt-8">
           <button 
             onClick={() => setIsDistributorModalOpen(true)}
-            className="bg-[#cd9922] hover:bg-[#b5851b] text-white px-7 py-3 rounded-full font-medium text-sm inline-flex items-center gap-2.5 shadow-sm transition-all group active:scale-95"
+            className="bg-[#cd9922] hover:bg-[#b5851b] text-[#19241C] px-7 py-3 rounded-full font-semibold text-sm inline-flex items-center gap-2.5 shadow-sm transition-all group active:scale-95"
           >
             <span>Partner With Us</span>
-            <span className="w-5 h-5 rounded-full bg-white text-[#cd9922] flex items-center justify-center text-[10px] transition-transform group-hover:translate-x-0.5">
+            <span className="w-5 h-5 rounded-full bg-[#19241C] text-white flex items-center justify-center text-[10px] transition-transform group-hover:translate-x-0.5" aria-hidden="true">
               ▶
             </span>
           </button>
@@ -1297,7 +1303,7 @@ export default function HomePage2({ navigate }) {
                   <button 
                     onClick={() => { setFaqMode('enquiry'); setOpenFaqIdx(0); }}
                     className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
-                      faqMode === 'enquiry' ? 'bg-[#cd9922] text-white shadow-sm' : 'text-[#3B473E] hover:text-[#cd9922]'
+                      faqMode === 'enquiry' ? 'bg-[#cd9922] text-[#19241C] shadow-sm' : 'text-[#3B473E] hover:text-[#7A580B]'
                     }`}
                   >
                     Buyer Enquiry
@@ -1305,14 +1311,14 @@ export default function HomePage2({ navigate }) {
                   <button 
                     onClick={() => { setFaqMode('distributor'); setOpenFaqIdx(0); }}
                     className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
-                      faqMode === 'distributor' ? 'bg-[#cd9922] text-white shadow-sm' : 'text-[#3B473E] hover:text-[#cd9922]'
+                      faqMode === 'distributor' ? 'bg-[#cd9922] text-[#19241C] shadow-sm' : 'text-[#3B473E] hover:text-[#7A580B]'
                     }`}
                   >
                     Become a Distributor
                   </button>
                 </div>
 
-                <span className="text-[11px] text-[#718076] font-medium hidden sm:inline">
+                <span className="text-[11px] text-[#4B584F] font-medium hidden sm:inline">
                   {isFaqPaused ? '(Paused on hover)' : 'Auto-toggles every 5s'}
                 </span>
               </div>
@@ -1322,22 +1328,22 @@ export default function HomePage2({ navigate }) {
                 {faqMode === 'enquiry' ? (
                   <button 
                     onClick={() => setIsEnquiryModalOpen(true)}
-                    className="bg-[#cd9922] hover:bg-[#b5851b] text-white px-7 py-3 rounded-full font-medium text-sm inline-flex items-center gap-2.5 shadow-md transition-all duration-300 group active:scale-95 animate-in fade-in"
+                    className="bg-[#cd9922] hover:bg-[#b5851b] text-[#19241C] px-7 py-3 rounded-full font-semibold text-sm inline-flex items-center gap-2.5 shadow-md transition-all duration-300 group active:scale-95 animate-in fade-in"
                   >
                     <FileText size={16} />
                     <span>Make an Enquiry</span>
-                    <span className="w-5 h-5 rounded-full bg-white text-[#cd9922] flex items-center justify-center text-[10px] transition-transform group-hover:translate-x-0.5">
+                    <span className="w-5 h-5 rounded-full bg-[#19241C] text-white flex items-center justify-center text-[10px] transition-transform group-hover:translate-x-0.5" aria-hidden="true">
                       ▶
                     </span>
                   </button>
                 ) : (
                   <button 
                     onClick={() => setIsDistributorModalOpen(true)}
-                    className="bg-[#cd9922] hover:bg-[#b5851b] text-white px-7 py-3 rounded-full font-medium text-sm inline-flex items-center gap-2.5 shadow-md transition-all duration-300 group active:scale-95 animate-in fade-in"
+                    className="bg-[#cd9922] hover:bg-[#b5851b] text-[#19241C] px-7 py-3 rounded-full font-semibold text-sm inline-flex items-center gap-2.5 shadow-md transition-all duration-300 group active:scale-95 animate-in fade-in"
                   >
                     <Handshake size={16} />
                     <span>Become a Distributor</span>
-                    <span className="w-5 h-5 rounded-full bg-white text-[#cd9922] flex items-center justify-center text-[10px] transition-transform group-hover:translate-x-0.5">
+                    <span className="w-5 h-5 rounded-full bg-[#19241C] text-white flex items-center justify-center text-[10px] transition-transform group-hover:translate-x-0.5" aria-hidden="true">
                       ▶
                     </span>
                   </button>
@@ -1347,7 +1353,7 @@ export default function HomePage2({ navigate }) {
 
             {/* Quick helper tip */}
             <div className="mt-10 pt-6 border-t border-[#D5CAB9]/80 hidden lg:block">
-              <div className="text-xs text-[#627167]">
+              <div className="text-xs text-[#4B584F]">
                 Looking for both? You can also <button onClick={() => openQuote('Direct Custom Spec')} className="text-[#28543E] font-bold underline underline-offset-2">request a custom spec quote</button> anytime.
               </div>
             </div>
@@ -1396,6 +1402,8 @@ export default function HomePage2({ navigate }) {
               <img 
                 src="/assets/homepage2/logo_footer.png" 
                 alt="NOTCH" 
+                width={467}
+                height={86}
                 className="h-9 sm:h-10 w-auto object-contain cursor-pointer"
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               />
@@ -1420,9 +1428,9 @@ export default function HomePage2({ navigate }) {
                 target="_blank" 
                 rel="noreferrer"
                 className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-white/80 hover:text-white hover:border-white transition-colors"
-                aria-label="LinkedIn"
               >
-                <span className="font-bold text-xs">in</span>
+                <span className="sr-only">LinkedIn</span>
+                <span className="font-bold text-xs" aria-hidden="true">in</span>
               </a>
               <a 
                 href="https://instagram.com" 
@@ -1438,10 +1446,10 @@ export default function HomePage2({ navigate }) {
 
           {/* Col 2: Links */}
           <div className="lg:col-span-2 text-left">
-            <h4 className="font-bold text-sm tracking-wider uppercase text-white font-['Outfit']">
+            <h3 className="font-bold text-sm tracking-wider uppercase text-white font-['Outfit']">
               Links
-            </h4>
-            <ul className="space-y-3 text-xs sm:text-sm text-white/70 mt-5">
+            </h3>
+            <ul className="space-y-3 text-xs sm:text-sm text-white/75 mt-5">
               <li>
                 <a
                   href="/about"
@@ -1475,10 +1483,10 @@ export default function HomePage2({ navigate }) {
 
           {/* Col 3: Get In Touch */}
           <div className="lg:col-span-3 text-left">
-            <h4 className="font-bold text-sm tracking-wider uppercase text-white font-['Outfit']">
+            <h3 className="font-bold text-sm tracking-wider uppercase text-white font-['Outfit']">
               Get In Touch
-            </h4>
-            <ul className="space-y-3 text-xs sm:text-sm text-white/70 mt-5">
+            </h3>
+            <ul className="space-y-3 text-xs sm:text-sm text-white/75 mt-5">
               <li>
                 <a href="mailto:info@notch.com" className="hover:text-white transition-colors">
                   E: info@notch.com
@@ -1502,10 +1510,10 @@ export default function HomePage2({ navigate }) {
 
           {/* Col 4: Policies */}
           <div className="lg:col-span-2 text-left">
-            <h4 className="font-bold text-sm tracking-wider uppercase text-white font-['Outfit']">
+            <h3 className="font-bold text-sm tracking-wider uppercase text-white font-['Outfit']">
               Policies
-            </h4>
-            <ul className="space-y-3 text-xs sm:text-sm text-white/70 mt-5">
+            </h3>
+            <ul className="space-y-3 text-xs sm:text-sm text-white/75 mt-5">
               <li>
                 <a href="#" className="hover:text-white transition-colors">
                   Terms &amp; Conditions
@@ -1533,7 +1541,7 @@ export default function HomePage2({ navigate }) {
           <div className="bg-[#FAF7F2] text-[#1B251D] w-full max-w-2xl rounded-3xl p-6 sm:p-9 border border-[#D9D1C2] shadow-2xl relative my-8">
             <button 
               onClick={() => setIsEnquiryModalOpen(false)}
-              className="absolute top-5 right-5 text-[#65736A] hover:text-[#19241C] p-1.5 rounded-full hover:bg-[#EAE2D5] transition-colors"
+              className="absolute top-5 right-5 text-[#4B584F] hover:text-[#19241C] p-1.5 rounded-full hover:bg-[#EAE2D5] transition-colors"
             >
               <X size={22} />
             </button>
@@ -1688,7 +1696,7 @@ export default function HomePage2({ navigate }) {
                     <button 
                       type="submit"
                       disabled={enquirySubmitting}
-                      className="w-full bg-[#cd9922] hover:bg-[#b5851b] disabled:opacity-60 text-white py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition-all active:scale-[0.99]"
+                      className="w-full bg-[#cd9922] hover:bg-[#b5851b] disabled:opacity-60 text-[#19241C] py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition-all active:scale-[0.99]"
                     >
                       <span>{enquirySubmitting ? 'Sending Enquiry...' : 'Submit Buyer Enquiry'}</span>
                       <Send size={16} />
@@ -1710,7 +1718,7 @@ export default function HomePage2({ navigate }) {
           <div className="bg-[#FAF7F2] text-[#1B251D] w-full max-w-2xl rounded-3xl p-6 sm:p-9 border border-[#D9D1C2] shadow-2xl relative my-8">
             <button 
               onClick={() => setIsDistributorModalOpen(false)}
-              className="absolute top-5 right-5 text-[#65736A] hover:text-[#19241C] p-1.5 rounded-full hover:bg-[#EAE2D5] transition-colors"
+              className="absolute top-5 right-5 text-[#4B584F] hover:text-[#19241C] p-1.5 rounded-full hover:bg-[#EAE2D5] transition-colors"
             >
               <X size={22} />
             </button>
@@ -1876,7 +1884,7 @@ export default function HomePage2({ navigate }) {
                     <button 
                       type="submit"
                       disabled={distributorSubmitting}
-                      className="w-full bg-[#cd9922] hover:bg-[#b5851b] disabled:opacity-60 text-white py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition-all active:scale-[0.99]"
+                      className="w-full bg-[#cd9922] hover:bg-[#b5851b] disabled:opacity-60 text-[#19241C] py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition-all active:scale-[0.99]"
                     >
                       <span>{distributorSubmitting ? 'Submitting...' : 'Submit Distributor Application'}</span>
                       <Handshake size={18} />
@@ -1897,7 +1905,7 @@ export default function HomePage2({ navigate }) {
             
             <button 
               onClick={() => setIsQuoteModalOpen(false)}
-              className="absolute top-5 right-5 text-[#65736A] hover:text-[#19241C]"
+              className="absolute top-5 right-5 text-[#4B584F] hover:text-[#19241C]"
             >
               <X size={20} />
             </button>
@@ -2023,7 +2031,7 @@ export default function HomePage2({ navigate }) {
                   <button 
                     type="submit"
                     disabled={quoteSubmitting}
-                    className="w-full bg-[#cd9922] hover:bg-[#b5851b] disabled:opacity-60 text-white py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition-all"
+                    className="w-full bg-[#cd9922] hover:bg-[#b5851b] disabled:opacity-60 text-[#19241C] py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition-all"
                   >
                     <span>{quoteSubmitting ? 'Submitting...' : 'Submit Quote Request'}</span>
                     <Send size={16} />
@@ -2069,7 +2077,7 @@ export default function HomePage2({ navigate }) {
                 </a>
                 <button
                   onClick={() => setActiveCertModal(null)}
-                  className="p-1.5 rounded-full text-[#65736A] hover:text-[#19241C] hover:bg-black/5 transition-colors"
+                  className="p-1.5 rounded-full text-[#4B584F] hover:text-[#19241C] hover:bg-black/5 transition-colors"
                   aria-label="Close modal"
                 >
                   <X size={20} />
