@@ -120,6 +120,7 @@ export default function App() {
   const isLegacyHome = currentPath === '/legacy-home' || currentPath === '/homepage-1';
   const isAdmin = currentPath.startsWith('/admin');
   const isHomePage2 =
+    currentPath === '/tableware' ||
     currentPath === '/homepage-2' ||
     currentPath === '/homepage2' ||
     currentPath === '/home2' ||
@@ -227,7 +228,7 @@ export default function App() {
             </div>
             <button
               onClick={() => {
-                navigate('/homepage-2');
+                navigate('/tableware');
                 setTimeout(() => document.getElementById('enquiry-section')?.scrollIntoView({ behavior: 'smooth' }), 100);
               }}
               className="shrink-0 bg-[#86ea9a] text-[#012d1d] px-4 md:px-6 py-2.5 rounded-lg font-bold text-sm md:text-base flex items-center gap-1.5 md:gap-2 hover:bg-[#5cdc77] transition-colors shadow-md"
