@@ -12,6 +12,7 @@ import { AlertCircle, CheckCircle2 } from 'lucide-react';
 const HomePage = lazy(() => import('./pages/HomePage'));
 const HomePage2 = lazy(() => import('./pages/HomePage2'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
+const AboutUsPage = lazy(() => import('./pages/AboutUsPage'));
 const CatalogPage = lazy(() => import('./pages/CatalogPage'));
 const CatalogPage2 = lazy(() => import('./pages/CatalogPage2'));
 const HygienePage = lazy(() => import('./pages/HygienePage'));
@@ -126,12 +127,13 @@ export default function App() {
     currentPath === '/catalog-2' ||
     currentPath === '/catalog2';
   const isHygiene = currentPath === '/hygiene' || currentPath === '/hygiene-products';
+  const isAboutUs = currentPath === '/about' || currentPath === '/about-us';
   const isExport = currentPath === '/export';
   const isProducts =
     !isProducts2 && (currentPath.startsWith('/products') || currentPath === '/catalog');
 
   const showLegacyChrome =
-    !isRootLanding && !isAdmin && !isHomePage2 && !isProducts2 && !isHygiene;
+    !isRootLanding && !isAdmin && !isHomePage2 && !isProducts2 && !isHygiene && !isAboutUs;
 
   // Hide destination page mount on direct-load preload until assets finish 100%
   const blockDestinationRender = Boolean(transition && !transition.mountDestination && !transition.fromRect);
@@ -186,6 +188,8 @@ export default function App() {
             <CatalogPage2 navigate={navigate} />
           ) : isHygiene ? (
             <HygienePage navigate={navigate} />
+          ) : isAboutUs ? (
+            <AboutUsPage navigate={navigate} />
           ) : isExport ? (
             <AboutPage navigate={navigate} />
           ) : isProducts ? (

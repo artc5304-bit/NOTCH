@@ -270,7 +270,8 @@ export default function HomePage2({ navigate }) {
             Home
           </button>
           <a 
-            href="#who-are-we" 
+            href="/about" 
+            onClick={(e) => { e.preventDefault(); navigate ? navigate('/about') : (window.location.href = '/about'); }}
             className="text-[#3B473E] hover:text-[#28543E] px-4 py-2 rounded-full text-sm font-medium transition-colors"
           >
             About Us
@@ -336,7 +337,8 @@ export default function HomePage2({ navigate }) {
             Home
           </button>
           <a 
-            href="#who-are-we" 
+            href="/about" 
+            onClick={(e) => { e.preventDefault(); navigate ? navigate('/about') : (window.location.href = '/about'); }}
             className="text-[#3B473E] hover:text-[#28543E] px-4 py-2 rounded-full text-sm font-medium transition-colors"
           >
             About Us
@@ -465,12 +467,23 @@ export default function HomePage2({ navigate }) {
         </p>
 
         {/* Social Proof */}
-        <div className="flex items-center justify-center gap-2 mt-6">
-          <img 
-            src="/assets/homepage2/hero_avatars.png" 
-            alt="Clients" 
-            className="h-6 w-auto object-contain"
-          />
+        <div className="flex items-center justify-center gap-2.5 mt-6">
+          <div className="flex -space-x-2">
+            {[
+              { initials: 'AK', bg: '#28543E', text: '#FFFFFF' },
+              { initials: 'RM', bg: '#cd9922', text: '#FFFFFF' },
+              { initials: 'SP', bg: '#19241C', text: '#FFFFFF' },
+              { initials: 'NK', bg: '#5C7466', text: '#FFFFFF' },
+            ].map((avatar, idx) => (
+              <span
+                key={idx}
+                style={{ backgroundColor: avatar.bg, color: avatar.text }}
+                className="w-7 h-7 rounded-full ring-2 ring-[#F4EFE6] flex items-center justify-center text-[10px] font-bold font-['Outfit'] tracking-tight shadow-2xs"
+              >
+                {avatar.initials}
+              </span>
+            ))}
+          </div>
           <span className="text-xs font-semibold text-[#1C271F] tracking-wide">
             Trusted by 2.5k Clients
           </span>
@@ -652,6 +665,30 @@ export default function HomePage2({ navigate }) {
       </section>
 
       {/* ── 3. MOST EXPORTED PRODUCTS (3x2 Grid) ── */}
+      {/* ── FULL-WIDTH HORIZONTAL SCROLLING MARQUEE ── */}
+      <div className="w-screen relative left-1/2 -translate-x-1/2 overflow-hidden bg-[#F4EFE6] py-4 sm:py-5 select-none">
+        <div className="notch-marquee-track items-center">
+          {[0, 1].map((halfIdx) => (
+            <div key={halfIdx} className="flex items-center shrink-0">
+              {Array.from({ length: 5 }).map((_, repeatIdx) => (
+                <div key={repeatIdx} className="flex items-center shrink-0">
+                  {['QUALITY TESTED', 'NON TOXIC', 'SPILLING & STURDY PROOF'].map((phrase, pIdx) => (
+                    <React.Fragment key={pIdx}>
+                      <span className="text-sm sm:text-base lg:text-lg font-semibold tracking-[0.2em] uppercase text-[#28543E] font-['Outfit'] px-6 sm:px-9 whitespace-nowrap">
+                        {phrase}
+                      </span>
+                      <span className="text-[#cd9922] text-xs sm:text-sm shrink-0" aria-hidden="true">
+                        ✦
+                      </span>
+                    </React.Fragment>
+                  ))}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
       <section id="products-glance" className="relative z-10 py-16 px-6 lg:px-10 max-w-[1380px] mx-auto">
         <div className="text-left">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#19241C] font-['Outfit'] tracking-tight">
@@ -677,20 +714,6 @@ export default function HomePage2({ navigate }) {
             <h3 className="text-xl lg:text-2xl font-bold text-[#19241C] font-['Outfit'] mt-5">
               Plates &amp; bowls
             </h3>
-            <ul className="space-y-1.5 text-xs sm:text-sm text-[#4E5C53] mt-2.5">
-              <li className="flex items-start gap-2">
-                <span className="text-[#28543E] text-base leading-none">•</span>
-                <span>Available in various sizes and styles to suit every meal.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-[#28543E] text-base leading-none">•</span>
-                <span>Made from plant-based materials that decompose naturally.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-[#28543E] text-base leading-none">•</span>
-                <span>Perfect for casual dining or formal presentations.</span>
-              </li>
-            </ul>
           </div>
 
           {/* Card 2: Meal Trays */}
@@ -705,16 +728,6 @@ export default function HomePage2({ navigate }) {
             <h3 className="text-xl lg:text-2xl font-bold text-[#19241C] font-['Outfit'] mt-5">
               Meal Trays
             </h3>
-            <ul className="space-y-1.5 text-xs sm:text-sm text-[#4E5C53] mt-2.5">
-              <li className="flex items-start gap-2">
-                <span className="text-[#28543E] text-base leading-none">•</span>
-                <span>Sustainable, customizable meal trays for eco-conscious hospitality.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-[#28543E] text-base leading-none">•</span>
-                <span>Designed to preserve freshness and reduce waste.</span>
-              </li>
-            </ul>
           </div>
 
           {/* Card 3: Compartment Plates */}
@@ -729,20 +742,6 @@ export default function HomePage2({ navigate }) {
             <h3 className="text-xl lg:text-2xl font-bold text-[#19241C] font-['Outfit'] mt-5">
               Compartment Plates
             </h3>
-            <ul className="space-y-1.5 text-xs sm:text-sm text-[#4E5C53] mt-2.5">
-              <li className="flex items-start gap-2">
-                <span className="text-[#28543E] text-base leading-none">•</span>
-                <span>Lightweight and easy to handle.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-[#28543E] text-base leading-none">•</span>
-                <span>Designed for durability without plastic.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-[#28543E] text-base leading-none">•</span>
-                <span>Available in individual sets or bulk packs.</span>
-              </li>
-            </ul>
           </div>
 
           {/* Card 4: Antileak Takeaway Containers */}
@@ -757,20 +756,6 @@ export default function HomePage2({ navigate }) {
             <h3 className="text-xl lg:text-2xl font-bold text-[#19241C] font-['Outfit'] mt-5">
               Antileak Containers
             </h3>
-            <ul className="space-y-1.5 text-xs sm:text-sm text-[#4E5C53] mt-2.5">
-              <li className="flex items-start gap-2">
-                <span className="text-[#28543E] text-base leading-none">•</span>
-                <span>100% leak-proof snap-fit lid design for gravies and soups.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-[#28543E] text-base leading-none">•</span>
-                <span>Heavy-duty bagasse pulp resists oils, heat and liquid absorption.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-[#28543E] text-base leading-none">•</span>
-                <span>Ideal for commercial cloud kitchens and fast food delivery.</span>
-              </li>
-            </ul>
           </div>
 
           {/* Card 5: Heavy-Duty Clamshells */}
@@ -785,20 +770,6 @@ export default function HomePage2({ navigate }) {
             <h3 className="text-xl lg:text-2xl font-bold text-[#19241C] font-['Outfit'] mt-5">
               Hinged Clamshells
             </h3>
-            <ul className="space-y-1.5 text-xs sm:text-sm text-[#4E5C53] mt-2.5">
-              <li className="flex items-start gap-2">
-                <span className="text-[#28543E] text-base leading-none">•</span>
-                <span>Interlocking tab closure keeps food warm and securely locked.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-[#28543E] text-base leading-none">•</span>
-                <span>Microwave and freezer safe without chemical leaching.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-[#28543E] text-base leading-none">•</span>
-                <span>Available in single and multi-compartment formats.</span>
-              </li>
-            </ul>
           </div>
 
           {/* Card 6: Round Bowls & Bowls With Lids */}
@@ -813,20 +784,6 @@ export default function HomePage2({ navigate }) {
             <h3 className="text-xl lg:text-2xl font-bold text-[#19241C] font-['Outfit'] mt-5">
               Round Bowls &amp; Lids
             </h3>
-            <ul className="space-y-1.5 text-xs sm:text-sm text-[#4E5C53] mt-2.5">
-              <li className="flex items-start gap-2">
-                <span className="text-[#28543E] text-base leading-none">•</span>
-                <span>Ergonomic deep-dish profile from 180ml up to 1000ml capacities.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-[#28543E] text-base leading-none">•</span>
-                <span>Matching tight seal lids for spill-free on-the-go consumption.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-[#28543E] text-base leading-none">•</span>
-                <span>Certified 100% biodegradable and industrially compostable.</span>
-              </li>
-            </ul>
           </div>
 
         </div>
@@ -848,76 +805,26 @@ export default function HomePage2({ navigate }) {
       {/* ── 4. FULLY AUTOMATED FACILITY SHOWCASE ── */}
       <section id="facility-section" className="relative z-10 py-10 px-6 lg:px-10 max-w-[1380px] mx-auto">
         <div className="relative rounded-[36px] overflow-hidden shadow-xl border border-black/5 bg-[#2A483B]">
-          <img 
-            src="/assets/homepage2/facility_full.png" 
-            alt="PulpCraft Automated Factory Yash Laxmi Eco Pack Pvt Ltd" 
-            className="w-full h-auto min-h-[420px] object-cover"
+          <video
+            src="/assets/homepage2/facility_video.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            onLoadedMetadata={(e) => {
+              e.currentTarget.muted = true;
+              e.currentTarget.volume = 0;
+            }}
+            onCanPlay={(e) => {
+              e.currentTarget.muted = true;
+              e.currentTarget.play().catch(() => {});
+            }}
+            className="w-full h-auto min-h-[420px] object-cover block"
           />
         </div>
       </section>
 
       {/* ── 5. GIANT GREEN CONTAINER: WHO ARE WE? + WHY OUR TABLEWARE WORKS ── */}
-      <section className="relative z-10 py-12 px-6 lg:px-10 max-w-[1380px] mx-auto">
-        <div className="bg-[#28543E] rounded-[40px] text-white p-8 sm:p-12 md:p-16 lg:p-20 shadow-2xl">
-          
-          {/* Part A: Who are we? */}
-          <div id="who-are-we" className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            
-            {/* Left Content */}
-            <div className="lg:col-span-6 flex flex-col justify-center text-left">
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-white font-['Outfit'] tracking-tight">
-                Who are we?
-              </h2>
-              <p className="text-white/85 text-sm sm:text-[15px] leading-relaxed mt-6">
-                At PulpCraft, we are one of the leading bagasse tableware manufacturers &amp; suppliers in India. We envision a sustainable future where eco-conscious solutions replace harmful materials across industries. Our goal is to lead the global transition towards biodegradable and renewable alternatives, not just in tableware but across diverse sectors such as industrial packaging, healthcare, and beyond. Through innovation and environmental stewardship, we aspire to inspire individuals, businesses, and industries to adopt sustainable practices, creating a cleaner, greener planet for generations to come.
-              </p>
-              
-              <div className="mt-8">
-                <button 
-                  onClick={handleBrochureDownload}
-                  className="bg-[#cd9922] hover:bg-[#b5851b] text-white font-bold px-6 py-3 rounded-full text-sm inline-flex items-center gap-2.5 transition-all shadow-md active:scale-95 group"
-                >
-                  <span>Download Brochure</span>
-                  <span className="w-5 h-5 rounded-full bg-white text-[#cd9922] flex items-center justify-center text-[10px] transition-transform group-hover:translate-x-0.5">
-                    ▶
-                  </span>
-                </button>
-              </div>
-            </div>
-
-            {/* Right Photo Mosaic */}
-            <div className="lg:col-span-6 grid grid-cols-2 gap-4 md:gap-5 items-stretch">
-              <div className="flex flex-col gap-4 md:gap-5 justify-between">
-                <div className="overflow-hidden rounded-2xl shadow-md h-[180px] sm:h-[210px]">
-                  <img 
-                    src="/assets/homepage2/who_hands_team.png" 
-                    alt="Team unity hands" 
-                    className="w-full h-full object-cover" 
-                  />
-                </div>
-                <div className="overflow-hidden rounded-2xl shadow-md h-[180px] sm:h-[210px]">
-                  <img 
-                    src="/assets/homepage2/who_sugarcane.png" 
-                    alt="Sugarcane bamboo plant" 
-                    className="w-full h-full object-cover" 
-                  />
-                </div>
-              </div>
-
-              <div className="overflow-hidden rounded-3xl shadow-md h-full min-h-[380px] sm:min-h-[440px]">
-                <img 
-                  src="/assets/homepage2/who_moss_hands.png" 
-                  alt="Holding seedling in earth" 
-                  className="w-full h-full object-cover" 
-                />
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
       {/* ── 6. OUR BESTSELLERS (2x2 Grid) ── */}
       <section id="bestsellers" className="relative z-10 py-16 px-6 lg:px-10 max-w-[1380px] mx-auto">
         <div className="text-left">
@@ -1031,6 +938,28 @@ export default function HomePage2({ navigate }) {
             </div>
           </div>
 
+        </div>
+      </section>
+
+      {/* ── VIDEO SHOWCASE (AUTOPLAY, MUTED, LOOP) ── */}
+      <section className="relative z-10 py-12 px-6 lg:px-10 max-w-[1380px] mx-auto">
+        <div className="relative rounded-[36px] overflow-hidden shadow-2xl border border-[#D5CAB9] bg-[#16221A] aspect-[16/9] max-h-[640px] w-full">
+          <video
+            src="/assets/homepage2/showcase_video.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            onLoadedMetadata={(e) => {
+              e.currentTarget.muted = true;
+              e.currentTarget.volume = 0;
+            }}
+            onCanPlay={(e) => {
+              e.currentTarget.muted = true;
+              e.currentTarget.play().catch(() => {});
+            }}
+            className="w-full h-full object-cover block"
+          />
         </div>
       </section>
 
