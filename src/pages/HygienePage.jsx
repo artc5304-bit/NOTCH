@@ -204,7 +204,7 @@ export default function HygienePage({ navigate }) {
 
       {/* ── FLOATING PILL NAV (SLIDES DOWN ONLY ON SCROLL UP — DESKTOP/TABLET ONLY) ── */}
       <div 
-        className={`hidden md:flex fixed top-4 inset-x-0 z-50 justify-center pointer-events-none transition-all duration-300 ease-in-out ${
+        className={`hidden lg:flex fixed top-4 inset-x-0 z-50 justify-center pointer-events-none transition-all duration-300 ease-in-out ${
           lastScrollY > 120 && showHeader 
             ? 'translate-y-0 opacity-100' 
             : '-translate-y-16 opacity-0'
@@ -1286,7 +1286,7 @@ export default function HygienePage({ navigate }) {
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               />
               <p className="text-white/75 text-xs sm:text-sm leading-relaxed mt-6 max-w-md">
-                At PulpCraft, as one of the leading bagasse tableware manufacturers &amp; suppliers in India, we envision a sustainable future where eco-conscious solutions replace harmful materials across industries.
+                At NOTCH, as one of the leading bagasse tableware manufacturers &amp; suppliers in India, we envision a sustainable future where eco-conscious solutions replace harmful materials across industries.
               </p>
             </div>
 
@@ -1362,8 +1362,8 @@ export default function HygienePage({ navigate }) {
             </h4>
             <ul className="space-y-3 text-xs sm:text-sm text-white/70 mt-5">
               <li>
-                <a href="mailto:info@pulp-craft.com" className="hover:text-white transition-colors">
-                  E: info@pulp-craft.com
+                <a href="mailto:info@notch.com" className="hover:text-white transition-colors">
+                  E: info@notch.com
                 </a>
               </li>
               <li>
@@ -1405,7 +1405,7 @@ export default function HygienePage({ navigate }) {
 
         {/* Divider & Copyright */}
         <div className="border-t border-white/10 mt-14 pt-6 text-center text-xs text-white/50">
-          ©pulpcraft private limited, 2026
+          ©notch private limited, 2026
         </div>
       </footer>
 

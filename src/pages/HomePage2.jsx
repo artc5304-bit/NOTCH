@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import CobeGlobe from '../components/CobeGlobe';
 import BrochureEmailModal from '../components/BrochureEmailModal';
+import { getPreloadedVideoSrc } from '../utils/assetPreloader';
 import { 
   ChevronRight, 
   ChevronDown, 
@@ -167,7 +168,7 @@ export default function HomePage2({ navigate }) {
 
   const buyerFaqs = [
     {
-      question: "What products does PulpCraft manufacture?",
+      question: "What products does NOTCH manufacture?",
       answer: "We engineer molded sugarcane bagasse and bamboo fiber tableware including round plates, clamshell meal boxes, deep soup & salad bowls, multi-compartment bento trays, and custom bespoke packaging formats."
     },
     {
@@ -183,7 +184,7 @@ export default function HomePage2({ navigate }) {
       answer: "Free physical evaluation sample boxes are packed and dispatched within 24 hours directly to your test kitchen or procurement office via international air express."
     },
     {
-      question: "Can PulpCraft tableware handle hot oil and microwave use?",
+      question: "Can NOTCH tableware handle hot oil and microwave use?",
       answer: "Absolutely. Our thermoformed bagasse tableware withstands temperatures from -20°C in deep freezers up to 120°C in conventional microwaves and boiling hot soup serving without leaking."
     },
     {
@@ -243,7 +244,7 @@ export default function HomePage2({ navigate }) {
       {brochureDownloaded && (
         <div className="fixed top-6 right-6 z-50 bg-[#28543E] text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 animate-bounce">
           <CheckCircle2 size={20} className="text-[#A5D0B9]" />
-          <span className="text-sm font-semibold">PulpCraft Product Catalogue downloaded successfully!</span>
+          <span className="text-sm font-semibold">NOTCH Product Catalogue downloaded successfully!</span>
         </div>
       )}
 
@@ -323,7 +324,7 @@ export default function HomePage2({ navigate }) {
 
       {/* ── FLOATING PILL NAV (SLIDES DOWN ONLY ON SCROLL UP) ── */}
       <div 
-        className={`fixed top-4 inset-x-0 z-50 flex justify-center pointer-events-none transition-all duration-300 ease-in-out ${
+        className={`hidden lg:flex fixed top-4 inset-x-0 z-50 justify-center pointer-events-none transition-all duration-300 ease-in-out ${
           lastScrollY > 120 && showHeader 
             ? 'translate-y-0 opacity-100' 
             : '-translate-y-16 opacity-0'
@@ -414,8 +415,8 @@ export default function HomePage2({ navigate }) {
                 Home
               </button>
               <a 
-                href="#who-are-we" 
-                onClick={() => setMobileMenuOpen(false)}
+                href="/about" 
+                onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); navigate ? navigate('/about') : (window.location.href = '/about'); }}
                 className="text-[#1B251D] font-semibold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']"
               >
                 About Us
@@ -453,8 +454,81 @@ export default function HomePage2({ navigate }) {
         </div>
       </div>
 
+      {/* ── 2A. MOBILE-ONLY FULL-WIDTH / FULL-HEIGHT HERO VIDEO SECTION ── */}
+      <section className="lg:hidden relative z-10 w-full min-h-[calc(100vh-80px)] flex items-center justify-center overflow-hidden">
+        <video
+          data-hero-video="true"
+          src={getPreloadedVideoSrc('/assets/homepage2/showcase_video.mp4')}
+          preload="auto"
+          autoPlay
+          muted
+          loop
+          playsInline
+          onLoadedMetadata={(e) => {
+            e.currentTarget.muted = true;
+            e.currentTarget.volume = 0;
+          }}
+          onCanPlay={(e) => {
+            e.currentTarget.muted = true;
+            e.currentTarget.play().catch(() => {});
+          }}
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+
+        <div className="relative z-10 px-6 py-12 text-center max-w-xl mx-auto">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-[1.18] font-['Outfit'] drop-shadow-md">
+            Leading <span className="text-[#E7C268]">Bagasse Tableware</span><br />
+            Manufacturers &amp; Suppliers in India
+          </h1>
+
+          <p className="text-white/95 text-sm max-w-md mx-auto mt-4 font-normal leading-relaxed drop-shadow">
+            Beautifully crafted, environmentally conscious tableware designed to inspire mindful dining and a greener planet.
+          </p>
+
+          <div className="flex items-center justify-center gap-2.5 mt-6">
+            <div className="flex -space-x-2">
+              {[
+                { initials: 'AK', bg: '#28543E', text: '#FFFFFF' },
+                { initials: 'RM', bg: '#cd9922', text: '#FFFFFF' },
+                { initials: 'SP', bg: '#19241C', text: '#FFFFFF' },
+                { initials: 'NK', bg: '#5C7466', text: '#FFFFFF' },
+              ].map((avatar, idx) => (
+                <span
+                  key={idx}
+                  style={{ backgroundColor: avatar.bg, color: avatar.text }}
+                  className="w-7 h-7 rounded-full ring-2 ring-white/80 flex items-center justify-center text-[10px] font-bold font-['Outfit'] tracking-tight shadow-2xs"
+                >
+                  {avatar.initials}
+                </span>
+              ))}
+            </div>
+            <span className="text-xs font-semibold text-white tracking-wide drop-shadow">
+              Trusted by 2.5k Clients
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 mt-8">
+            <a 
+              href="#products-glance"
+              className="border border-white/80 text-white hover:bg-white/10 px-6 py-2.5 rounded-full font-medium text-sm transition-all"
+            >
+              Discover our Products
+            </a>
+            <button 
+              onClick={() => openQuote('General Inquiry')}
+              className="bg-[#cd9922] hover:bg-[#b5851b] text-white px-6 py-2.5 rounded-full font-medium text-sm flex items-center gap-2 shadow-md transition-all group active:scale-95"
+            >
+              <span>Request A Quote</span>
+              <span className="w-5 h-5 rounded-full bg-white text-[#cd9922] flex items-center justify-center text-[10px] transition-transform group-hover:translate-x-0.5">
+                ▶
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
       {/* ── 2. HERO SECTION (Headline, Social Proof, CTAs & 10-Image Wave Collage) ── */}
-      <section className="relative z-10 pt-10 md:pt-14 pb-16 md:pb-24 px-6 lg:px-10 max-w-[1380px] mx-auto text-center">
+      <section className="hidden lg:block relative z-10 pt-10 md:pt-14 pb-16 md:pb-24 px-6 lg:px-10 max-w-[1380px] mx-auto text-center">
         {/* Main Headline */}
         <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-[#19241C] tracking-tight leading-[1.18] font-['Outfit'] max-w-4xl mx-auto">
           Leading <span className="text-[#32674F]">Bagasse Tableware</span><br />
@@ -699,91 +773,91 @@ export default function HomePage2({ navigate }) {
           </p>
         </div>
 
-        {/* 3x2 Grid: 6 Products */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mt-10">
+        {/* 3x2 Grid on desktop, horizontal swipe carousel on mobile: 6 Products */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 pl-4 pr-6 md:px-0 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 lg:gap-8 mt-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           
           {/* Card 1: Plates & bowls */}
-          <div className="flex flex-col group">
-            <div className="overflow-hidden rounded-[28px] shadow-sm bg-white/40">
+          <div className="flex flex-col group shrink-0 w-[78%] sm:w-[60%] md:w-auto snap-start">
+            <div className="relative overflow-hidden rounded-[28px] shadow-sm bg-white/40">
               <img 
                 src="/assets/homepage2/glance_plates_bowls.png" 
                 alt="Plates & bowls" 
-                className="w-full h-[260px] sm:h-[300px] object-cover transition-transform duration-500 group-hover:scale-105" 
+                className="w-full h-[340px] sm:h-[360px] md:h-[300px] object-cover transition-transform duration-500 group-hover:scale-105" 
               />
+              <span className="absolute top-4 right-4 bg-black/50 text-white text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full font-['Outfit']">
+                Plates &amp; bowls
+              </span>
             </div>
-            <h3 className="text-xl lg:text-2xl font-bold text-[#19241C] font-['Outfit'] mt-5">
-              Plates &amp; bowls
-            </h3>
           </div>
 
           {/* Card 2: Meal Trays */}
-          <div className="flex flex-col group">
-            <div className="overflow-hidden rounded-[28px] shadow-sm bg-white/40">
+          <div className="flex flex-col group shrink-0 w-[78%] sm:w-[60%] md:w-auto snap-start">
+            <div className="relative overflow-hidden rounded-[28px] shadow-sm bg-white/40">
               <img 
                 src="/assets/homepage2/glance_meal_trays.png" 
                 alt="Meal Trays" 
-                className="w-full h-[260px] sm:h-[300px] object-cover transition-transform duration-500 group-hover:scale-105" 
+                className="w-full h-[340px] sm:h-[360px] md:h-[300px] object-cover transition-transform duration-500 group-hover:scale-105" 
               />
+              <span className="absolute top-4 right-4 bg-black/50 text-white text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full font-['Outfit']">
+                Meal Trays
+              </span>
             </div>
-            <h3 className="text-xl lg:text-2xl font-bold text-[#19241C] font-['Outfit'] mt-5">
-              Meal Trays
-            </h3>
           </div>
 
           {/* Card 3: Compartment Plates */}
-          <div className="flex flex-col group">
-            <div className="overflow-hidden rounded-[28px] shadow-sm bg-white/40">
+          <div className="flex flex-col group shrink-0 w-[78%] sm:w-[60%] md:w-auto snap-start">
+            <div className="relative overflow-hidden rounded-[28px] shadow-sm bg-white/40">
               <img 
                 src="/assets/homepage2/glance_compartment_plates.png" 
                 alt="Compartment Plates" 
-                className="w-full h-[260px] sm:h-[300px] object-cover transition-transform duration-500 group-hover:scale-105" 
+                className="w-full h-[340px] sm:h-[360px] md:h-[300px] object-cover transition-transform duration-500 group-hover:scale-105" 
               />
+              <span className="absolute top-4 right-4 bg-black/50 text-white text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full font-['Outfit']">
+                Compartment Plates
+              </span>
             </div>
-            <h3 className="text-xl lg:text-2xl font-bold text-[#19241C] font-['Outfit'] mt-5">
-              Compartment Plates
-            </h3>
           </div>
 
           {/* Card 4: Antileak Takeaway Containers */}
-          <div className="flex flex-col group">
-            <div className="overflow-hidden rounded-[28px] shadow-sm bg-white/40">
+          <div className="flex flex-col group shrink-0 w-[78%] sm:w-[60%] md:w-auto snap-start">
+            <div className="relative overflow-hidden rounded-[28px] shadow-sm bg-white/40">
               <img 
                 src="/assets/products/antileak-containers/rectangular/Antileak_Container_Rectangle_Product.png" 
                 alt="Antileak Containers" 
-                className="w-full h-[260px] sm:h-[300px] object-cover transition-transform duration-500 group-hover:scale-105" 
+                className="w-full h-[340px] sm:h-[360px] md:h-[300px] object-cover transition-transform duration-500 group-hover:scale-105" 
               />
+              <span className="absolute top-4 right-4 bg-black/50 text-white text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full font-['Outfit']">
+                Antileak Containers
+              </span>
             </div>
-            <h3 className="text-xl lg:text-2xl font-bold text-[#19241C] font-['Outfit'] mt-5">
-              Antileak Containers
-            </h3>
           </div>
 
           {/* Card 5: Heavy-Duty Clamshells */}
-          <div className="flex flex-col group">
-            <div className="overflow-hidden rounded-[28px] shadow-sm bg-white/40">
+          <div className="flex flex-col group shrink-0 w-[78%] sm:w-[60%] md:w-auto snap-start">
+            <div className="relative overflow-hidden rounded-[28px] shadow-sm bg-white/40">
               <img 
                 src="/assets/products/clampshell/clampshell.png" 
                 alt="Hinged Clamshells" 
-                className="w-full h-[260px] sm:h-[300px] object-cover transition-transform duration-500 group-hover:scale-105" 
+                className="w-full h-[340px] sm:h-[360px] md:h-[300px] object-cover transition-transform duration-500 group-hover:scale-105" 
               />
+              <span className="absolute top-4 right-4 bg-black/50 text-white text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full font-['Outfit']">
+                Hinged Clamshells
+              </span>
             </div>
-            <h3 className="text-xl lg:text-2xl font-bold text-[#19241C] font-['Outfit'] mt-5">
-              Hinged Clamshells
-            </h3>
           </div>
 
           {/* Card 6: Round Bowls & Bowls With Lids */}
-          <div className="flex flex-col group">
-            <div className="overflow-hidden rounded-[28px] shadow-sm bg-white/40">
+          <div className="flex flex-col group shrink-0 w-[78%] sm:w-[60%] md:w-auto snap-start">
+            <div className="relative overflow-hidden rounded-[28px] shadow-sm bg-white/40">
               <img 
                 src="/assets/homepage2/bestseller_bowls.png" 
                 alt="Round Bowls & Lids" 
-                className="w-full h-[260px] sm:h-[300px] object-cover transition-transform duration-500 group-hover:scale-105" 
+                className="w-full h-[340px] sm:h-[360px] md:h-[300px] object-cover transition-transform duration-500 group-hover:scale-105" 
               />
+              <span className="absolute top-4 right-4 bg-black/50 text-white text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full font-['Outfit']">
+                Round Bowls &amp; Lids
+              </span>
             </div>
-            <h3 className="text-xl lg:text-2xl font-bold text-[#19241C] font-['Outfit'] mt-5">
-              Round Bowls &amp; Lids
-            </h3>
           </div>
 
         </div>
@@ -806,7 +880,8 @@ export default function HomePage2({ navigate }) {
       <section id="facility-section" className="relative z-10 py-10 px-6 lg:px-10 max-w-[1380px] mx-auto">
         <div className="relative rounded-[36px] overflow-hidden shadow-xl border border-black/5 bg-[#2A483B]">
           <video
-            src="/assets/homepage2/facility_video.mp4"
+            src={getPreloadedVideoSrc('/assets/homepage2/facility_video.mp4')}
+            preload="auto"
             autoPlay
             muted
             loop
@@ -826,7 +901,7 @@ export default function HomePage2({ navigate }) {
 
       {/* ── 5. GIANT GREEN CONTAINER: WHO ARE WE? + WHY OUR TABLEWARE WORKS ── */}
       {/* ── 6. OUR BESTSELLERS (2x2 Grid) ── */}
-      <section id="bestsellers" className="relative z-10 py-16 px-6 lg:px-10 max-w-[1380px] mx-auto">
+      <section id="bestsellers" className="hidden relative z-10 py-16 px-6 lg:px-10 max-w-[1380px] mx-auto">
         <div className="text-left">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#19241C] font-['Outfit'] tracking-tight">
             Our Bestsellers
@@ -945,7 +1020,8 @@ export default function HomePage2({ navigate }) {
       <section className="relative z-10 py-12 px-6 lg:px-10 max-w-[1380px] mx-auto">
         <div className="relative rounded-[36px] overflow-hidden shadow-2xl border border-[#D5CAB9] bg-[#16221A] aspect-[16/9] max-h-[640px] w-full">
           <video
-            src="/assets/homepage2/showcase_video.mp4"
+            src={getPreloadedVideoSrc('/assets/homepage2/showcase_video.mp4')}
+            preload="auto"
             autoPlay
             muted
             loop
@@ -1317,7 +1393,7 @@ export default function HomePage2({ navigate }) {
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               />
               <p className="text-white/75 text-xs sm:text-sm leading-relaxed mt-6 max-w-md">
-                At PulpCraft, as one of the leading bagasse tableware manufacturers &amp; suppliers in India, we envision a sustainable future where eco-conscious solutions replace harmful materials across industries.
+                At NOTCH, as one of the leading bagasse tableware manufacturers &amp; suppliers in India, we envision a sustainable future where eco-conscious solutions replace harmful materials across industries.
               </p>
             </div>
 
@@ -1360,7 +1436,11 @@ export default function HomePage2({ navigate }) {
             </h4>
             <ul className="space-y-3 text-xs sm:text-sm text-white/70 mt-5">
               <li>
-                <a href="#who-are-we" className="hover:text-white transition-colors">
+                <a
+                  href="/about"
+                  onClick={(e) => { e.preventDefault(); navigate ? navigate('/about') : (window.location.href = '/about'); }}
+                  className="hover:text-white transition-colors"
+                >
                   About Us
                 </a>
               </li>
@@ -1393,8 +1473,8 @@ export default function HomePage2({ navigate }) {
             </h4>
             <ul className="space-y-3 text-xs sm:text-sm text-white/70 mt-5">
               <li>
-                <a href="mailto:info@pulp-craft.com" className="hover:text-white transition-colors">
-                  E: info@pulp-craft.com
+                <a href="mailto:info@notch.com" className="hover:text-white transition-colors">
+                  E: info@notch.com
                 </a>
               </li>
               <li>
@@ -1436,7 +1516,7 @@ export default function HomePage2({ navigate }) {
 
         {/* Divider & Copyright */}
         <div className="border-t border-white/10 mt-14 pt-6 text-center text-xs text-white/50">
-          ©pulpcraft private limited, 2026
+          ©notch private limited, 2026
         </div>
       </footer>
 
@@ -1606,7 +1686,7 @@ export default function HomePage2({ navigate }) {
                 <CheckCircle2 size={54} className="text-[#28543E] mx-auto" />
                 <h3 className="text-2xl sm:text-3xl font-bold font-['Outfit'] text-[#19241C]">Application Submitted!</h3>
                 <p className="text-sm text-[#556358] max-w-md mx-auto leading-relaxed">
-                  Thank you for your interest in becoming a PulpCraft distribution partner. Our channel development team will review your regional coverage and schedule a partnership onboarding call within 48 hours.
+                  Thank you for your interest in becoming a NOTCH distribution partner. Our channel development team will review your regional coverage and schedule a partnership onboarding call within 48 hours.
                 </p>
                 <button 
                   onClick={() => { setIsDistributorModalOpen(false); setDistributorSubmitted(false); }}

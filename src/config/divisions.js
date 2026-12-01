@@ -31,60 +31,120 @@ export const DIVISIONS = {
       '400 16px "Plus Jakarta Sans"',
       '500 16px "Plus Jakarta Sans"',
       '600 16px "Plus Jakarta Sans"',
+      '500 24px "Cormorant Garamond"',
     ],
-    moduleLoader: () => import('../pages/HomePage2'),
+    // Preload all Notch Tableware page chunks (Home, Products, About Us & Globe) during loading
+    moduleLoader: () => Promise.all([
+      import('../pages/HomePage2'),
+      import('../pages/CatalogPage2'),
+      import('../pages/AboutUsPage'),
+      import('../components/CobeGlobe'),
+      import('../components/BrochureEmailModal'),
+    ]),
     dataUrls: [
-      { url: '/data/catalog.json', weight: 6 },
+      { url: '/data/catalog.json', weight: 4 },
     ],
-    // Essential assets required for an immediate, layout-shift-free reveal of /homepage-2
-    // Weighted proportionally to real file sizes so progress mirrors actual transfer work.
+    // All Notch Tableware images across /homepage-2, /products-2, and /about
+    // Ordered priority-first (above-the-fold -> sections -> About Us -> Catalog grid -> hover views)
+    // and weighted proportionally to real byte sizes.
     assets: [
-      { url: '/assets/homepage2/notch_logo.png', weight: 3 },
-      { url: '/assets/homepage2/logo_footer.png', weight: 2 },
-      { url: '/assets/homepage2/hero_avatars.png', weight: 1 },
-      { url: '/assets/homepage2/hero_mosaic_1.png', weight: 4 },
-      { url: '/assets/homepage2/hero_mosaic_2.png', weight: 3 },
-      { url: '/assets/homepage2/hero_mosaic_3.png', weight: 4 },
-      { url: '/assets/homepage2/hero_mosaic_4.png', weight: 3 },
-      { url: '/assets/homepage2/hero_mosaic_5.png', weight: 4 },
-      { url: '/assets/homepage2/hero_mosaic_6.png', weight: 2 },
-      { url: '/assets/homepage2/hero_mosaic_7.png', weight: 4 },
-      { url: '/assets/homepage2/hero_mosaic_8.png', weight: 2 },
-      { url: '/assets/homepage2/hero_mosaic_9.png', weight: 4 },
-      { url: '/assets/homepage2/hero_mosaic_10.png', weight: 4 },
-      { url: '/assets/homepage2/glance_plates_bowls.png', weight: 12 },
-      { url: '/assets/homepage2/glance_compartment_plates.png', weight: 12 },
-      { url: '/assets/homepage2/glance_meal_trays.png', weight: 12 },
-      { url: '/assets/homepage2/who_moss_hands.png', weight: 10 },
-      { url: '/assets/homepage2/who_hands_team.png', weight: 4 },
-      { url: '/assets/homepage2/who_sugarcane.png', weight: 6 },
-      { url: '/assets/homepage2/works_card_1_food_safe.png', weight: 8 },
-      { url: '/assets/homepage2/works_card_2_plastic_free.png', weight: 10 },
-      { url: '/assets/homepage2/works_card_3_compostable.png', weight: 9 },
-      { url: '/assets/homepage2/works_card_4_microwave.png', weight: 11 },
-      { url: '/assets/homepage2/works_card_5_reused.png', weight: 10 },
-      { url: '/assets/homepage2/bestseller_plates.png', weight: 14 },
-      { url: '/assets/homepage2/bestseller_bowls.png', weight: 14 },
-      { url: '/assets/homepage2/bestseller_compartment.png', weight: 14 },
-      { url: '/assets/homepage2/bestseller_trays.png', weight: 14 },
-      { url: '/assets/homepage2/facility_full.png', weight: 20 },
-      { url: '/assets/homepage2/cert_brcgs.png', weight: 2 },
-      { url: '/assets/homepage2/cert_sedex.png', weight: 2 },
-      { url: '/assets/homepage2/cert_sgs.png', weight: 2 },
+      // Header, footer, certifications & partner logos
+      { url: '/assets/homepage2/notch_logo.png', weight: 1 },
+      { url: '/assets/homepage2/logo_footer.png', weight: 1 },
+      { url: '/assets/homepage2/cert_iso14001.svg', weight: 1 },
+      { url: '/assets/homepage2/cert_iso9001.svg', weight: 1 },
+      { url: '/assets/homepage2/cert_sedex_clean.png', weight: 1 },
+      { url: '/assets/homepage2/cert_sgs_clean.png', weight: 1 },
       { url: '/assets/partners/haldirams_transparent.png', weight: 1 },
+
+      // Desktop 10-card Hero Mosaic (also used as product views in /products-2)
+      { url: '/assets/products2/catalog/antilock_round_2.jpg', weight: 2 },
+      { url: '/assets/products2/catalog/meal_3cp_new_1.jpg', weight: 2 },
+      { url: '/assets/products2/catalog/meal_5cp_school_1.jpg', weight: 2 },
+      { url: '/assets/products2/catalog/antilock_oval_2.png', weight: 32 },
+      { url: '/assets/products2/catalog/meal_5cp_2.png', weight: 26 },
+      { url: '/assets/products2/catalog/clamshell_reg_2.png', weight: 26 },
+      { url: '/assets/products2/catalog/plate_round_2.png', weight: 29 },
+      { url: '/assets/products2/catalog/meal_8cp_2.png', weight: 31 },
+      { url: '/assets/products2/catalog/bowl_round_2.png', weight: 25 },
+      { url: '/assets/products2/catalog/clamshell_3cp_2.png', weight: 26 },
+
+      // Home: Most Exported Products & Who We Supply
+      { url: '/assets/homepage2/glance_plates_bowls.png', weight: 3 },
+      { url: '/assets/homepage2/glance_meal_trays.png', weight: 3 },
+      { url: '/assets/homepage2/glance_compartment_plates.png', weight: 3 },
+      { url: '/assets/products/clampshell/clampshell.png', weight: 4 },
+      { url: '/assets/products/antileak-containers/rectangular/Antileak_Container_Rectangle_Product.png', weight: 26 },
+      { url: '/assets/homepage2/bestseller_bowls.png', weight: 4 },
+      { url: '/assets/homepage2/bestseller_plates.png', weight: 4 },
+      { url: '/assets/homepage2/bestseller_trays.png', weight: 4 },
+      { url: '/assets/homepage2/bestseller_compartment.png', weight: 4 },
+      { url: '/assets/who_we_supply/airlines.jpg', weight: 1 },
+      { url: '/assets/who_we_supply/qsr_takeout.jpg', weight: 2 },
+      { url: '/assets/who_we_supply/hospitality.png', weight: 3 },
+      { url: '/assets/who_we_supply/catering.png', weight: 5 },
+      { url: '/assets/who_we_supply/restaurants.png', weight: 7 },
+      { url: '/assets/who_we_supply/distribution.png', weight: 10 },
+
+      // About Us (/about): Banner, Mission photo & Team portraits
+      { url: '/assets/homepage2/who_sugarcane.png', weight: 1 },
+      { url: '/assets/homepage2/about_purpose.jpg', weight: 2 },
+      { url: '/assets/homepage2/team_1.jpg', weight: 3 },
+      { url: '/assets/homepage2/team_2.jpg', weight: 3 },
+      { url: '/assets/homepage2/team_3.jpg', weight: 3 },
+
+      // Products (/products-2): Primary card thumbnails
+      { url: '/assets/products2/catalog/antilock_oval_lid.jpg', weight: 2 },
+      { url: '/assets/products2/catalog/antilock_rect_lid.jpg', weight: 2 },
+      { url: '/assets/products2/catalog/antilock_round_1.jpg', weight: 2 },
+      { url: '/assets/products2/catalog/antilock_round_container_lid.jpg', weight: 2 },
+      { url: '/assets/products2/catalog/meal_3cp_new_2.jpg', weight: 1 },
+      { url: '/assets/products2/catalog/meal_5cp_school_2.jpg', weight: 1 },
+      { url: '/assets/products2/catalog/meal_8cp_lid.jpg', weight: 1 },
+      { url: '/assets/products2/catalog/plate_round_4cp.jpg', weight: 1 },
+      { url: '/assets/products2/catalog/antilock_oval_1.png', weight: 29 },
+      { url: '/assets/products2/catalog/antilock_rect_1.png', weight: 30 },
+      { url: '/assets/products2/catalog/dipcup_1oz_1.png', weight: 24 },
+      { url: '/assets/products2/catalog/dipcup_2oz_1.png', weight: 25 },
+      { url: '/assets/products2/catalog/dipcup_lid.png', weight: 24 },
+      { url: '/assets/products2/catalog/clamshell_reg_1.png', weight: 25 },
+      { url: '/assets/products2/catalog/clamshell_3cp_1.png', weight: 24 },
+      { url: '/assets/products2/catalog/meal_5cp_1.png', weight: 25 },
+      { url: '/assets/products2/catalog/meal_3cp_lid.png', weight: 30 },
+      { url: '/assets/products2/catalog/meal_4cp_lid.png', weight: 28 },
+      { url: '/assets/products2/catalog/meal_5cp_lid.png', weight: 28 },
+      { url: '/assets/products2/catalog/meal_8cp_1.png', weight: 30 },
+      { url: '/assets/products2/catalog/tray_1d_1.png', weight: 25 },
+      { url: '/assets/products2/catalog/tray_2d_1.png', weight: 25 },
+      { url: '/assets/products2/catalog/tray_3d_1.png', weight: 25 },
+      { url: '/assets/products2/catalog/tray_4d_2.png', weight: 25 },
+      { url: '/assets/products2/catalog/tray_oval_1.png', weight: 25 },
+      { url: '/assets/products2/catalog/bowl_square_1.png', weight: 26 },
+      { url: '/assets/products2/catalog/bowl_round_1.png', weight: 25 },
+      { url: '/assets/products2/catalog/plate_round_1.png', weight: 24 },
+      { url: '/assets/products2/catalog/plate_square_1.png', weight: 25 },
+
+      // Products (/products-2): Alternate hover & modal gallery images
+      { url: '/assets/products2/catalog/antilock_rect_2.png', weight: 33 },
+      { url: '/assets/products2/catalog/dipcup_1oz_2.png', weight: 27 },
+      { url: '/assets/products2/catalog/dipcup_2oz_2.png', weight: 26 },
+      { url: '/assets/products2/catalog/tray_1d_2.png', weight: 28 },
+      { url: '/assets/products2/catalog/tray_2d_2.png', weight: 27 },
+      { url: '/assets/products2/catalog/tray_3d_2.png', weight: 29 },
+      { url: '/assets/products2/catalog/tray_4d_1.png', weight: 27 },
+      { url: '/assets/products2/catalog/tray_oval_2.png', weight: 26 },
+      { url: '/assets/products2/catalog/bowl_square_2.png', weight: 25 },
+      { url: '/assets/products2/catalog/plate_square_2.png', weight: 30 },
+      { url: '/assets/products2/placeholder_1.jpg', weight: 1 },
+      { url: '/assets/products2/placeholder_2.jpg', weight: 1 },
     ],
-    // Secondary / below-the-fold carousel slides warmed gently after reveal
-    backgroundAssets: [
-      '/assets/who_we_supply/hospitality.png',
-      '/assets/who_we_supply/restaurants.png',
-      '/assets/who_we_supply/qsr_takeout.jpg',
-      '/assets/who_we_supply/catering.png',
-      '/assets/who_we_supply/airlines.jpg',
-      '/assets/who_we_supply/distribution.png',
-      '/assets/Assets/SlideShow/HeroSlide2.png',
-      '/assets/Assets/SlideShow/HeroSlide4.png',
-      '/assets/products/clampshell/clampshell.png',
+    // Home & About Us videos preloaded into RAM Blob URLs for instant 0ms playback
+    videos: [
+      { url: '/assets/homepage2/showcase_video.mp4', weight: 20 },
+      { url: '/assets/homepage2/facility_video.mp4', weight: 28 },
+      { url: '/assets/homepage2/about_focus.mp4', weight: 48 },
     ],
+    backgroundAssets: [],
   },
 
   hygiene: {
@@ -151,7 +211,13 @@ export function getDivisionForPath(path) {
     path === '/homepage-2' ||
     path === '/homepage2' ||
     path === '/home2' ||
-    path === '/home-2'
+    path === '/home-2' ||
+    path === '/products-2' ||
+    path === '/products2' ||
+    path === '/catalog-2' ||
+    path === '/catalog2' ||
+    path === '/about' ||
+    path === '/about-us'
   ) {
     return 'tableware';
   }

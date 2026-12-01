@@ -11,6 +11,7 @@ import { preloadDivisionAssets, warmBackgroundAssets } from '../utils/assetPrelo
  */
 export default function DivisionTransitionLayer({
   divisionId,
+  targetRoute,
   fromRect,
   onNavigateReady,
   onComplete,
@@ -123,7 +124,7 @@ export default function DivisionTransitionLayer({
       if (readyToReveal) {
         revealTriggeredRef.current = true;
         // Mount destination page underneath while overlay stays completely opaque
-        onNavigateReady?.(division.route);
+        onNavigateReady?.(targetRoute || division.route);
 
         // Wait until the visible hero <video> (if any) is actively playing or decoded
         // behind the opaque loader before fading out — guarantees zero flash or delay.
@@ -139,35 +140,44 @@ export default function DivisionTransitionLayer({
           }, 520);
         };
 
-        requestAnimationFrame(() => {
+        const waitAndReveal = (attemptsLeft = 6) => {
           requestAnimationFrame(() => {
-            const heroVideos = Array.from(
-              document.querySelectorAll('video[data-hero-video="true"]')
-            ).filter((v) => v.offsetParent !== null || getComputedStyle(v).display !== 'none');
+            requestAnimationFrame(() => {
+              const heroVideos = Array.from(
+                document.querySelectorAll('video[data-hero-video="true"]')
+              ).filter((v) => v.getClientRects().length > 0);
 
-            const activeHero = heroVideos[0];
-            if (!activeHero) {
-              startFadeOut();
-              return;
-            }
+              const activeHero = heroVideos[0];
+              if (!activeHero) {
+                // Give React.lazy Suspense a couple frames to commit if still mounting
+                if (attemptsLeft > 0) {
+                  setTimeout(() => waitAndReveal(attemptsLeft - 1), 30);
+                  return;
+                }
+                startFadeOut();
+                return;
+              }
 
-            activeHero.muted = true;
-            activeHero.play().catch(() => {});
+              activeHero.muted = true;
+              activeHero.play().catch(() => {});
 
-            if (!activeHero.paused && activeHero.readyState >= 3) {
-              startFadeOut();
-              return;
-            }
+              if (!activeHero.paused && activeHero.readyState >= 3) {
+                startFadeOut();
+                return;
+              }
 
-            const safetyTimer = setTimeout(startFadeOut, 450);
-            const onPlaying = () => {
-              clearTimeout(safetyTimer);
-              requestAnimationFrame(startFadeOut);
-            };
-            activeHero.addEventListener('playing', onPlaying, { once: true });
-            activeHero.addEventListener('canplay', onPlaying, { once: true });
+              const safetyTimer = setTimeout(startFadeOut, 450);
+              const onPlaying = () => {
+                clearTimeout(safetyTimer);
+                requestAnimationFrame(startFadeOut);
+              };
+              activeHero.addEventListener('playing', onPlaying, { once: true });
+              activeHero.addEventListener('canplay', onPlaying, { once: true });
+            });
           });
-        });
+        };
+
+        waitAndReveal();
         return;
       }
 
@@ -176,7 +186,7 @@ export default function DivisionTransitionLayer({
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [division, onNavigateReady, onComplete]);
+  }, [division, targetRoute, onNavigateReady, onComplete]);
 
   if (!division) return null;
 

@@ -1,6 +1,7 @@
 import { DIVISIONS } from '../config/divisions';
 
 const preloadedDivisions = new Set();
+const preloadedImages = new Set();
 const preloadedVideoBlobs = new Map();
 
 export function isDivisionPreloaded(divisionId) {
@@ -19,8 +20,12 @@ export function getPreloadedVideoSrc(url) {
  * Preload a single image off the main thread and decode it into the GPU/image cache.
  * Always resolves (even on failure or timeout) so slow/broken assets degrade gracefully.
  */
-function preloadImage(url, { timeoutMs = 12000, signal } = {}) {
+function preloadImage(url, { timeoutMs = 45000, signal } = {}) {
   return new Promise((resolve) => {
+    if (preloadedImages.has(url)) {
+      resolve({ url, ok: true });
+      return;
+    }
     if (signal?.aborted) {
       resolve({ url, ok: false, aborted: true });
       return;
@@ -40,6 +45,7 @@ function preloadImage(url, { timeoutMs = 12000, signal } = {}) {
     const finish = (ok) => {
       if (settled) return;
       settled = true;
+      if (ok) preloadedImages.add(url);
       cleanup();
       resolve({ url, ok });
     };
@@ -137,7 +143,7 @@ async function preloadDataUrl(url, onFraction, { timeoutMs = 8000, signal } = {}
  * `getPreloadedVideoSrc(url)`, it reads straight from RAM with zero network or
  * range-request delay and starts playing on frame 1.
  */
-async function preloadVideo(url, onFraction, { timeoutMs = 20000, signal } = {}) {
+async function preloadVideo(url, onFraction, { timeoutMs = 60000, signal } = {}) {
   if (signal?.aborted) {
     return { url, ok: false, aborted: true };
   }
@@ -367,7 +373,7 @@ export async function preloadDivisionAssets(divisionId, { onProgress, signal } =
   const imageTasks = tasks.filter((t) => t.key.startsWith('img-'));
   const imagesPromise = runWithConcurrency(
     imageTasks,
-    5,
+    6,
     async (task) => {
       if (signal?.aborted) return;
       await preloadImage(task.item.url, { signal });

@@ -1,11 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, CheckCircle2, Menu, X } from 'lucide-react';
 import BrochureEmailModal from '../components/BrochureEmailModal';
+import { getPreloadedVideoSrc } from '../utils/assetPreloader';
 
 export default function AboutUsPage({ navigate }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isBrochureModalOpen, setIsBrochureModalOpen] = useState(false);
   const [brochureToast, setBrochureToast] = useState(false);
+  const teamScrollRef = useRef(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -182,6 +184,16 @@ export default function AboutUsPage({ navigate }) {
               <button onClick={() => setMobileMenuOpen(false)} className="text-left text-[#cd9922] font-bold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']">About Us</button>
               <button onClick={() => { setMobileMenuOpen(false); goTo('/hygiene'); }} className="text-left text-[#1B251D] font-semibold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']">Hygiene</button>
               <button onClick={() => { setMobileMenuOpen(false); goTo('/products-2'); }} className="text-left text-[#1B251D] font-semibold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']">Products</button>
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  goTo('/homepage-2');
+                  setTimeout(() => document.getElementById('faq-section')?.scrollIntoView({ behavior: 'smooth' }), 150);
+                }}
+                className="text-left text-[#1B251D] font-semibold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']"
+              >
+                Contact Us
+              </button>
             </nav>
           </div>
           <button onClick={() => { setMobileMenuOpen(false); setIsBrochureModalOpen(true); }} className="w-full bg-[#cd9922] text-white py-3.5 rounded-full font-bold text-base">
@@ -269,7 +281,9 @@ export default function AboutUsPage({ navigate }) {
           <div className="lg:col-span-6 flex order-2 lg:order-1">
             <div className="w-full rounded-[18px] overflow-hidden h-[360px] sm:h-[500px] lg:h-full bg-[#EFEADE]">
               <video
-                src="/assets/homepage2/about_focus.mp4"
+                data-hero-video="true"
+                src={getPreloadedVideoSrc('/assets/homepage2/about_focus.mp4')}
+                preload="auto"
                 className="w-full h-full object-cover block"
                 autoPlay
                 muted
@@ -283,9 +297,7 @@ export default function AboutUsPage({ navigate }) {
                   e.currentTarget.muted = true;
                   e.currentTarget.play().catch(() => {});
                 }}
-              >
-                <source src="/assets/homepage2/about_focus.mp4" type="video/mp4" />
-              </video>
+              />
             </div>
           </div>
 
@@ -321,7 +333,10 @@ export default function AboutUsPage({ navigate }) {
             <span className="italic font-serif font-medium">Meet our Team</span>
           </h2>
 
-          <div className="flex sm:grid sm:grid-cols-3 gap-6 lg:gap-8 overflow-x-auto sm:overflow-visible snap-x snap-mandatory pb-2 -mx-2 px-2 sm:mx-0 sm:px-0 no-scrollbar">
+          <div
+            ref={teamScrollRef}
+            className="flex sm:grid sm:grid-cols-3 gap-6 lg:gap-8 overflow-x-auto sm:overflow-visible snap-x snap-mandatory pb-2 -mx-2 px-2 sm:mx-0 sm:px-0 no-scrollbar"
+          >
             {[
               {
                 name: 'Devansh Poddar',
@@ -379,9 +394,10 @@ export default function AboutUsPage({ navigate }) {
             ))}
           </div>
 
-          <div className="mt-6 flex items-center justify-end gap-2.5">
+          <div className="mt-6 flex items-center justify-end gap-2.5 sm:hidden">
             <button
               type="button"
+              onClick={() => teamScrollRef.current?.scrollBy({ left: -280, behavior: 'smooth' })}
               aria-label="Previous team member"
               className="w-9 h-9 rounded-full border border-[#D8CEBE] bg-[#FAF7F2] text-[#4E5C53] hover:border-[#28543E] hover:text-[#28543E] flex items-center justify-center transition-colors"
             >
@@ -389,6 +405,7 @@ export default function AboutUsPage({ navigate }) {
             </button>
             <button
               type="button"
+              onClick={() => teamScrollRef.current?.scrollBy({ left: 280, behavior: 'smooth' })}
               aria-label="Next team member"
               className="w-9 h-9 rounded-full border border-[#D8CEBE] bg-[#FAF7F2] text-[#4E5C53] hover:border-[#28543E] hover:text-[#28543E] flex items-center justify-center transition-colors"
             >
@@ -403,7 +420,7 @@ export default function AboutUsPage({ navigate }) {
       <footer className="relative z-10 bg-[#0C1B14] rounded-t-[36px] text-white pt-14 pb-10 px-6 sm:px-10 lg:px-14 max-w-[1440px] mx-auto">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
           <img src="/assets/homepage2/logo_footer.png" alt="NOTCH" className="h-9 w-auto object-contain" />
-          <span>©pulpcraft private limited, 2026</span>
+          <span>©notch private limited, 2026</span>
         </div>
       </footer>
 

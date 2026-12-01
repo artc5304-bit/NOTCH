@@ -30,6 +30,7 @@ export default function App() {
     if (!initialDivision) return null;
     return {
       divisionId: initialDivision,
+      targetRoute: initialPath,
       fromRect: null,
       mountDestination: false,
       key: `init-${initialDivision}`,
@@ -47,6 +48,7 @@ export default function App() {
       } else if (!isDivisionPreloaded(nextDiv)) {
         setTransition({
           divisionId: nextDiv,
+          targetRoute: nextPath,
           fromRect: null,
           mountDestination: false,
           key: `pop-${nextDiv}-${Date.now()}`,
@@ -70,6 +72,7 @@ export default function App() {
       ) {
         setTransition({
           divisionId: targetDivision,
+          targetRoute: path,
           fromRect: null,
           mountDestination: false,
           key: `nav-${targetDivision}-${Date.now()}`,
@@ -166,6 +169,7 @@ export default function App() {
         <DivisionTransitionLayer
           key={transition.key}
           divisionId={transition.divisionId}
+          targetRoute={transition.targetRoute}
           fromRect={transition.fromRect}
           onNavigateReady={handleNavigateReady}
           onComplete={handleTransitionComplete}

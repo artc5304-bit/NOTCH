@@ -666,7 +666,7 @@ export default function CatalogPage2({ navigate }) {
             Home
           </button>
           <button 
-            onClick={() => goHome2('who-are-we')}
+            onClick={() => navigate ? navigate('/about') : (window.location.href = '/about')}
             className="text-[#2B372E] hover:text-[#28543E] px-4 py-2 rounded-full font-medium text-xs xl:text-sm transition-colors"
           >
             About Us
@@ -716,7 +716,7 @@ export default function CatalogPage2({ navigate }) {
 
       {/* ── FLOATING PILL NAV (SLIDES DOWN ON SCROLL UP) ── */}
       <div 
-        className={`fixed top-4 inset-x-0 z-50 flex justify-center pointer-events-none transition-all duration-300 ease-in-out ${
+        className={`hidden lg:flex fixed top-4 inset-x-0 z-50 justify-center pointer-events-none transition-all duration-300 ease-in-out ${
           lastScrollY > 120 && showHeader 
             ? 'translate-y-0 opacity-100' 
             : '-translate-y-16 opacity-0'
@@ -730,7 +730,7 @@ export default function CatalogPage2({ navigate }) {
             Home
           </button>
           <button 
-            onClick={() => goHome2('who-are-we')}
+            onClick={() => navigate ? navigate('/about') : (window.location.href = '/about')}
             className="text-[#1D2820] hover:text-[#28543E] px-4 py-2 rounded-full text-sm font-semibold transition-colors"
           >
             About Us
@@ -756,32 +756,89 @@ export default function CatalogPage2({ navigate }) {
         </nav>
       </div>
 
-      {/* Mobile Dropdown Nav */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden relative z-40 bg-[#EFE9DC] border-b border-[#DCD3C2] px-6 py-5 space-y-3 flex flex-col">
-          <button onClick={() => { setMobileMenuOpen(false); goHome2(); }} className="text-left text-[#3B473E] py-1">
-            Home
-          </button>
-          <button onClick={() => { setMobileMenuOpen(false); goHome2('who-are-we'); }} className="text-left text-[#3B473E] py-1">
-            About Us
-          </button>
-          <button onClick={() => { setMobileMenuOpen(false); navigate ? navigate('/hygiene') : (window.location.href = '/hygiene'); }} className="text-left text-[#3B473E] py-1">
-            Hygiene
-          </button>
-          <button onClick={() => setMobileMenuOpen(false)} className="text-left font-bold text-[#28543E] py-1">
-            Products
-          </button>
-          <button onClick={() => { setMobileMenuOpen(false); goHome2('faq-section'); }} className="text-left text-[#3B473E] py-1">
-            Contact Us
-          </button>
+      {/* Full-Width Mobile Nav Drawer (Smooth Open & Close) */}
+      <div
+        className={`lg:hidden fixed inset-0 z-50 transition-all duration-300 ease-in-out ${
+          mobileMenuOpen ? 'pointer-events-auto visible' : 'pointer-events-none invisible'
+        }`}
+        aria-hidden={!mobileMenuOpen}
+      >
+        {/* Backdrop */}
+        <div
+          onClick={() => setMobileMenuOpen(false)}
+          className={`absolute inset-0 bg-black/40 backdrop-blur-xs transition-opacity duration-300 ease-in-out ${
+            mobileMenuOpen ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+
+        {/* Full-Width Slide-In Panel */}
+        <div
+          className={`relative w-full h-full bg-[#FAF7F2] px-6 pt-6 pb-8 flex flex-col justify-between shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
+          }`}
+        >
+          <div>
+            {/* Drawer Header */}
+            <div className="flex items-center justify-between pb-5 border-b border-[#E8E2D6]">
+              <img
+                src="/assets/homepage2/notch_logo.png"
+                alt="NOTCH"
+                className="h-10 w-auto object-contain"
+              />
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-2.5 rounded-full bg-[#E7E0D3] text-[#28543E] active:scale-95 transition-transform"
+                aria-label="Close menu"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            {/* Navigation Links */}
+            <nav className="mt-6 flex flex-col">
+              <button 
+                onClick={() => { setMobileMenuOpen(false); goHome2(); }}
+                className="text-left text-[#1B251D] font-semibold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']"
+              >
+                Home
+              </button>
+              <button 
+                onClick={() => { setMobileMenuOpen(false); navigate ? navigate('/about') : (window.location.href = '/about'); }}
+                className="text-left text-[#1B251D] font-semibold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']"
+              >
+                About Us
+              </button>
+              <a 
+                href="/hygiene" 
+                onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); navigate ? navigate('/hygiene') : (window.location.href = '/hygiene'); }}
+                className="text-[#1B251D] font-semibold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']"
+              >
+                Hygiene
+              </a>
+              <button 
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-left text-[#cd9922] font-bold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']"
+              >
+                Products
+              </button>
+              <button 
+                onClick={() => { setMobileMenuOpen(false); goHome2('faq-section'); }}
+                className="text-left text-[#1B251D] font-semibold text-xl py-3.5 border-b border-[#E8E2D6] font-['Outfit']"
+              >
+                Contact Us
+              </button>
+            </nav>
+          </div>
+
           <button 
             onClick={() => { setMobileMenuOpen(false); handleBrochureDownload(); }}
-            className="bg-[#28543E] text-white py-3 rounded-full font-bold flex items-center justify-center gap-2 mt-2"
+            className="w-full bg-[#cd9922] hover:bg-[#b5851b] text-white py-3.5 rounded-full font-bold text-base flex items-center justify-center gap-2 shadow-md active:scale-[0.99] transition-all"
           >
             Download Brochure ▶
           </button>
         </div>
-      )}
+      </div>
 
       {/* ── 2. MAIN PRODUCT CATALOG SECTION ── */}
       <main className="relative z-10 max-w-[1280px] mx-auto px-6 lg:px-10 pt-8 sm:pt-12 pb-20">
@@ -946,7 +1003,7 @@ export default function CatalogPage2({ navigate }) {
                   onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                 />
                 <p className="text-white/75 text-xs sm:text-sm leading-relaxed mt-6 max-w-md">
-                  At PulpCraft, as one of the leading bagasse tableware manufacturers &amp; suppliers in India, we envision a sustainable future where eco-conscious solutions replace harmful materials across industries.
+                  At NOTCH, as one of the leading bagasse tableware manufacturers &amp; suppliers in India, we envision a sustainable future where eco-conscious solutions replace harmful materials across industries.
                 </p>
               </div>
 
@@ -989,7 +1046,7 @@ export default function CatalogPage2({ navigate }) {
               </h4>
               <ul className="space-y-3 text-xs sm:text-sm text-white/70 mt-5">
                 <li>
-                  <button onClick={() => goHome2('who-are-we')} className="hover:text-white transition-colors">
+                  <button onClick={() => navigate ? navigate('/about') : (window.location.href = '/about')} className="hover:text-white transition-colors">
                     About Us
                   </button>
                 </li>
@@ -1018,8 +1075,8 @@ export default function CatalogPage2({ navigate }) {
               </h4>
               <ul className="space-y-3 text-xs sm:text-sm text-white/70 mt-5">
                 <li>
-                  <a href="mailto:info@pulp-craft.com" className="hover:text-white transition-colors">
-                    E: info@pulp-craft.com
+                  <a href="mailto:info@notch.com" className="hover:text-white transition-colors">
+                    E: info@notch.com
                   </a>
                 </li>
                 <li>
@@ -1061,7 +1118,7 @@ export default function CatalogPage2({ navigate }) {
 
           {/* Divider & Copyright */}
           <div className="border-t border-white/10 mt-12 pt-6 text-center text-xs text-white/60">
-            ©pulpcraft private limited, 2026
+            ©notch private limited, 2026
           </div>
         </footer>
       </div>
