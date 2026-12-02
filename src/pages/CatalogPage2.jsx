@@ -449,8 +449,8 @@ const PRODUCTS_LIST = [
     categoryId: 'plates',
     category: 'Plates',
     subCategory: 'Without Lids',
-    image: '/assets/products2/catalog/plate_round_1.webp',
-    images: ['/assets/products2/catalog/plate_round_1.webp', '/assets/products2/catalog/plate_round_2.webp'],
+    image: '/assets/products2/catalog/plate_6in_1.webp',
+    images: ['/assets/products2/catalog/plate_6in_1.webp', '/assets/products2/catalog/plate_6in_2.webp'],
     capacity: '6 Inch Plain',
     dimensions: '6 inch Round',
     description: '6-inch round plain sugarcane bagasse quarter plate (without lid) for appetizers, pastries, and snacks.'
@@ -461,8 +461,8 @@ const PRODUCTS_LIST = [
     categoryId: 'plates',
     category: 'Plates',
     subCategory: 'Without Lids',
-    image: '/assets/products2/catalog/plate_round_1.webp',
-    images: ['/assets/products2/catalog/plate_round_1.webp', '/assets/products2/catalog/plate_round_2.webp'],
+    image: '/assets/products2/catalog/plate_7in_1.webp',
+    images: ['/assets/products2/catalog/plate_7in_1.webp', '/assets/products2/catalog/plate_7in_2.webp'],
     capacity: '7 Inch Plain',
     dimensions: '7 inch Round',
     description: '7-inch round plain bagasse plate (without lid) suited for starters, salads, and dessert service.'
@@ -485,8 +485,8 @@ const PRODUCTS_LIST = [
     categoryId: 'plates',
     category: 'Plates',
     subCategory: 'Without Lids',
-    image: '/assets/products2/catalog/plate_round_1.webp',
-    images: ['/assets/products2/catalog/plate_round_1.webp', '/assets/products2/catalog/plate_round_2.webp'],
+    image: '/assets/products2/catalog/plate_8in_1.webp',
+    images: ['/assets/products2/catalog/plate_8in_1.webp', '/assets/products2/catalog/plate_8in_2.webp'],
     capacity: '8 Inch Plain',
     dimensions: '8 inch Round',
     description: '8-inch round plain bagasse luncheon plate (without lid). Rigid, cut-resistant, and PFAS-free.'
@@ -500,8 +500,7 @@ const PRODUCTS_LIST = [
     image: '/assets/products2/catalog/plate_big_1.webp',
     images: [
       '/assets/products2/catalog/plate_big_1.webp',
-      '/assets/products2/catalog/plate_round_2.webp',
-      '/assets/products2/catalog/plate_round_1.webp',
+      '/assets/products2/catalog/plate_11in_2.webp',
     ],
     capacity: '11 Inch Plain',
     dimensions: '11 inch Round',

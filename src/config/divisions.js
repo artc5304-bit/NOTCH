@@ -124,11 +124,18 @@ export const DIVISIONS = {
       { url: '/assets/products2/catalog/180_ML_Bowl_1.webp', weight: 1 },
       { url: '/assets/products2/catalog/240_ML_Bowl_1.webp', weight: 1 },
       { url: '/assets/products2/catalog/bowl_round_1.webp', weight: 1 },
+      { url: '/assets/products2/catalog/plate_6in_1.webp', weight: 1 },
+      { url: '/assets/products2/catalog/plate_7in_1.webp', weight: 1 },
+      { url: '/assets/products2/catalog/plate_8in_1.webp', weight: 1 },
       { url: '/assets/products2/catalog/plate_round_1.webp', weight: 1 },
       { url: '/assets/products2/catalog/plate_square_1.webp', weight: 1 },
       { url: '/assets/products2/catalog/plate_big_1.webp', weight: 1 },
 
       // Products (/products): Alternate hover (food) & modal gallery images
+      { url: '/assets/products2/catalog/plate_6in_2.webp', weight: 1 },
+      { url: '/assets/products2/catalog/plate_7in_2.webp', weight: 1 },
+      { url: '/assets/products2/catalog/plate_8in_2.webp', weight: 1 },
+      { url: '/assets/products2/catalog/plate_11in_2.webp', weight: 1 },
       { url: '/assets/products2/catalog/antilock_rect_750_2.webp', weight: 1 },
       { url: '/assets/products2/catalog/antilock_rect_1000_2.webp', weight: 1 },
       { url: '/assets/products2/catalog/6X6_clamshell_reg_2.webp', weight: 1 },
