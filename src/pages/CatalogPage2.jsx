@@ -47,7 +47,7 @@ const PRODUCTS_LIST = [
     category: 'Antilock Containers',
     subCategory: 'Containers (Sold Separately)',
     image: '/assets/products2/catalog/antilock_rect_1.webp',
-    images: ['/assets/products2/catalog/antilock_rect_1.webp', '/assets/products2/catalog/antilock_rect_2.webp'],
+    images: ['/assets/products2/catalog/antilock_rect_1.webp', '/assets/products2/catalog/antilock_rect_750_2.webp'],
     capacity: '750 ml',
     dimensions: 'Standard Rectangle',
     description: 'Sturdy 750ml rectangular bagasse antilock container (sold separately from lid). Engineered for hot and cold food delivery.'
@@ -59,7 +59,7 @@ const PRODUCTS_LIST = [
     category: 'Antilock Containers',
     subCategory: 'Containers (Sold Separately)',
     image: '/assets/products2/catalog/antilock_rect_1.webp',
-    images: ['/assets/products2/catalog/antilock_rect_1.webp', '/assets/products2/catalog/antilock_rect_2.webp'],
+    images: ['/assets/products2/catalog/antilock_rect_1.webp', '/assets/products2/catalog/antilock_rect_1000_2.webp'],
     capacity: '1000 ml',
     dimensions: 'Large Rectangle',
     description: 'Generous 1000ml rectangular bagasse antilock container (sold separately from lid). Ideal for full meals, curries, and family-size portions.'
@@ -158,8 +158,8 @@ const PRODUCTS_LIST = [
     categoryId: 'clamshell',
     category: 'Clamshell',
     subCategory: 'Regular',
-    image: '/assets/products2/catalog/clamshell_reg_1.webp',
-    images: ['/assets/products2/catalog/clamshell_reg_1.webp', '/assets/products2/catalog/clamshell_reg_2.webp'],
+    image: '/assets/products2/catalog/6X6_clamshell_reg_1.webp',
+    images: ['/assets/products2/catalog/6X6_clamshell_reg_1.webp', '/assets/products2/catalog/6X6_clamshell_reg_2.webp'],
     capacity: 'Regular (Single Compartment)',
     dimensions: '6 × 6 inch',
     description: '6×6 inch regular single-compartment hinged bagasse clamshell box. Ideal for burgers, sandwiches, snacks, and pastries.'
@@ -170,8 +170,8 @@ const PRODUCTS_LIST = [
     categoryId: 'clamshell',
     category: 'Clamshell',
     subCategory: 'Regular',
-    image: '/assets/products2/catalog/clamshell_reg_1.webp',
-    images: ['/assets/products2/catalog/clamshell_reg_1.webp', '/assets/products2/catalog/clamshell_reg_2.webp'],
+    image: '/assets/products2/catalog/8X8_clamshell_reg_1.webp',
+    images: ['/assets/products2/catalog/8X8_clamshell_reg_1.webp', '/assets/products2/catalog/8X8_clamshell_reg_2.webp'],
     capacity: 'Regular (Single Compartment)',
     dimensions: '8 × 8 inch',
     description: '8×8 inch regular hinged bagasse clamshell container. Heavy-duty construction for main courses and takeout meals.'
@@ -182,8 +182,8 @@ const PRODUCTS_LIST = [
     categoryId: 'clamshell',
     category: 'Clamshell',
     subCategory: 'Regular',
-    image: '/assets/products2/catalog/clamshell_reg_1.webp',
-    images: ['/assets/products2/catalog/clamshell_reg_1.webp', '/assets/products2/catalog/clamshell_reg_2.webp'],
+    image: '/assets/products2/catalog/9X9_clamshell_reg_1.webp',
+    images: ['/assets/products2/catalog/9X9_clamshell_reg_1.webp', '/assets/products2/catalog/9X9_clamshell_reg_2.webp'],
     capacity: 'Regular (Single Compartment)',
     dimensions: '9 × 9 inch',
     description: '9×9 inch regular single-compartment bagasse clamshell box designed for generous meal portions and catering.'
@@ -399,8 +399,8 @@ const PRODUCTS_LIST = [
     categoryId: 'bowls',
     category: 'Bowls',
     subCategory: 'Without Lids',
-    image: '/assets/products2/catalog/bowl_round_1.webp',
-    images: ['/assets/products2/catalog/bowl_round_1.webp', '/assets/products2/catalog/bowl_round_2.webp'],
+    image: '/assets/products2/catalog/180_ML_Bowl_1.webp',
+    images: ['/assets/products2/catalog/180_ML_Bowl_1.webp', '/assets/products2/catalog/180_ML_Bowl_2.webp'],
     capacity: '6 oz',
     dimensions: '6oz Standard Bowl',
     description: '6oz bagasse bowl (without lid) crafted for sides, sweets, raita, and tasting portions.'
@@ -411,8 +411,8 @@ const PRODUCTS_LIST = [
     categoryId: 'bowls',
     category: 'Bowls',
     subCategory: 'Without Lids',
-    image: '/assets/products2/catalog/bowl_round_1.webp',
-    images: ['/assets/products2/catalog/bowl_round_1.webp', '/assets/products2/catalog/bowl_round_2.webp'],
+    image: '/assets/products2/catalog/240_ML_Bowl_1.webp',
+    images: ['/assets/products2/catalog/240_ML_Bowl_1.webp', '/assets/products2/catalog/240_ML_Bowl_2.webp'],
     capacity: '8 oz',
     dimensions: '8oz Standard Bowl',
     description: '8oz versatile bagasse bowl (without lid) suitable for hot dals, salads, soups, and desserts.'
@@ -424,7 +424,7 @@ const PRODUCTS_LIST = [
     category: 'Bowls',
     subCategory: 'Without Lids',
     image: '/assets/products2/catalog/bowl_round_1.webp',
-    images: ['/assets/products2/catalog/bowl_round_1.webp', '/assets/products2/catalog/bowl_round_2.webp'],
+    images: ['/assets/products2/catalog/bowl_round_1.webp', '/assets/products2/catalog/bowl_12oz_2.webp'],
     capacity: '12 oz',
     dimensions: '12oz Deep Bowl',
     description: '12oz deep sugarcane bagasse bowl (without lid) engineered for soups, noodle bowls, curries, and grain bowls.'
