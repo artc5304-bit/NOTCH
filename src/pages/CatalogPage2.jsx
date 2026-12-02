@@ -116,45 +116,45 @@ const PRODUCTS_LIST = [
   // ── 2. DIP CUPS WITH LIDS (3) ──
   {
     id: '1oz-dip-cup',
-    name: '1oz Dip Cup',
+    name: '25ml Dip Cup',
     categoryId: 'dip-cups-with-lids',
     category: 'Dip Cups With Lids',
     subCategory: 'Dip Cups (Sold Separately)',
     image: '/assets/products2/catalog/dipcup_1oz_1.webp',
     images: ['/assets/products2/catalog/dipcup_1oz_1.webp', '/assets/products2/catalog/dipcup_1oz_2.webp'],
-    capacity: '1 oz',
-    dimensions: '1oz Portion Cup',
-    description: 'Compact 1oz biodegradable bagasse dip and condiment cup (sold separately from lid). Perfect for sauces, dressings, and chutneys.'
+    capacity: '25 ml',
+    dimensions: '25ml Portion Cup',
+    description: 'Compact 25ml biodegradable bagasse dip and condiment cup (sold separately from lid). Perfect for sauces, dressings, and chutneys.'
   },
   {
     id: '2oz-dip-cup',
-    name: '2oz Dip Cup',
+    name: '50ml Dip Cup',
     categoryId: 'dip-cups-with-lids',
     category: 'Dip Cups With Lids',
     subCategory: 'Dip Cups (Sold Separately)',
     image: '/assets/products2/catalog/dipcup_2oz_1.webp',
     images: ['/assets/products2/catalog/dipcup_2oz_1.webp', '/assets/products2/catalog/dipcup_2oz_2.webp'],
-    capacity: '2 oz',
-    dimensions: '2oz Portion Cup',
-    description: '2oz plant-fiber dip and sauce cup (sold separately from lid). Grease-resistant and sturdy for hot or cold condiments.'
+    capacity: '50 ml',
+    dimensions: '50ml Portion Cup',
+    description: '50ml plant-fiber dip and sauce cup (sold separately from lid). Grease-resistant and sturdy for hot or cold condiments.'
   },
   {
     id: 'universal-dip-cup-lid',
-    name: 'Universal Dip Cup Lid (Fits 1oz & 2oz)',
+    name: 'Universal Dip Cup Lid (Fits 25ml & 50ml)',
     categoryId: 'dip-cups-with-lids',
     category: 'Dip Cups With Lids',
     subCategory: 'Lid (Sold Separately)',
     image: '/assets/products2/catalog/dipcup_lid.webp',
     images: ['/assets/products2/catalog/dipcup_lid.webp'],
-    capacity: 'Fits 1oz & 2oz',
+    capacity: 'Fits 25ml & 50ml',
     dimensions: 'Universal Dip Cup Fit',
-    description: 'Universal snap-on lid engineered to fit both 1oz and 2oz Dip Cups securely for spill-free takeout (sold separately).'
+    description: 'Universal snap-on lid engineered to fit both 25ml and 50ml Dip Cups securely for spill-free takeout (sold separately).'
   },
 
   // ── 3. CLAMSHELL (4) ──
   {
     id: 'clamshell-regular-6x6',
-    name: '6X6',
+    name: '6 Inches × 6 Inches',
     categoryId: 'clamshell',
     category: 'Clamshell',
     subCategory: 'Regular',
@@ -166,7 +166,7 @@ const PRODUCTS_LIST = [
   },
   {
     id: 'clamshell-regular-8x8',
-    name: '8X8',
+    name: '8 Inches × 8 Inches',
     categoryId: 'clamshell',
     category: 'Clamshell',
     subCategory: 'Regular',
@@ -178,7 +178,7 @@ const PRODUCTS_LIST = [
   },
   {
     id: 'clamshell-regular-9x9',
-    name: '9X9',
+    name: '9 Inches × 9 Inches',
     categoryId: 'clamshell',
     category: 'Clamshell',
     subCategory: 'Regular',
@@ -190,7 +190,7 @@ const PRODUCTS_LIST = [
   },
   {
     id: 'clamshell-3cp-9x9',
-    name: '9X9 3CP',
+    name: '9 Inches × 9 Inches (3CP)',
     categoryId: 'clamshell',
     category: 'Clamshell',
     subCategory: '3CP',
@@ -395,39 +395,39 @@ const PRODUCTS_LIST = [
   },
   {
     id: '6oz-bowl',
-    name: '6oz Bowl',
+    name: '180ml Bowl',
     categoryId: 'bowls',
     category: 'Bowls',
     subCategory: 'Without Lids',
     image: '/assets/products2/catalog/180_ML_Bowl_1.webp',
     images: ['/assets/products2/catalog/180_ML_Bowl_1.webp', '/assets/products2/catalog/180_ML_Bowl_2.webp'],
-    capacity: '6 oz',
-    dimensions: '6oz Standard Bowl',
-    description: '6oz bagasse bowl (without lid) crafted for sides, sweets, raita, and tasting portions.'
+    capacity: '180 ml',
+    dimensions: '180ml Standard Bowl',
+    description: '180ml bagasse bowl (without lid) crafted for sides, sweets, raita, and tasting portions.'
   },
   {
     id: '8oz-bowl',
-    name: '8oz Bowl',
+    name: '240ml Bowl',
     categoryId: 'bowls',
     category: 'Bowls',
     subCategory: 'Without Lids',
     image: '/assets/products2/catalog/240_ML_Bowl_1.webp',
     images: ['/assets/products2/catalog/240_ML_Bowl_1.webp', '/assets/products2/catalog/240_ML_Bowl_2.webp'],
-    capacity: '8 oz',
-    dimensions: '8oz Standard Bowl',
-    description: '8oz versatile bagasse bowl (without lid) suitable for hot dals, salads, soups, and desserts.'
+    capacity: '240 ml',
+    dimensions: '240ml Standard Bowl',
+    description: '240ml versatile bagasse bowl (without lid) suitable for hot dals, salads, soups, and desserts.'
   },
   {
     id: '12oz-bowl',
-    name: '12oz Bowl',
+    name: '350ml Bowl',
     categoryId: 'bowls',
     category: 'Bowls',
     subCategory: 'Without Lids',
     image: '/assets/products2/catalog/bowl_round_1.webp',
     images: ['/assets/products2/catalog/bowl_round_1.webp', '/assets/products2/catalog/bowl_12oz_2.webp'],
-    capacity: '12 oz',
-    dimensions: '12oz Deep Bowl',
-    description: '12oz deep sugarcane bagasse bowl (without lid) engineered for soups, noodle bowls, curries, and grain bowls.'
+    capacity: '350 ml',
+    dimensions: '350ml Deep Bowl',
+    description: '350ml deep sugarcane bagasse bowl (without lid) engineered for soups, noodle bowls, curries, and grain bowls.'
   },
   {
     id: '120ml-round-bowl',
