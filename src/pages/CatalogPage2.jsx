@@ -16,14 +16,14 @@ const PLACEHOLDER_IMAGES = [
 ];
 
 const CATEGORIES = [
-  { id: 'all', name: 'All Products', count: 40 },
+  { id: 'all', name: 'All Products', count: 38 },
   { id: 'antilock-containers', name: 'Antilock Containers', count: 7 },
   { id: 'dip-cups-with-lids', name: 'Dip Cups With Lids', count: 3 },
   { id: 'clamshell', name: 'Clamshell', count: 4 },
   { id: 'meal-trays', name: 'Meal Trays', count: 9 },
   { id: 'trays', name: 'Trays', count: 5, subtitle: 'Without Lids' },
   { id: 'bowls', name: 'Bowls', count: 5, subtitle: 'Without Lids' },
-  { id: 'plates', name: 'Plates', count: 7, subtitle: 'Without Lids' }
+  { id: 'plates', name: 'Plates', count: 5, subtitle: 'Without Lids' }
 ];
 
 const PRODUCTS_LIST = [
@@ -506,30 +506,6 @@ const PRODUCTS_LIST = [
     capacity: '11 Inch Plain',
     dimensions: '11 inch Round',
     description: '11-inch round plain full-size dinner plate (without lid) crafted from 100% natural sugarcane bagasse.'
-  },
-  {
-    id: '11-inch-round-4cp-plate',
-    name: '11-inch Round 4CP Plate',
-    categoryId: 'plates',
-    category: 'Plates',
-    subCategory: 'Without Lids',
-    image: '/assets/products2/missing_image.svg',
-    images: ['/assets/products2/missing_image.svg'],
-    capacity: '11 Inch (4 CP)',
-    dimensions: '11 inch Round 4CP',
-    description: '11-inch round 4-compartment (4CP) bagasse plate (without lid) keeping curries, breads, and sides neatly separated.'
-  },
-  {
-    id: '12-inch-round-4cp-plate',
-    name: '12-inch Round 4CP Plate',
-    categoryId: 'plates',
-    category: 'Plates',
-    subCategory: 'Without Lids',
-    image: '/assets/products2/missing_image.svg',
-    images: ['/assets/products2/missing_image.svg'],
-    capacity: '12 Inch (4 CP)',
-    dimensions: '12 inch Round 4CP',
-    description: '12-inch large round 4-compartment (4CP) bagasse banquet plate (without lid) for generous full-course meals.'
   }
 ];
 
