@@ -95,7 +95,7 @@ const PRODUCTS_LIST = [
     category: 'Antilock Containers',
     subCategory: 'Containers (Sold Separately)',
     image: '/assets/products2/catalog/antilock_round_1.webp',
-    images: ['/assets/products2/catalog/antilock_round_1.webp', '/assets/products2/catalog/antilock_round_2.webp'],
+    images: ['/assets/products2/catalog/antilock_round_1.webp', '/assets/products2/catalog/bowl_12oz_2.webp'],
     capacity: '500 ml',
     dimensions: 'Standard Round',
     description: 'Molded sugarcane bagasse 500ml round antilock container (sold separately from lid). Leak-resistant, microwave safe, and 100% compostable.'
