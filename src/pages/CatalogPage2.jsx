@@ -976,6 +976,18 @@ export default function CatalogPage2({ navigate }) {
                               {product.subCategory}
                             </span>
                           )}
+                          <span
+                            aria-hidden="true"
+                            className="absolute top-2.5 right-2.5 bg-[#FAF7F2]/92 backdrop-blur-xs px-2 py-1 rounded-full shadow-xs border border-black/5 flex items-center pointer-events-none"
+                          >
+                            <img
+                              src="/assets/homepage2/notch_logo.png"
+                              alt=""
+                              width={467}
+                              height={86}
+                              className="h-[11px] w-auto object-contain"
+                            />
+                          </span>
                         </div>
 
                         {/* Product Title */}
