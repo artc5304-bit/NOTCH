@@ -2100,6 +2100,10 @@ export default function HomePage2({ navigate }) {
         isOpen={isBrochureModalOpen}
         onClose={() => setIsBrochureModalOpen(false)}
         onSuccess={handleBrochureSuccess}
+        desktopFileUrl="/assets/NOTCH_Tableware_Catalog_Desktop.pdf"
+        desktopFileName="NOTCH_Tableware_Catalog_Desktop.pdf"
+        mobileFileUrl="/assets/NOTCH_Tableware_Catalog_Mobile.pdf"
+        mobileFileName="NOTCH_Tableware_Catalog_Mobile.pdf"
       />
 
     </div>

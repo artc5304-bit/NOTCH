@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { X } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { X, Monitor, Smartphone } from 'lucide-react';
 
 export default function BrochureEmailModal({
   isOpen,
@@ -7,10 +7,33 @@ export default function BrochureEmailModal({
   onSuccess,
   fileName = 'NOTCH_Product_Brochure.pdf',
   fileUrl = '/assets/NOTCH_Product_Brochure.pdf',
+  desktopFileName,
+  desktopFileUrl,
+  mobileFileName,
+  mobileFileUrl,
 }) {
   const [email, setEmail] = useState('');
+  const hasVariants = Boolean(desktopFileUrl && mobileFileUrl);
+  const [format, setFormat] = useState('desktop');
+
+  useEffect(() => {
+    if (isOpen && hasVariants) {
+      setFormat(window.innerWidth < 768 ? 'mobile' : 'desktop');
+    }
+  }, [isOpen, hasVariants]);
 
   if (!isOpen) return null;
+
+  const activeUrl = hasVariants
+    ? format === 'mobile'
+      ? mobileFileUrl
+      : desktopFileUrl
+    : fileUrl;
+  const activeName = hasVariants
+    ? format === 'mobile'
+      ? mobileFileName || 'NOTCH_Tableware_Catalog_Mobile.pdf'
+      : desktopFileName || 'NOTCH_Tableware_Catalog_Desktop.pdf'
+    : fileName;
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -18,8 +41,8 @@ export default function BrochureEmailModal({
 
     // Trigger browser file download
     const link = document.createElement('a');
-    link.href = fileUrl;
-    link.setAttribute('download', fileName);
+    link.href = activeUrl;
+    link.setAttribute('download', activeName);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -43,7 +66,7 @@ export default function BrochureEmailModal({
           type="button"
           onClick={onClose}
           aria-label="Close popup"
-          className="absolute top-4 right-4 text-[#65736A] hover:text-[#19241C] p-1 rounded-full hover:bg-[#EAE2D5] transition-colors cursor-pointer"
+          className="absolute top-4 right-4 text-[#4B584F] hover:text-[#19241C] p-1 rounded-full hover:bg-[#EAE2D5] transition-colors cursor-pointer"
         >
           <X size={18} />
         </button>
@@ -51,9 +74,38 @@ export default function BrochureEmailModal({
         <h3 className="text-lg font-extrabold text-[#19241C] font-['Outfit'] pr-6">
           Download Brochure
         </h3>
-        <p className="text-xs text-[#5A685E] mt-1">
+        <p className="text-xs text-[#4B584F] mt-1">
           Enter your email to download the PDF catalogue.
         </p>
+
+        {hasVariants && (
+          <div className="mt-4 grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#EDE6D8] border border-[#DED5C3]">
+            <button
+              type="button"
+              onClick={() => setFormat('desktop')}
+              className={`flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                format === 'desktop'
+                  ? 'bg-[#28543E] text-white shadow-xs'
+                  : 'text-[#3B473E] hover:text-[#19241C]'
+              }`}
+            >
+              <Monitor size={14} />
+              <span>Desktop (A4)</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setFormat('mobile')}
+              className={`flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                format === 'mobile'
+                  ? 'bg-[#28543E] text-white shadow-xs'
+                  : 'text-[#3B473E] hover:text-[#19241C]'
+              }`}
+            >
+              <Smartphone size={14} />
+              <span>Mobile (9:16)</span>
+            </button>
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-3">
           <input
@@ -69,7 +121,9 @@ export default function BrochureEmailModal({
             type="submit"
             className="w-full bg-[#28543E] hover:bg-[#1E4231] text-white py-2.5 rounded-xl font-semibold text-sm transition-all active:scale-[0.99] cursor-pointer"
           >
-            Download PDF
+            {hasVariants
+              ? `Download ${format === 'mobile' ? 'Mobile' : 'Desktop'} PDF`
+              : 'Download PDF'}
           </button>
         </form>
       </div>
