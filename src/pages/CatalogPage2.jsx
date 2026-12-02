@@ -976,22 +976,21 @@ export default function CatalogPage2({ navigate }) {
                               {product.subCategory}
                             </span>
                           )}
-                          <span
-                            aria-hidden="true"
-                            className="absolute top-2.5 right-2.5 bg-[#FAF7F2]/92 backdrop-blur-xs px-2 py-1 rounded-full shadow-xs border border-black/5 flex items-center pointer-events-none"
-                          >
-                            <img
-                              src="/assets/homepage2/notch_logo.png"
-                              alt=""
-                              width={467}
-                              height={86}
-                              className="h-[11px] w-auto object-contain"
-                            />
-                          </span>
+                        </div>
+
+                        {/* Brand Logo */}
+                        <div className="mt-3 mb-1.5" aria-hidden="true">
+                          <img
+                            src="/assets/homepage2/notch_logo.png"
+                            alt=""
+                            width={467}
+                            height={86}
+                            className="h-3 w-auto object-contain"
+                          />
                         </div>
 
                         {/* Product Title */}
-                        <h3 className="text-[15px] sm:text-base font-bold text-[#19241C] font-['Outfit'] mt-3.5 mb-3 tracking-tight line-clamp-2 min-h-[2.75rem]">
+                        <h3 className="text-[15px] sm:text-base font-bold text-[#19241C] font-['Outfit'] mb-3 tracking-tight line-clamp-2 min-h-[2.75rem]">
                           {product.name}
                         </h3>
                       </div>
