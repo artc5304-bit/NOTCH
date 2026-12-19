@@ -888,7 +888,7 @@ export default function HomePage2({ navigate }) {
       </section>
 
       {/* ── 4. FULLY AUTOMATED FACILITY SHOWCASE ── */}
-      <section id="facility-section" className="relative z-10 py-10 px-6 lg:px-10 max-w-[1380px] mx-auto">
+      <section id="facility-section" className="hidden relative z-10 py-10 px-6 lg:px-10 max-w-[1380px] mx-auto">
         <div className="relative rounded-[36px] overflow-hidden shadow-xl border border-black/5 bg-[#2A483B]">
           <video
             src={getPreloadedVideoSrc('/assets/homepage2/facility_video.mp4')}
@@ -1211,7 +1211,7 @@ export default function HomePage2({ navigate }) {
       </section>
 
       {/* ── 10. OUR CLIENTS & PARTNERS (HORIZONTAL SCROLLING ROW) ── */}
-      <section id="our-partners" className="relative z-10 py-16 px-6 lg:px-10 max-w-[1380px] mx-auto text-center">
+      <section id="our-partners" className="hidden relative z-10 py-16 px-6 lg:px-10 max-w-[1380px] mx-auto text-center">
         <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#19241C] font-['Outfit'] tracking-tight">
           Our Partners
         </h2>
