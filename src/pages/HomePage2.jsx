@@ -1006,7 +1006,7 @@ export default function HomePage2({ navigate }) {
           {supplySlides.map((slide, idx) => (
             <div
               key={idx}
-              className="shrink-0 w-[82%] sm:w-[420px] lg:w-[500px] snap-start aspect-[1/2] rounded-[28px] overflow-hidden shadow-md border border-[#D5CAB9]/80 bg-[#16221A]"
+              className="shrink-0 w-[65%] sm:w-[260px] lg:w-[290px] snap-start aspect-[1/2] rounded-[24px] overflow-hidden shadow-md border border-[#D5CAB9]/80 bg-[#16221A]"
             >
               <img
                 src={slide.src}
