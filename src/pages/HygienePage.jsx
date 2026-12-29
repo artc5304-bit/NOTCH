@@ -549,7 +549,7 @@ export default function HygienePage({ navigate }) {
 
         {/* ── SECTION 4B: FULL-CARD GIF SHOWCASE (ZOOMED OUT 16:9, FULL CARD BLEED) ── */}
         <section className="w-full max-w-[1060px] mx-auto">
-          <div className="rounded-[28px] overflow-hidden shadow-xs bg-[#e5d4be] aspect-[16/9]">
+          <div className="rounded-[28px] overflow-hidden shadow-xs bg-[#e5d4be] aspect-[21/9]">
             <img
               src="/assets/hygiene/towel_strength.gif"
               alt="NOTCH Disposable Towel Tear-Resistant Tensile Strength"
