@@ -234,9 +234,9 @@ export default function AboutUsPage({ navigate }) {
           id="about-purpose"
           className="bg-white rounded-[24px] p-5 sm:p-8 lg:p-10 lg:min-h-[calc(100vh-2.5rem)] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch"
         >
-          <div className="lg:col-span-6 flex flex-col justify-between text-left py-2 lg:py-4 lg:pr-8">
+          <div className="lg:col-span-6 flex flex-col justify-center gap-5 text-left py-2 lg:py-4 lg:pr-8">
             <div>
-              <span className="text-xs sm:text-sm text-[#4B584F] font-normal block mb-4">
+              <span className="text-lg sm:text-xl text-[#28543E] font-semibold font-['Outfit'] tracking-wide block mb-2">
                 Mission
               </span>
               <h2 className="text-3xl sm:text-4xl lg:text-[48px] font-normal text-[#19241C] font-['Outfit'] leading-[1.14] tracking-tight">
@@ -244,19 +244,9 @@ export default function AboutUsPage({ navigate }) {
               </h2>
             </div>
 
-            <p className="text-base sm:text-[18px] font-light text-[#4E5C53] leading-relaxed max-w-lg my-8 lg:my-0">
+            <p className="text-base sm:text-[18px] font-light text-[#4E5C53] leading-relaxed max-w-lg">
               NOTCH is committed to making a positive impact on local agricultural communities and the environment we are a part of.
             </p>
-
-            <div>
-              <button
-                type="button"
-                onClick={() => goTo('/products')}
-                className="w-24 h-24 rounded-full border border-[#19241C]/50 hover:border-[#28543E] hover:bg-[#28543E] hover:text-white text-[#19241C] flex items-center justify-center text-[10px] uppercase tracking-[0.14em] font-semibold transition-all cursor-pointer"
-              >
-                Learn How
-              </button>
-            </div>
           </div>
 
           <div className="lg:col-span-6 flex">
