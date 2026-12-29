@@ -699,6 +699,56 @@ export default function HomePage2({ navigate }) {
         </div>
       </section>
 
+      {/* ── 2B. FULL-VIEWPORT VIDEO HERO SECTION ── */}
+      <section className="relative z-10 w-full h-screen flex items-center justify-center overflow-hidden">
+        <video
+          data-hero-video="true"
+          src={getPreloadedVideoSrc('/assets/homepage2/showcase_video.mp4')}
+          preload="auto"
+          autoPlay
+          muted
+          loop
+          playsInline
+          onLoadedMetadata={(e) => {
+            e.currentTarget.muted = true;
+            e.currentTarget.volume = 0;
+          }}
+          onCanPlay={(e) => {
+            e.currentTarget.muted = true;
+            e.currentTarget.play().catch(() => {});
+          }}
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-black/[0.03]" />
+
+        <div className="relative z-10 px-6 py-12 text-center max-w-4xl mx-auto">
+          <h2 className="text-3xl sm:text-5xl lg:text-[56px] font-extrabold text-white tracking-tight leading-[1.15] font-['Outfit'] drop-shadow-md">
+            Leading <span className="text-[#E7C268]">Bagasse Tableware</span><br />
+            Manufacturers &amp; Suppliers in India
+          </h2>
+
+          <p className="text-white/95 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto mt-4 font-normal leading-relaxed drop-shadow">
+            Beautifully crafted, environmentally conscious tableware designed to inspire mindful dining and a greener planet.
+          </p>
+
+          <div className="flex items-center justify-center mt-8">
+            <a
+              href="/products"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate ? navigate('/products') : (window.location.href = '/products');
+              }}
+              className="bg-[#cd9922] hover:bg-[#b5851b] text-[#19241C] px-7 py-3 rounded-full font-semibold text-sm sm:text-base inline-flex items-center gap-2.5 shadow-md transition-all group active:scale-95"
+            >
+              <span>Discover Products</span>
+              <span className="w-5 h-5 rounded-full bg-[#19241C] text-white flex items-center justify-center text-[10px] transition-transform group-hover:translate-x-0.5" aria-hidden="true">
+                ▶
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* ── 3. MOST EXPORTED PRODUCTS (3x2 Grid) ── */}
       {/* ── FULL-WIDTH HORIZONTAL SCROLLING MARQUEE ── */}
       <div className="w-screen relative left-1/2 -translate-x-1/2 overflow-hidden bg-[#F4EFE6] py-4 sm:py-5 select-none">
