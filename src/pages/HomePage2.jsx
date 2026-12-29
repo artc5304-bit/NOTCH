@@ -703,7 +703,7 @@ export default function HomePage2({ navigate }) {
       <section className="relative z-10 w-full h-screen flex items-center justify-center overflow-hidden">
         <video
           data-hero-video="true"
-          src={getPreloadedVideoSrc('/assets/homepage2/showcase_video.mp4')}
+          src={getPreloadedVideoSrc('/assets/homepage2/facility_video.mp4')}
           preload="auto"
           autoPlay
           muted
