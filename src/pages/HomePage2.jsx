@@ -1110,27 +1110,6 @@ export default function HomePage2({ navigate }) {
                 ))}
               </div>
 
-              {/* CTAs */}
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <button 
-                  onClick={() => openQuote('Global Export Order Inquiry')}
-                  className="bg-[#cd9922] hover:bg-[#b5851b] text-[#19241C] px-7 py-3 rounded-full font-semibold text-sm inline-flex items-center gap-2.5 shadow-sm transition-all group active:scale-95"
-                >
-                  <span>Request Export Rates & Tariffs</span>
-                  <span className="w-5 h-5 rounded-full bg-[#19241C] text-white flex items-center justify-center text-[10px] transition-transform group-hover:translate-x-0.5" aria-hidden="true">
-                    ▶
-                  </span>
-                </button>
-
-                <button 
-                  onClick={handleBrochureDownload}
-                  className="px-6 py-3 rounded-full border border-[#8F6810]/60 text-[#7A580B] hover:bg-[#cd9922]/15 font-semibold text-sm inline-flex items-center gap-2 transition-colors"
-                >
-                  <Download size={16} />
-                  <span>Export Catalogue</span>
-                </button>
-              </div>
-
               {/* 4 Transparent Certificate Badges (Clickable -> Opens PDF Modal) */}
               <div className="mt-7 flex flex-wrap items-center gap-5">
                 {[
