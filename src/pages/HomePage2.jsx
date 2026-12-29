@@ -1000,13 +1000,13 @@ export default function HomePage2({ navigate }) {
         </div>
       </section>
 
-      {/* ── 7. WHO WE SUPPLY (7-CARD TALL GRID / MOBILE SWIPE CAROUSEL) ── */}
+      {/* ── 7. WHO WE SUPPLY (7-CARD TALL HORIZONTAL STRIP) ── */}
       <section id="who-we-supply" className="relative z-10 py-12 px-6 lg:px-10 max-w-[1380px] mx-auto">
-        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3.5 pb-2 lg:pb-0 lg:grid lg:grid-cols-7 lg:gap-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {supplySlides.map((slide, idx) => (
             <div
               key={idx}
-              className="shrink-0 w-[44%] sm:w-[30%] md:w-[23%] lg:w-auto snap-start aspect-[1/2] rounded-[24px] overflow-hidden shadow-md border border-[#D5CAB9]/80 bg-[#16221A]"
+              className="shrink-0 w-[82%] sm:w-[420px] lg:w-[500px] snap-start aspect-[1/2] rounded-[28px] overflow-hidden shadow-md border border-[#D5CAB9]/80 bg-[#16221A]"
             >
               <img
                 src={slide.src}
