@@ -705,24 +705,6 @@ export default function HomePage2({ navigate }) {
           }}
           className="absolute inset-0 w-full h-full object-cover"
         />
-
-        <div className="relative z-10 px-6 py-12 text-center max-w-4xl mx-auto">
-          <div className="flex items-center justify-center">
-            <a
-              href="/products"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate ? navigate('/products') : (window.location.href = '/products');
-              }}
-              className="bg-[#cd9922] hover:bg-[#b5851b] text-[#19241C] px-7 py-3 rounded-full font-semibold text-sm sm:text-base inline-flex items-center gap-2.5 shadow-md transition-all group active:scale-95"
-            >
-              <span>Discover Products</span>
-              <span className="w-5 h-5 rounded-full bg-[#19241C] text-white flex items-center justify-center text-[10px] transition-transform group-hover:translate-x-0.5" aria-hidden="true">
-                ▶
-              </span>
-            </a>
-          </div>
-        </div>
       </section>
 
       {/* ── 3. MOST EXPORTED PRODUCTS (3x2 Grid) ── */}
