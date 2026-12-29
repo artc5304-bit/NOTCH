@@ -49,7 +49,7 @@ export default function HomePage2({ navigate }) {
   const [distributorSubmitting, setDistributorSubmitting] = useState(false);
   const [distributorError, setDistributorError] = useState('');
 
-  // Who We Supply Fast 1-Second Image Slideshow State
+  // Industries We Serve — 7 Tall Image Cards
   const supplySlides = [
     {
       src: '/assets/who_we_supply/airlines.webp',
@@ -74,17 +74,12 @@ export default function HomePage2({ navigate }) {
     {
       src: '/assets/who_we_supply/distribution.webp',
       alt: 'Wholesale Mill & Global Container Distribution'
+    },
+    {
+      src: '/assets/homepage2/bestseller_trays.webp',
+      alt: 'Foodservice & Sustainable Packaging Supply'
     }
   ];
-  const [activeSlideIdx, setActiveSlideIdx] = useState(0);
-
-  // 1-second auto slideshow interval
-  useEffect(() => {
-    const slideTimer = setInterval(() => {
-      setActiveSlideIdx((prev) => (prev + 1) % supplySlides.length);
-    }, 1000);
-    return () => clearInterval(slideTimer);
-  }, [supplySlides.length]);
 
   // Hero Mosaic: 10 Individual Cards Rotating at Independent Random Times
   const heroCardPools = [
@@ -1005,38 +1000,23 @@ export default function HomePage2({ navigate }) {
         </div>
       </section>
 
-      {/* ── 7. WHO WE SUPPLY (RAPID 1-SECOND IMAGE SLIDESHOW) ── */}
+      {/* ── 7. WHO WE SUPPLY (7-CARD TALL GRID / MOBILE SWIPE CAROUSEL) ── */}
       <section id="who-we-supply" className="relative z-10 py-12 px-6 lg:px-10 max-w-[1380px] mx-auto">
-        <div className="relative rounded-[36px] overflow-hidden shadow-2xl border border-[#D5CAB9] bg-[#16221A] aspect-[16/9] max-h-[640px] w-full group">
-          {/* Stacked Images for 1s transition */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3.5 pb-2 lg:pb-0 lg:grid lg:grid-cols-7 lg:gap-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {supplySlides.map((slide, idx) => (
             <div
               key={idx}
-              className={`absolute inset-0 transition-opacity duration-300 ease-in-out ${
-                activeSlideIdx === idx ? 'opacity-100 z-10 scale-100' : 'opacity-0 z-0 scale-105 pointer-events-none'
-              }`}
+              className="shrink-0 w-[44%] sm:w-[30%] md:w-[23%] lg:w-auto snap-start aspect-[1/2] rounded-[24px] overflow-hidden shadow-md border border-[#D5CAB9]/80 bg-[#16221A]"
             >
               <img
                 src={slide.src}
                 alt={slide.alt}
-                className="w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
               />
             </div>
           ))}
-
-          {/* Minimal Glass Progress Bar Indicators at the bottom */}
-          <div className="absolute bottom-6 inset-x-0 z-20 flex justify-center items-center gap-2 pointer-events-none">
-            {supplySlides.map((_, idx) => (
-              <div
-                key={idx}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  activeSlideIdx === idx 
-                    ? 'w-10 bg-white shadow-lg' 
-                    : 'w-2 bg-white/40'
-                }`}
-              />
-            ))}
-          </div>
         </div>
       </section>
 
