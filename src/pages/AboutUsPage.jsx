@@ -220,14 +220,6 @@ export default function AboutUsPage({ navigate }) {
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white font-['Outfit']">
               Our Focus Areas
             </h2>
-            <button
-              type="button"
-              onClick={() => goTo('/products')}
-              aria-label="View focus areas"
-              className="w-11 h-11 rounded-full border border-white/50 text-white hover:bg-white hover:text-[#19241C] flex items-center justify-center transition-colors"
-            >
-              <ArrowRight size={16} />
-            </button>
           </div>
 
           <div className="relative z-10 max-w-md">
