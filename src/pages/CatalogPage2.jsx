@@ -1013,142 +1013,156 @@ export default function CatalogPage2({ navigate }) {
 
       </main>
 
-      {/* ── 3. ROUNDED DARK FOREST GREEN FOOTER (Matching Reference) ── */}
-      <div className="relative z-10 max-w-[1280px] mx-auto px-6 lg:px-10 pb-10">
-        <footer className="bg-[#0D1F14] text-white pt-14 pb-8 px-8 sm:px-12 lg:px-16 rounded-[32px] shadow-xl">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
-            
-            {/* Col 1: Brand & Bio */}
-            <div className="lg:col-span-5 flex flex-col justify-between">
-              <div>
-                <img 
-                  src="/assets/homepage2/logo_footer.png" 
-                  alt="NOTCH" 
-                  width={467}
-                  height={86}
-                  className="h-9 sm:h-10 w-auto object-contain cursor-pointer"
-                  onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                />
-                <p className="text-white/75 text-xs sm:text-sm leading-relaxed mt-6 max-w-md">
-                  At NOTCH, as one of the leading bagasse tableware manufacturers &amp; suppliers in India, we envision a sustainable future where eco-conscious solutions replace harmful materials across industries.
-                </p>
-              </div>
-
-              {/* Social Icons */}
-              <div className="flex items-center gap-3 mt-8">
-                <a 
-                  href="https://facebook.com" 
-                  target="_blank" 
-                  rel="noreferrer"
-                  className="w-7 h-7 rounded-md bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-xs font-bold transition-colors"
-                  aria-label="Facebook"
-                >
-                  f
-                </a>
-                <a 
-                  href="https://linkedin.com" 
-                  target="_blank" 
-                  rel="noreferrer"
-                  className="w-7 h-7 rounded-md bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-xs font-bold transition-colors"
-                >
-                  <span className="sr-only">LinkedIn</span>
-                  <span aria-hidden="true">in</span>
-                </a>
-                <a 
-                  href="https://instagram.com" 
-                  target="_blank" 
-                  rel="noreferrer"
-                  className="w-7 h-7 rounded-md bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-xs transition-colors"
-                  aria-label="Instagram"
-                >
-                  📷
-                </a>
-              </div>
+      {/* ── 3. FOOTER (MATCHING HOMEPAGE 2) ── */}
+      <footer className="relative z-10 bg-[#0C1B14] rounded-t-[36px] text-white pt-14 pb-10 px-6 sm:px-10 lg:px-14 mt-16 max-w-[1440px] mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12">
+          
+          {/* Col 1: Logo & Company Summary */}
+          <div className="lg:col-span-5 flex flex-col justify-between">
+            <div>
+              <img 
+                src="/assets/homepage2/logo_footer.png" 
+                alt="NOTCH" 
+                width={467}
+                height={86}
+                className="h-9 sm:h-10 w-auto object-contain cursor-pointer"
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              />
+              <p className="text-white/75 text-xs sm:text-sm leading-relaxed mt-6 max-w-md">
+                At NOTCH, as one of the leading bagasse tableware manufacturers &amp; suppliers in India, we envision a sustainable future where eco-conscious solutions replace harmful materials across industries.
+              </p>
             </div>
 
-            {/* Col 2: Links */}
-            <div className="lg:col-span-2 text-left">
-              <h4 className="font-bold text-xs sm:text-sm tracking-wider text-white font-['Outfit']">
-                Links
-              </h4>
-              <ul className="space-y-3 text-xs sm:text-sm text-white/70 mt-5">
-                <li>
-                  <button onClick={() => navigate ? navigate('/about') : (window.location.href = '/about')} className="hover:text-white transition-colors">
-                    About Us
-                  </button>
-                </li>
-                <li>
-                  <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hover:text-white transition-colors">
-                    Products
-                  </button>
-                </li>
-                <li>
-                  <button onClick={() => goHome2('who-we-supply')} className="hover:text-white transition-colors">
-                    Industries Served
-                  </button>
-                </li>
-                <li>
-                  <button onClick={() => navigate ? navigate('/export') : (window.location.href = '/export')} className="hover:text-white transition-colors">
-                    Export
-                  </button>
-                </li>
-              </ul>
+            {/* Social Icons */}
+            <div className="flex items-center gap-4 mt-8">
+              <a 
+                href="https://facebook.com" 
+                target="_blank" 
+                rel="noreferrer"
+                className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-white/80 hover:text-white hover:border-white transition-colors"
+                aria-label="Facebook"
+              >
+                <span className="font-bold text-xs">f</span>
+              </a>
+              <a 
+                href="https://linkedin.com" 
+                target="_blank" 
+                rel="noreferrer"
+                className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-white/80 hover:text-white hover:border-white transition-colors"
+              >
+                <span className="sr-only">LinkedIn</span>
+                <span className="font-bold text-xs" aria-hidden="true">in</span>
+              </a>
+              <a 
+                href="https://instagram.com" 
+                target="_blank" 
+                rel="noreferrer"
+                className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-white/80 hover:text-white hover:border-white transition-colors"
+                aria-label="Instagram"
+              >
+                <span className="text-xs">📷</span>
+              </a>
             </div>
-
-            {/* Col 3: Get In Touch */}
-            <div className="lg:col-span-3 text-left">
-              <h4 className="font-bold text-xs sm:text-sm tracking-wider text-white font-['Outfit']">
-                Get In Touch
-              </h4>
-              <ul className="space-y-3 text-xs sm:text-sm text-white/70 mt-5">
-                <li>
-                  <a href="mailto:priyanka@notchware.in" className="hover:text-white transition-colors">
-                    E: priyanka@notchware.in
-                  </a>
-                </li>
-                <li>
-                  <a href="tel:+919236086262" className="hover:text-white transition-colors">
-                    T: +91 9236086262
-                  </a>
-                </li>
-                <li className="pt-2">
-                  <button 
-                    onClick={() => openInquiry('General Bulk Inquiry')}
-                    className="hover:text-white transition-colors text-white/80"
-                  >
-                    Contact Us
-                  </button>
-                </li>
-              </ul>
-            </div>
-
-            {/* Col 4: Policies */}
-            <div className="lg:col-span-2 text-left">
-              <h4 className="font-bold text-xs sm:text-sm tracking-wider text-white font-['Outfit']">
-                Policies
-              </h4>
-              <ul className="space-y-3 text-xs sm:text-sm text-white/70 mt-5">
-                <li>
-                  <a href="#terms" onClick={(e) => e.preventDefault()} className="hover:text-white transition-colors">
-                    Terms &amp; Conditions
-                  </a>
-                </li>
-                <li>
-                  <a href="#privacy" onClick={(e) => e.preventDefault()} className="hover:text-white transition-colors">
-                    Privacy Policy
-                  </a>
-                </li>
-              </ul>
-            </div>
-
           </div>
 
-          {/* Divider & Copyright */}
-          <div className="border-t border-white/10 mt-12 pt-6 text-center text-xs text-white/60">
-            ©notch private limited, 2026
+          {/* Col 2: Links */}
+          <div className="lg:col-span-2 text-left">
+            <h3 className="font-bold text-sm tracking-wider uppercase text-white font-['Outfit']">
+              Links
+            </h3>
+            <ul className="space-y-3 text-xs sm:text-sm text-white/75 mt-5">
+              <li>
+                <a
+                  href="/about"
+                  onClick={(e) => { e.preventDefault(); navigate ? navigate('/about') : (window.location.href = '/about'); }}
+                  className="hover:text-white transition-colors"
+                >
+                  About Us
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/products"
+                  onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                  className="hover:text-white transition-colors"
+                >
+                  Products
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/tableware"
+                  onClick={(e) => { e.preventDefault(); goHome2('who-we-supply'); }}
+                  className="hover:text-white transition-colors"
+                >
+                  Industries Served
+                </a>
+              </li>
+              <li>
+                <a 
+                  href="/export" 
+                  onClick={(e) => { e.preventDefault(); navigate ? navigate('/export') : (window.location.href = '/export'); }} 
+                  className="hover:text-white transition-colors"
+                >
+                  Export
+                </a>
+              </li>
+            </ul>
           </div>
-        </footer>
-      </div>
+
+          {/* Col 3: Get In Touch */}
+          <div className="lg:col-span-3 text-left">
+            <h3 className="font-bold text-sm tracking-wider uppercase text-white font-['Outfit']">
+              Get In Touch
+            </h3>
+            <ul className="space-y-3 text-xs sm:text-sm text-white/75 mt-5">
+              <li>
+                <a href="mailto:priyanka@notchware.in" className="hover:text-white transition-colors">
+                  E: priyanka@notchware.in
+                </a>
+              </li>
+              <li>
+                <a href="tel:+919236086262" className="hover:text-white transition-colors">
+                  T: +919236086262
+                </a>
+              </li>
+              <li className="pt-2">
+                <button 
+                  onClick={() => openInquiry('General Bulk Inquiry')}
+                  className="hover:text-white transition-colors text-white/80 underline underline-offset-4"
+                >
+                  Contact Us
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          {/* Col 4: Policies */}
+          <div className="lg:col-span-2 text-left">
+            <h3 className="font-bold text-sm tracking-wider uppercase text-white font-['Outfit']">
+              Policies
+            </h3>
+            <ul className="space-y-3 text-xs sm:text-sm text-white/75 mt-5">
+              <li>
+                <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-white transition-colors">
+                  Terms &amp; Conditions
+                </a>
+              </li>
+              <li>
+                <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-white transition-colors">
+                  Privacy Policy
+                </a>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+        {/* Divider & Copyright */}
+        <div className="border-t border-white/10 mt-14 pt-6 text-center text-xs text-white/50">
+          ©notch private limited, 2026
+        </div>
+      </footer>
 
       {/* ── PRODUCT QUICK VIEW MODAL WITH SLIDESHOW (LARGE FORMAT) ── */}
       {selectedViewProduct && (
