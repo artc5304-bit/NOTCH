@@ -719,7 +719,6 @@ export default function HomePage2({ navigate }) {
           }}
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-black/[0.03]" />
 
         <div className="relative z-10 px-6 py-12 text-center max-w-4xl mx-auto">
           <h2 className="text-3xl sm:text-5xl lg:text-[56px] font-extrabold text-white tracking-tight leading-[1.15] font-['Outfit'] drop-shadow-md">
