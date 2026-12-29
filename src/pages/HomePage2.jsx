@@ -496,28 +496,6 @@ export default function HomePage2({ navigate }) {
             Beautifully crafted, environmentally conscious tableware designed to inspire mindful dining and a greener planet.
           </p>
 
-          <div className="flex items-center justify-center gap-2.5 mt-6">
-            <div className="flex -space-x-2">
-              {[
-                { initials: 'AK', bg: '#28543E', text: '#FFFFFF' },
-                { initials: 'RM', bg: '#cd9922', text: '#19241C' },
-                { initials: 'SP', bg: '#19241C', text: '#FFFFFF' },
-                { initials: 'NK', bg: '#4B584F', text: '#FFFFFF' },
-              ].map((avatar, idx) => (
-                <span
-                  key={idx}
-                  style={{ backgroundColor: avatar.bg, color: avatar.text }}
-                  className="w-7 h-7 rounded-full ring-2 ring-white/80 flex items-center justify-center text-[10px] font-bold font-['Outfit'] tracking-tight shadow-2xs"
-                >
-                  {avatar.initials}
-                </span>
-              ))}
-            </div>
-            <span className="text-xs font-semibold text-white tracking-wide drop-shadow">
-              Trusted by 2.5k Clients
-            </span>
-          </div>
-
           <div className="flex flex-wrap items-center justify-center gap-3 mt-8">
             <a 
               href="#products-glance"
@@ -550,29 +528,6 @@ export default function HomePage2({ navigate }) {
         <p className="text-[#556359] text-sm md:text-base max-w-2xl mx-auto mt-4 font-normal leading-relaxed">
           Beautifully crafted, environmentally conscious tableware designed to inspire mindful dining and a greener planet.
         </p>
-
-        {/* Social Proof */}
-        <div className="flex items-center justify-center gap-2.5 mt-6">
-          <div className="flex -space-x-2">
-            {[
-              { initials: 'AK', bg: '#28543E', text: '#FFFFFF' },
-              { initials: 'RM', bg: '#cd9922', text: '#19241C' },
-              { initials: 'SP', bg: '#19241C', text: '#FFFFFF' },
-              { initials: 'NK', bg: '#4B584F', text: '#FFFFFF' },
-            ].map((avatar, idx) => (
-              <span
-                key={idx}
-                style={{ backgroundColor: avatar.bg, color: avatar.text }}
-                className="w-7 h-7 rounded-full ring-2 ring-[#F4EFE6] flex items-center justify-center text-[10px] font-bold font-['Outfit'] tracking-tight shadow-2xs"
-              >
-                {avatar.initials}
-              </span>
-            ))}
-          </div>
-          <span className="text-xs font-semibold text-[#1C271F] tracking-wide">
-            Trusted by 2.5k Clients
-          </span>
-        </div>
 
         {/* Action Buttons */}
         <div className="flex flex-wrap items-center justify-center gap-4 mt-8">
