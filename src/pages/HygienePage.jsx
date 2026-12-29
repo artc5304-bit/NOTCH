@@ -1406,8 +1406,8 @@ export default function HygienePage({ navigate }) {
             </h4>
             <ul className="space-y-3 text-xs sm:text-sm text-white/70 mt-5">
               <li>
-                <a href="mailto:info@notch.com" className="hover:text-white transition-colors">
-                  E: info@notch.com
+                <a href="mailto:harsh@notchware.in" className="hover:text-white transition-colors">
+                  E: harsh@notchware.in
                 </a>
               </li>
               <li>

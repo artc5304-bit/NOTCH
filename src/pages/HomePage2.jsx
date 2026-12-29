@@ -1488,8 +1488,8 @@ export default function HomePage2({ navigate }) {
             </h3>
             <ul className="space-y-3 text-xs sm:text-sm text-white/75 mt-5">
               <li>
-                <a href="mailto:info@notch.com" className="hover:text-white transition-colors">
-                  E: info@notch.com
+                <a href="mailto:priyanka@notchware.in" className="hover:text-white transition-colors">
+                  E: priyanka@notchware.in
                 </a>
               </li>
               <li>
