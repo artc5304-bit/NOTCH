@@ -214,7 +214,7 @@ export default function AboutUsPage({ navigate }) {
             alt="Our Focus Areas"
             className="absolute inset-0 w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-[#19241C]/60" />
+          <div className="absolute inset-0 bg-[#19241C]/[0.03]" />
 
           <div className="relative z-10 flex items-start justify-between">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white font-['Outfit']">
